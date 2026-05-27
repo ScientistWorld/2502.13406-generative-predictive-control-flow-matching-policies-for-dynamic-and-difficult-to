@@ -11,7 +11,3 @@ Compare direct GPC with `alpha = 0` and full warm-starting `alpha = 1`. Optimize
 ## pendulum_training_stability_scaled
 
 Track whether iterative data collection and supervised flow fitting improve generated target quality over training iterations. Optimize lower last-iteration target cost and final flow loss.
-
-## crane_domain_randomization
-
-Paper reference target for risk-aware domain randomization. This first pendulum reproduction does not run the crane experiment, but the numeric Table I target is included for future expansion.

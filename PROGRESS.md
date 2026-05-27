@@ -24,6 +24,10 @@
   - Training target cost improved from `1.541` to `1.322`; flow loss decreased from `0.258` to `0.087`.
 - Interpretation: the reproduction supports the core mechanism. Warm-starting gives a large temporal-consistency gain, the learned flow policy controls the dynamic system directly, and GPC+ is effectively on-par with SPC. The reproduction does not exactly match the paper's stronger claim that GPC+ exceeds SPC on this task.
 
+## Current Milestone
+
+`method_runs`. The environment runs the paper's GPC mechanism end-to-end on the pendulum task, but the current best GPC+ score is only on par with SPC rather than clearly better. A longer/tuned compute job is being submitted before claiming `core_claim`.
+
 ## Remaining
 
 - Optional: tune cost scaling, random seeds, or training iteration count to try to recover the paper's stronger GPC+ advantage over SPC.

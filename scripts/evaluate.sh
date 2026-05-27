@@ -26,7 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-INPUT="${1:-checkpoints/gpc_pendulum_metrics.json}"
+INPUT="${1:-checkpoints/gpc_pendulum.pt}"
 OUTPUT="${2:-scoring/scores.json}"
 
-python eval/evaluate_pendulum.py --input "$INPUT" --output "$OUTPUT"
+python eval/evaluate_pendulum.py --checkpoint "$INPUT" --output "$OUTPUT"
