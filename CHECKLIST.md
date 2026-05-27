@@ -10,6 +10,6 @@
 - [x] Update scoring target and constraint docs
 - [x] Update environment setup dependencies
 - [x] Wire `scripts/run.sh`, `scripts/method.sh`, `scripts/evaluate.sh`, and `scripts/reproduce.sh`
-- [ ] Run compute job and inspect scores
-- [ ] Update milestone after job completion
+- [x] Run compute job and inspect scores
+- [x] Update milestone after job completion
 - [ ] Iterate if scores do not support the core claim

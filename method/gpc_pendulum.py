@@ -36,14 +36,14 @@ from data.pendulum_task import (  # noqa: E402
 @dataclass
 class TrainConfig:
     seed: int = 7
-    iterations: int = 6
-    envs: int = 64
-    episode_steps: int = 120
-    spc_samples: int = 16
-    policy_samples: int = 4
+    iterations: int = 10
+    envs: int = 128
+    episode_steps: int = 200
+    spc_samples: int = 8
+    policy_samples: int = 2
     sigma: float = 0.75
-    epochs: int = 8
-    batch_size: int = 256
+    epochs: int = 10
+    batch_size: int = 128
     lr: float = 1e-3
     hidden: int = 32
     flow_steps: int = 10
@@ -238,10 +238,21 @@ def main() -> None:
     parser.add_argument("--iterations", type=int, default=TrainConfig.iterations)
     parser.add_argument("--envs", type=int, default=TrainConfig.envs)
     parser.add_argument("--episode-steps", type=int, default=TrainConfig.episode_steps)
+    parser.add_argument("--spc-samples", type=int, default=TrainConfig.spc_samples)
+    parser.add_argument("--policy-samples", type=int, default=TrainConfig.policy_samples)
     parser.add_argument("--epochs", type=int, default=TrainConfig.epochs)
+    parser.add_argument("--batch-size", type=int, default=TrainConfig.batch_size)
     args = parser.parse_args()
 
-    tc = TrainConfig(iterations=args.iterations, envs=args.envs, episode_steps=args.episode_steps, epochs=args.epochs)
+    tc = TrainConfig(
+        iterations=args.iterations,
+        envs=args.envs,
+        episode_steps=args.episode_steps,
+        spc_samples=args.spc_samples,
+        policy_samples=args.policy_samples,
+        epochs=args.epochs,
+        batch_size=args.batch_size,
+    )
     cfg = PendulumConfig()
     rng = np.random.default_rng(tc.seed)
     torch.manual_seed(tc.seed)
@@ -268,12 +279,14 @@ def main() -> None:
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     torch.save(ckpt, args.output)
 
-    eval_rng = np.random.default_rng(tc.seed + 1000)
+    # Use identical randomized initial-state streams for each controller so
+    # pairwise comparisons reflect controller behavior rather than seed luck.
+    eval_seed = tc.seed + 1000
     metrics = {
-        "gpc": evaluate_policy(model, eval_rng, cfg, tc, 64, 200, "gpc", 1.0, device),
-        "gpc_no_warm_start": evaluate_policy(model, eval_rng, cfg, tc, 64, 200, "gpc", 0.0, device),
-        "gpc_plus": evaluate_policy(model, eval_rng, cfg, tc, 32, 200, "gpc_plus", 1.0, device),
-        "spc": evaluate_policy(None, eval_rng, cfg, tc, 32, 200, "spc"),
+        "gpc": evaluate_policy(model, np.random.default_rng(eval_seed), cfg, tc, 64, 200, "gpc", 1.0, device),
+        "gpc_no_warm_start": evaluate_policy(model, np.random.default_rng(eval_seed), cfg, tc, 64, 200, "gpc", 0.0, device),
+        "gpc_plus": evaluate_policy(model, np.random.default_rng(eval_seed), cfg, tc, 32, 200, "gpc_plus", 1.0, device),
+        "spc": evaluate_policy(None, np.random.default_rng(eval_seed), cfg, tc, 32, 200, "spc"),
     }
     Path(args.metrics).write_text(json.dumps({"history": history, "metrics": metrics}, indent=2))
 
