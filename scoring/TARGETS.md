@@ -10,7 +10,7 @@ Compare direct GPC with `alpha = 0` and full warm-starting `alpha = 1`. Optimize
 
 ## pendulum_training_stability_scaled
 
-Track whether iterative data collection and supervised flow fitting improve generated target quality over training iterations. Optimize lower held-out final flow loss; checkpoint-history target costs are reported as diagnostics because they are not split-specific.
+Track whether iterative data collection and supervised flow fitting improve generated target quality over training iterations. Optimize lower `heldout_final_flow_loss`; checkpoint-history target costs and legacy unsplit flow loss are reported as diagnostics because they are not split-specific.
 
 ## cartpole_policy_performance_scaled
 

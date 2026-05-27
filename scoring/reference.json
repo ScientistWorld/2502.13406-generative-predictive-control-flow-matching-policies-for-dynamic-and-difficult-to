@@ -35,16 +35,17 @@
       }
     },
     "pendulum_training_stability_scaled": {
-      "description": "Clean-room training stability target corresponding to Fig. 5's qualitative claim that GPC improves generated target quality. The ranked split metric is held-out final flow loss; checkpoint-history costs are diagnostic only because they are global run artifacts and cannot support train/test shortcut detection.",
+      "description": "Clean-room training stability target corresponding to Fig. 5's qualitative claim that GPC improves generated target quality. The ranked split metric is held-out final flow loss; checkpoint-history costs and legacy unsplit flow loss are diagnostic only because they cannot support train/test shortcut detection.",
       "weight": 0.05,
-      "primary_metric": "final_flow_loss",
+      "primary_metric": "heldout_final_flow_loss",
       "metrics": {
         "first_iteration_target_cost": {"higher_is_better": false, "coefficient": 0.0, "description": "Initial target cost from the training history, retained as unranked context for improvement over training."},
         "last_iteration_target_cost": {"higher_is_better": false, "coefficient": 0.0, "description": "Final target cost from the training history, retained as unranked context because it is not split-dependent."},
-        "final_flow_loss": {"higher_is_better": false, "coefficient": 1.0, "description": "Held-out final flow-matching validation loss on the train/test slice."}
+        "final_flow_loss": {"higher_is_better": false, "coefficient": 0.0, "description": "Legacy unsplit final flow-matching loss retained for compatibility with scores.json; not used for split ranking."},
+        "heldout_final_flow_loss": {"higher_is_better": false, "coefficient": 1.0, "description": "Held-out final flow-matching validation loss on the train/test slice."}
       },
       "results": {
-        "gpc": {"type": "proposed", "first_iteration_target_cost": 1.5410825963830574, "last_iteration_target_cost": 1.3219057516038446, "final_flow_loss": 0.46562981605529785}
+        "gpc": {"type": "proposed", "first_iteration_target_cost": 1.5410825963830574, "last_iteration_target_cost": 1.3219057516038446, "final_flow_loss": 0.05180418508065244, "heldout_final_flow_loss": 0.46562981605529785}
       }
     },
     "cartpole_policy_performance_scaled": {

@@ -213,6 +213,7 @@ def evaluate_pendulum_checkpoint(
                 "first_iteration_target_cost": history[0]["spc_target_cost"],
                 "last_iteration_target_cost": history[-1]["spc_target_cost"],
                 "final_flow_loss": validation_loss,
+                "heldout_final_flow_loss": validation_loss,
             },
         )
 

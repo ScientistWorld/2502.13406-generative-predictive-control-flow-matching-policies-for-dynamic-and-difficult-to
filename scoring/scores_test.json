@@ -58,7 +58,8 @@
         "gpc": {
           "first_iteration_target_cost": 1.530424599056132,
           "last_iteration_target_cost": 1.2943174573461147,
-          "final_flow_loss": 0.4654447138309479
+          "final_flow_loss": 0.4654447138309479,
+          "heldout_final_flow_loss": 0.4654447138309479
         }
       }
     },
