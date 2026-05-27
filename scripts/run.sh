@@ -13,16 +13,37 @@ set -e
 
 cd /home/user
 
-# Longer pendulum-scale tuning run. This keeps the same algorithm and task, but
-# collects more supervised targets and fits the flow field longer than the
-# initial smoke runs.
-export GPC_ITERATIONS=20
-export GPC_ENVS=192
-export GPC_EPISODE_STEPS=200
-export GPC_SPC_SAMPLES=8
-export GPC_POLICY_SAMPLES=4
-export GPC_EPOCHS=15
-export GPC_BATCH_SIZE=256
+# Preserve the current pendulum core-claim score, then run the same GPC
+# procedure on cart-pole as a compact additional setting.
+python validate.py --compare
 
-bash scripts/reproduce.sh
+python method/gpc_cartpole.py \
+  --iterations "${CARTPOLE_GPC_ITERATIONS:-6}" \
+  --envs "${CARTPOLE_GPC_ENVS:-96}" \
+  --episode-steps "${CARTPOLE_GPC_EPISODE_STEPS:-100}" \
+  --spc-samples "${CARTPOLE_GPC_SPC_SAMPLES:-8}" \
+  --policy-samples "${CARTPOLE_GPC_POLICY_SAMPLES:-2}" \
+  --epochs "${CARTPOLE_GPC_EPOCHS:-40}" \
+  --batch-size "${CARTPOLE_GPC_BATCH_SIZE:-128}" \
+  --output checkpoints/gpc_cartpole.pt \
+  --metrics checkpoints/gpc_cartpole_metrics.json
+
+python eval/evaluate_cartpole.py \
+  --checkpoint checkpoints/gpc_cartpole.pt \
+  --output scoring/scores_cartpole.json \
+  --episodes 64 \
+  --steps 100
+
+python - <<'PY'
+import json
+from pathlib import Path
+
+scores_path = Path("scoring/scores.json")
+cartpole_path = Path("scoring/scores_cartpole.json")
+scores = json.loads(scores_path.read_text())
+cartpole = json.loads(cartpole_path.read_text())
+scores.setdefault("experiments", {}).update(cartpole.get("experiments", {}))
+scores_path.write_text(json.dumps(scores, indent=2))
+PY
+
 python validate.py --compare

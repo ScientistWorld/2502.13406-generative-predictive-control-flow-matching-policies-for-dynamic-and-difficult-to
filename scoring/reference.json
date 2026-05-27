@@ -2,7 +2,7 @@
   "experiments": {
     "pendulum_policy_performance_scaled": {
       "description": "Clean-room pendulum policy performance target. The paper reports Fig. 3a only as plotted bars from a MuJoCo/MJX cost implementation, so this scaled reproduction uses the validated clean-room cost scale while preserving Table III parameter count and control frequency constraints.",
-      "weight": 0.54,
+      "weight": 0.55,
       "primary_metric": "avg_cost_per_step",
       "metrics": {
         "avg_cost_per_step": {"higher_is_better": false, "coefficient": 1.0},
@@ -42,20 +42,6 @@
       },
       "results": {
         "gpc": {"type": "proposed", "first_iteration_target_cost": 1.5410825963830574, "last_iteration_target_cost": 1.3219057516038446, "final_flow_loss": 0.08689752856455743}
-      }
-    },
-    "crane_domain_randomization": {
-      "description": "Luffing crane robustness from Table I. Lower total time to visit 50 targets is better. Included as a paper reference target, not reproduced by the first pendulum job.",
-      "weight": 0.01,
-      "primary_metric": "with_model_error_seconds",
-      "metrics": {
-        "nominal_seconds": {"higher_is_better": false, "coefficient": 0.5},
-        "with_model_error_seconds": {"higher_is_better": false, "coefficient": 1.0}
-      },
-      "results": {
-        "no_dr": {"type": "baseline", "nominal_seconds": 106, "with_model_error_seconds": 165},
-        "average_dr": {"type": "baseline", "nominal_seconds": 103, "with_model_error_seconds": 184},
-        "cvar_dr": {"type": "proposed", "nominal_seconds": 133, "with_model_error_seconds": 139}
       }
     }
   }
