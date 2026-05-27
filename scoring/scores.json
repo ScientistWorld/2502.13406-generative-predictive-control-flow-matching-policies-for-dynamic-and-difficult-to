@@ -3,23 +3,23 @@
     "pendulum_policy_performance_scaled": {
       "results": {
         "spc": {
-          "avg_cost_per_step": 1.2868184065038804,
+          "avg_cost_per_step": 1.287239808216691,
           "success_rate": 1.0,
-          "action_delta": 0.18152618408203125,
+          "action_delta": 0.18305228650569916,
           "num_params": 0,
           "control_hz": 50
         },
         "gpc": {
-          "avg_cost_per_step": 1.3225408124410023,
+          "avg_cost_per_step": 1.306201299334407,
           "success_rate": 1.0,
-          "action_delta": 0.029633842408657074,
+          "action_delta": 0.029578685760498047,
           "num_params": 1541,
           "control_hz": 50
         },
         "gpc_plus": {
-          "avg_cost_per_step": 1.2915320805247756,
+          "avg_cost_per_step": 1.2850800999058265,
           "success_rate": 1.0,
-          "action_delta": 0.03987380117177963,
+          "action_delta": 0.03139660134911537,
           "num_params": 1541,
           "control_hz": 50
         }
@@ -28,23 +28,23 @@
     "pendulum_warm_start_scaled": {
       "results": {
         "gpc_no_warm_start": {
-          "avg_cost_per_step": 1.3930081949662416,
+          "avg_cost_per_step": 1.334835492095881,
           "success_rate": 1.0,
-          "action_delta": 0.15264807641506195
+          "action_delta": 0.09994088858366013
         },
         "gpc_warm_start_alpha_1": {
-          "avg_cost_per_step": 1.3225408124410023,
+          "avg_cost_per_step": 1.306201299334407,
           "success_rate": 1.0,
-          "action_delta": 0.029633842408657074
+          "action_delta": 0.029578685760498047
         }
       }
     },
     "pendulum_training_stability_scaled": {
       "results": {
         "gpc": {
-          "first_iteration_target_cost": 1.5410825963830574,
-          "last_iteration_target_cost": 1.3219057516038446,
-          "final_flow_loss": 0.08689752856455743
+          "first_iteration_target_cost": 1.530424599056132,
+          "last_iteration_target_cost": 1.2943174573461147,
+          "final_flow_loss": 0.05180418508065244
         }
       }
     }
