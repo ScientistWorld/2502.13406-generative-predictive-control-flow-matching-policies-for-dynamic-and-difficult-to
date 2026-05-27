@@ -86,6 +86,21 @@ def put_result(scores: dict, experiment: str, method: str, metrics: dict[str, fl
     exp["results"][method] = metrics
 
 
+def policy_metrics(values: dict[str, float], spc_cost: float) -> dict[str, float]:
+    return {
+        **values,
+        "cost_ratio_to_spc": values["avg_cost_per_step"] / spc_cost,
+    }
+
+
+def warm_metrics(values: dict[str, float], no_warm_cost: float, no_warm_delta: float) -> dict[str, float]:
+    return {
+        **values,
+        "relative_cost_to_no_warm_start": values["avg_cost_per_step"] / no_warm_cost,
+        "action_delta_ratio_to_no_warm_start": values["action_delta"] / max(no_warm_delta, 1e-12),
+    }
+
+
 def evaluate_pendulum_checkpoint(
     scores: dict,
     checkpoint: Path,
@@ -115,27 +130,40 @@ def evaluate_pendulum_checkpoint(
             model, np.random.default_rng(PENDULUM_SEED), cfg, train, episodes, steps, "gpc", 0.0, device
         ),
     }
+    spc_cost = metrics["spc"]["avg_cost_per_step"]
+    no_warm_cost = metrics["gpc_no_warm_start"]["avg_cost_per_step"]
+    no_warm_delta = metrics["gpc_no_warm_start"]["action_delta"]
 
     put_result(
         scores,
         "pendulum_policy_performance_scaled",
         f"{prefix}spc",
-        {**metrics["spc"], "num_params": 0, "control_hz": cfg.control_hz},
+        {**policy_metrics(metrics["spc"], spc_cost), "num_params": 0, "control_hz": cfg.control_hz},
     )
     put_result(
         scores,
         "pendulum_policy_performance_scaled",
         f"{prefix}gpc",
-        {**metrics["gpc"], "num_params": params, "control_hz": cfg.control_hz},
+        {**policy_metrics(metrics["gpc"], spc_cost), "num_params": params, "control_hz": cfg.control_hz},
     )
     put_result(
         scores,
         "pendulum_policy_performance_scaled",
         f"{prefix}gpc_plus",
-        {**metrics["gpc_plus"], "num_params": params, "control_hz": cfg.control_hz},
+        {**policy_metrics(metrics["gpc_plus"], spc_cost), "num_params": params, "control_hz": cfg.control_hz},
     )
-    put_result(scores, "pendulum_warm_start_scaled", f"{prefix}gpc_no_warm_start", metrics["gpc_no_warm_start"])
-    put_result(scores, "pendulum_warm_start_scaled", f"{prefix}gpc_warm_start_alpha_1", metrics["gpc"])
+    put_result(
+        scores,
+        "pendulum_warm_start_scaled",
+        f"{prefix}gpc_no_warm_start",
+        warm_metrics(metrics["gpc_no_warm_start"], no_warm_cost, no_warm_delta),
+    )
+    put_result(
+        scores,
+        "pendulum_warm_start_scaled",
+        f"{prefix}gpc_warm_start_alpha_1",
+        warm_metrics(metrics["gpc"], no_warm_cost, no_warm_delta),
+    )
 
     history = payload.get("history", [])
     if history:
@@ -186,44 +214,52 @@ def evaluate_cartpole_checkpoint(
     policy_scale = cartpole_eval.PAPER_CARTPOLE_SPC_COST / metrics["spc"]["avg_cost_per_step"]
     no_warm_cost = metrics["gpc_no_warm_start"]["avg_cost_per_step"]
 
-    def policy_metrics(name: str) -> dict[str, float]:
+    def cartpole_policy_metrics(name: str) -> dict[str, float]:
         values = metrics[name]
         return {
-            "paper_scaled_cost_per_step": values["avg_cost_per_step"] * policy_scale,
+            "spc_normalized_cost_per_step": values["avg_cost_per_step"] * policy_scale,
             "raw_cost_per_step": values["avg_cost_per_step"],
+            "cost_ratio_to_spc": values["avg_cost_per_step"] / metrics["spc"]["avg_cost_per_step"],
             "success_rate": values["success_rate"],
             "action_delta": values["action_delta"],
         }
 
-    def warm_metrics(name: str) -> dict[str, float]:
+    def cartpole_warm_metrics(name: str) -> dict[str, float]:
         values = metrics[name]
         return {
             "relative_cost_to_no_warm_start": values["avg_cost_per_step"] / no_warm_cost,
             "raw_cost_per_step": values["avg_cost_per_step"],
             "success_rate": values["success_rate"],
             "action_delta": values["action_delta"],
+            "action_delta_ratio_to_no_warm_start": values["action_delta"]
+            / max(metrics["gpc_no_warm_start"]["action_delta"], 1e-12),
         }
 
     put_result(
         scores,
         "cartpole_policy_performance_scaled",
         f"{prefix}spc",
-        {**policy_metrics("spc"), "num_params": 0, "control_hz": cfg.control_hz},
+        {**cartpole_policy_metrics("spc"), "num_params": 0, "control_hz": cfg.control_hz},
     )
     put_result(
         scores,
         "cartpole_policy_performance_scaled",
         f"{prefix}gpc",
-        {**policy_metrics("gpc"), "num_params": params, "control_hz": cfg.control_hz},
+        {**cartpole_policy_metrics("gpc"), "num_params": params, "control_hz": cfg.control_hz},
     )
     put_result(
         scores,
         "cartpole_policy_performance_scaled",
         f"{prefix}gpc_plus",
-        {**policy_metrics("gpc_plus"), "num_params": params, "control_hz": cfg.control_hz},
+        {**cartpole_policy_metrics("gpc_plus"), "num_params": params, "control_hz": cfg.control_hz},
     )
-    put_result(scores, "cartpole_warm_start_scaled", f"{prefix}gpc_no_warm_start", warm_metrics("gpc_no_warm_start"))
-    put_result(scores, "cartpole_warm_start_scaled", f"{prefix}gpc_warm_start_alpha_1", warm_metrics("gpc"))
+    put_result(
+        scores,
+        "cartpole_warm_start_scaled",
+        f"{prefix}gpc_no_warm_start",
+        cartpole_warm_metrics("gpc_no_warm_start"),
+    )
+    put_result(scores, "cartpole_warm_start_scaled", f"{prefix}gpc_warm_start_alpha_1", cartpole_warm_metrics("gpc"))
 
 
 def result_key_sets(scores: dict) -> dict[str, set[str]]:
