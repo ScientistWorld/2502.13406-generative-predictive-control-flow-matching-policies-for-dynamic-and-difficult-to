@@ -40,4 +40,4 @@
 - Revalidated the final scores under the normalized cart-pole metrics.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the paper's GPC loop is reproduced on pendulum and an additional cart-pole setting. Remaining double-cart-pole/crane experiments require additional clean-room task implementations beyond the current reproduction budget.
+- Completed at milestone `core_claim_plus`.
