@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Held-out RNG-seed split; 63 train metrics, 63 test metrics; full validator passes after separating split held-out flow loss from legacy scores.json flow loss. Pendulum gaps are small; cart-pole gaps are moderate but not collapsed."
+notes: "Audited fresh-clone packaging: no external artifacts required, download.sh is executable, and data/downloads placeholder is tracked."
