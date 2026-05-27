@@ -6,6 +6,7 @@ set -e
 
 cd /home/user
 
+rm -f scoring/scores_train.json scoring/scores_test.json
 python validate.py --reference-only
 
 bash scripts/evaluate_train.sh /home/user/checkpoints scoring/scores_train.json

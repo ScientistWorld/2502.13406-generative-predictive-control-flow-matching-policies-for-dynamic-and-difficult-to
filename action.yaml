@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against frozen checkpoints; populate scoring/scores_train.json and scoring/scores_test.json."
+notes: "Re-run train/test evaluation after replacing unsplittable pendulum history primary with held-out flow validation loss."

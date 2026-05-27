@@ -13,6 +13,7 @@
 - Added same-slice `cost_ratio_to_spc` metrics for pendulum and cart-pole policy performance. This rewards genuine controller improvement relative to the visible baseline and makes absolute simulator-scale shortcuts less useful.
 - Added `relative_cost_to_no_warm_start` and `action_delta_ratio_to_no_warm_start` outputs where missing for warm-start comparisons. These directly test whether warm-starting preserves the claimed cost and smoothness benefits.
 - Renamed the cart-pole scored metric from `paper_scaled_cost_per_step` to `cost_ratio_to_spc`; kept the plotted-scale value as `spc_normalized_cost_per_step` with zero coefficient for diagnostics.
+- Changed the pendulum training-stability primary metric to held-out final flow loss after the first real train/test run showed checkpoint-history target costs were byte-identical across slices. The history costs now have zero ranking coefficient because they cannot detect train/test shortcut behavior.
 - Added required `description` fields to every metric entry in `scoring/reference.json`.
 - Reduced the weight of `pendulum_training_stability_scaled` from `0.10` to `0.05` because checkpoint history is easier to spoof than held-out closed-loop rollouts. Redistributed weight to pendulum and cart-pole policy rollouts.
 

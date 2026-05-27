@@ -10,7 +10,7 @@ This experiment asks whether reusing the previous action sequence improves tempo
 
 ## pendulum_training_stability_scaled
 
-This experiment checks whether repeated data-collection and fitting cycles produce better policy samples over time. It records the first and last target quality and the final supervised training loss.
+This experiment checks whether repeated data-collection and fitting cycles produce a generator that remains accurate on held-out pendulum states. The train/test split ranks held-out final fit quality and keeps the first and last training-target quality values as diagnostics only.
 
 ## cartpole_policy_performance_scaled
 

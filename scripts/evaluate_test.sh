@@ -21,5 +21,6 @@ python eval/test/evaluate.py \
   --train-scores scoring/scores_train.json \
   --pendulum-episodes "${EVAL_TEST_PENDULUM_EPISODES:-64}" \
   --pendulum-steps "${EVAL_TEST_PENDULUM_STEPS:-200}" \
+  --pendulum-flow-examples "${EVAL_TEST_PENDULUM_FLOW_EXAMPLES:-512}" \
   --cartpole-episodes "${EVAL_TEST_CARTPOLE_EPISODES:-64}" \
   --cartpole-steps "${EVAL_TEST_CARTPOLE_STEPS:-100}"

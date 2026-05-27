@@ -101,12 +101,48 @@ def warm_metrics(values: dict[str, float], no_warm_cost: float, no_warm_delta: f
     }
 
 
+def flow_validation_loss(
+    model: torch.nn.Module,
+    rng: np.random.Generator,
+    cfg,
+    train: dict,
+    examples: int,
+    device: torch.device,
+) -> float:
+    sigma = float(train.get("sigma", 0.75))
+    gamma = float(train.get("gamma", 2.0))
+    spc_samples = max(int(train.get("spc_samples", 8)), 32)
+    states = pendulum_eval.sample_initial_states(examples, rng)
+    prev = np.clip(rng.normal(0.0, sigma, size=(examples, cfg.knots)), -1.0, 1.0).astype(np.float32)
+    obs = pendulum_eval.observe(states)
+    target = pendulum_eval.predictive_sampling(states, prev, rng, cfg, sigma, spc_samples)
+
+    obs_t = torch.as_tensor(obs, dtype=torch.float32, device=device)
+    prev_t = torch.as_tensor(prev, dtype=torch.float32, device=device)
+    target_t = torch.as_tensor(target, dtype=torch.float32, device=device)
+    u0 = torch.as_tensor(rng.normal(size=target.shape), dtype=torch.float32, device=device)
+    t = torch.as_tensor(rng.random((examples, 1)), dtype=torch.float32, device=device)
+    u_t = t * target_t + (1.0 - t) * u0
+    desired = target_t - u0
+    update = target_t - prev_t
+    flow_dir = target_t - u0
+
+    model.eval()
+    with torch.no_grad():
+        pred = model(u_t, obs_t, t)
+        cos = torch.nn.functional.cosine_similarity(update, flow_dir, dim=-1, eps=1e-6)
+        weight = torch.exp(-gamma * (1.0 - cos))
+        loss = (weight * torch.mean((pred - desired) ** 2, dim=-1)).mean()
+    return float(loss.cpu())
+
+
 def evaluate_pendulum_checkpoint(
     scores: dict,
     checkpoint: Path,
     prefix: str,
     episodes: int,
     steps: int,
+    flow_examples: int,
     device: torch.device,
 ) -> None:
     payload = torch.load(checkpoint, map_location=device)
@@ -167,6 +203,9 @@ def evaluate_pendulum_checkpoint(
 
     history = payload.get("history", [])
     if history:
+        validation_loss = flow_validation_loss(
+            model, np.random.default_rng(PENDULUM_SEED + 17), cfg, train, flow_examples, device
+        )
         put_result(
             scores,
             "pendulum_training_stability_scaled",
@@ -174,7 +213,7 @@ def evaluate_pendulum_checkpoint(
             {
                 "first_iteration_target_cost": history[0]["spc_target_cost"],
                 "last_iteration_target_cost": history[-1]["spc_target_cost"],
-                "final_flow_loss": history[-1]["flow_loss"],
+                "final_flow_loss": validation_loss,
             },
         )
 
@@ -301,6 +340,7 @@ def main() -> None:
     parser.add_argument("--train-scores", default="scoring/scores_train.json")
     parser.add_argument("--pendulum-episodes", type=int, default=64)
     parser.add_argument("--pendulum-steps", type=int, default=200)
+    parser.add_argument("--pendulum-flow-examples", type=int, default=512)
     parser.add_argument("--cartpole-episodes", type=int, default=64)
     parser.add_argument("--cartpole-steps", type=int, default=100)
     args = parser.parse_args()
@@ -320,7 +360,15 @@ def main() -> None:
 
     for checkpoint in grouped["pendulum"]:
         prefix = slug_for_checkpoint("pendulum", checkpoint, len(grouped["pendulum"]))
-        evaluate_pendulum_checkpoint(scores, checkpoint, prefix, args.pendulum_episodes, args.pendulum_steps, device)
+        evaluate_pendulum_checkpoint(
+            scores,
+            checkpoint,
+            prefix,
+            args.pendulum_episodes,
+            args.pendulum_steps,
+            args.pendulum_flow_examples,
+            device,
+        )
     for checkpoint in grouped["cartpole"]:
         prefix = slug_for_checkpoint("cartpole", checkpoint, len(grouped["cartpole"]))
         evaluate_cartpole_checkpoint(scores, checkpoint, prefix, args.cartpole_episodes, args.cartpole_steps, device)
