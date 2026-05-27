@@ -47,6 +47,54 @@
           "final_flow_loss": 0.05180418508065244
         }
       }
+    },
+    "cartpole_policy_performance_scaled": {
+      "results": {
+        "spc": {
+          "avg_cost_per_step": 5.06939345796903,
+          "success_rate": 0.125,
+          "action_delta": 0.26797476410865784,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "gpc": {
+          "avg_cost_per_step": 6.049886957804362,
+          "success_rate": 0.041666666666666664,
+          "action_delta": 0.06032547727227211,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "gpc_plus": {
+          "avg_cost_per_step": 5.228317248821258,
+          "success_rate": 0.16666666666666666,
+          "action_delta": 0.27912676334381104,
+          "num_params": 5898,
+          "control_hz": 50
+        }
+      }
+    },
+    "cartpole_warm_start_scaled": {
+      "results": {
+        "gpc_no_warm_start": {
+          "avg_cost_per_step": 6.215027602513631,
+          "success_rate": 0.0,
+          "action_delta": 0.40453284978866577
+        },
+        "gpc_warm_start_alpha_1": {
+          "avg_cost_per_step": 6.049886957804362,
+          "success_rate": 0.041666666666666664,
+          "action_delta": 0.06032547727227211
+        }
+      }
+    },
+    "cartpole_training_stability_scaled": {
+      "results": {
+        "gpc": {
+          "first_iteration_target_cost": 6.799049266179403,
+          "last_iteration_target_cost": 5.839786307017008,
+          "final_flow_loss": 0.22353116770585377
+        }
+      }
     }
   }
 }
