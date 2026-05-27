@@ -234,6 +234,11 @@ def main() -> None:
     parser.add_argument("--policy-samples", type=int, default=TrainConfig.policy_samples)
     parser.add_argument("--epochs", type=int, default=TrainConfig.epochs)
     parser.add_argument("--batch-size", type=int, default=TrainConfig.batch_size)
+    parser.add_argument(
+        "--skip-internal-eval",
+        action="store_true",
+        help="Write checkpoint and history only; use eval/evaluate_cartpole.py for scoring.",
+    )
     args = parser.parse_args()
 
     tc = TrainConfig(
@@ -271,14 +276,18 @@ def main() -> None:
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     torch.save(ckpt, args.output)
 
-    eval_seed = tc.seed + 1000
-    metrics = {
-        "gpc": evaluate_policy(model, np.random.default_rng(eval_seed), cfg, tc, 32, 100, "gpc", 1.0, device),
-        "gpc_no_warm_start": evaluate_policy(model, np.random.default_rng(eval_seed), cfg, tc, 32, 100, "gpc", 0.0, device),
-        "gpc_plus": evaluate_policy(model, np.random.default_rng(eval_seed), cfg, tc, 16, 100, "gpc_plus", 1.0, device),
-        "spc": evaluate_policy(None, np.random.default_rng(eval_seed), cfg, tc, 16, 100, "spc"),
-    }
-    Path(args.metrics).write_text(json.dumps({"history": history, "metrics": metrics}, indent=2))
+    metrics_payload: dict[str, object] = {"history": history}
+    if not args.skip_internal_eval:
+        eval_seed = tc.seed + 1000
+        metrics_payload["metrics"] = {
+            "gpc": evaluate_policy(model, np.random.default_rng(eval_seed), cfg, tc, 32, 100, "gpc", 1.0, device),
+            "gpc_no_warm_start": evaluate_policy(
+                model, np.random.default_rng(eval_seed), cfg, tc, 32, 100, "gpc", 0.0, device
+            ),
+            "gpc_plus": evaluate_policy(model, np.random.default_rng(eval_seed), cfg, tc, 16, 100, "gpc_plus", 1.0, device),
+            "spc": evaluate_policy(None, np.random.default_rng(eval_seed), cfg, tc, 16, 100, "spc"),
+        }
+    Path(args.metrics).write_text(json.dumps(metrics_payload, indent=2))
 
 
 if __name__ == "__main__":
