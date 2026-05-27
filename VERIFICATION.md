@@ -2,7 +2,7 @@
 
 ## Initial Assessment
 
-The workspace started at `core_claim_plus`. The implemented method, checkpoint artifacts, reusable evaluators, train/test scoring files, and milestone log were already present. Static validation passed, but final audit found two score-design issues that required a conservative temporary downgrade to `core_claim` while corrected score files are regenerated.
+The workspace started at `core_claim_plus`. The implemented method, checkpoint artifacts, reusable evaluators, train/test scoring files, and milestone log were already present. Static validation passed, but final audit found two score-design issues that required a conservative temporary downgrade to `core_claim` while corrected score files were regenerated.
 
 ## Issues Found
 
@@ -17,14 +17,14 @@ The workspace started at `core_claim_plus`. The implemented method, checkpoint a
 - Corrected pendulum and cart-pole standalone/train/test evaluators to accumulate realized one-step running cost.
 - Removed `pendulum_training_stability_scaled` from `scoring/reference.json`, existing score files, the standalone/split evaluators, and method-agnostic scoring documentation.
 - Cleaned `briefing/problem.md`, `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` to keep problem/evaluation descriptions method-agnostic or method-safe.
-- Re-ran `python validate.py --compare`; scoring, import separation, train/test rewiring, method-key consistency, and score differentiation all pass on the current files. A CPU validation job is pending to regenerate all score files under the corrected evaluator.
+- Job `a5050121-b44` regenerated `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` under the corrected evaluator and passed `python validate.py --compare`.
 - Left unrelated pre-existing workspace changes outside the verification commit.
 
 ## Final Judgment
 
-The workspace is not ready for final `done` until the submitted CPU validation job regenerates `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` under the corrected evaluator. If the corrected cart-pole results still support the additional-setting claim, the milestone can be restored to `core_claim_plus`; otherwise it should remain `core_claim`.
+The workspace is ready to serve as a research gym. Improve-mode agents can run the packaged method and evaluators directly, and from-scratch agents can use the method-agnostic problem, data, evaluation, targets, constraints, and direction documents. The corrected standalone cart-pole score still supports an additional setting, while the held-out cart-pole policy slice is harder and should be treated as a limitation rather than a blocker.
 
-- Milestone: core_claim
-- Ready for gym use: partial
+- Milestone: core_claim_plus
+- Ready for gym use: yes
 - Confidence: medium
-- Key limitation: corrected scores are pending regeneration inside the packaged environment.
+- Key limitation: clean-room dynamics and scaled/ratio metrics replace the original MuJoCo/MJX absolute cost units; held-out cart-pole policy performance is weaker than standalone cart-pole scoring.

@@ -16,5 +16,5 @@
 - [x] Verify evaluator score fields match scoring target metrics
 - [x] Ensure run script can regenerate missing method artifacts
 - [x] Remove method-specific training-loss target from gym scoring
-- [ ] Regenerate scores under realized one-step closed-loop cost metric
-- [ ] Package final reproduction state after corrected validation job
+- [x] Regenerate scores under realized one-step closed-loop cost metric
+- [x] Package final reproduction state after corrected validation job

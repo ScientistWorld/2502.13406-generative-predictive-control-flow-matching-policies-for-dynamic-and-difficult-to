@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -60,5 +60,10 @@
 - Removed that experiment from `reference.json`, stale score files, split evaluators, and method-agnostic scoring documentation.
 - Kept `core_claim` pending a CPU validation job that regenerates standalone/train/test scores after both evaluation fixes.
 
+### [2026-05-27 16:11] - core_claim_plus
+- Job `a5050121-b44` regenerated standalone, train, and held-out test scores under realized one-step closed-loop cost and passed `python validate.py --compare`.
+- Corrected standalone cart-pole evaluation still supports the additional setting: GPC+ improves same-slice cost ratio over SPC (`0.896` vs `1.000`) with the same success rate (`0.578`).
+- Warm-started cart-pole direct GPC remains lower cost and much smoother than no-warm-start GPC (`relative_cost = 0.917`, `action_delta_ratio = 0.046`), so the verified milestone is restored to `core_claim_plus`.
+
 ## Stop Justification
-- Pending corrected-metric validation job with the method-specific training-loss target removed.
+- Final verified package is ready at `core_claim_plus`.

@@ -11,6 +11,7 @@
 - Compute job `35632bae-ca7` ran the same pipeline at the paper's pendulum scale and passed validation.
 - Compute job `8c255313-118` ran a longer 20-iteration pendulum training job and passed validation.
 - Compute job `05c5c91c-2cd` ran the corrected cart-pole expansion and passed validation.
+- Compute job `a5050121-b44` regenerated the final standalone/train/test score files under realized one-step closed-loop cost and passed validation.
 
 ## Results
 
@@ -42,10 +43,14 @@
   - Policy-performance primary metric `paper_scaled_cost_per_step`: SPC `2.900`, GPC `3.990`, GPC+ `2.627`
   - Warm-start primary metric `relative_cost_to_no_warm_start`: no warm start `1.000`, full warm start `0.914`
 - Interpretation: the corrected cart-pole run supports an additional-setting claim. GPC+ improves cost over SPC at the same success rate, and warm-starting makes direct GPC far smoother while also lowering cost relative to no warm start.
+- Final realized-cost validation (`a5050121-b44`):
+  - Pendulum: GPC+ is effectively tied with SPC on cost ratio (`1.000`) while preserving full success, and warm-started GPC reduces action jitter to `0.296` of no-warm-start execution.
+  - Cart-pole: GPC+ improves standalone same-slice cost ratio over SPC (`0.896` vs `1.000`) at the same success rate (`0.578`), and warm-started direct GPC has lower cost than no-warm-start GPC (`relative_cost = 0.917`) with much lower action jitter (`action_delta_ratio = 0.046`).
+  - Train/test slices pass structural validation. The held-out cart-pole policy slice is harder (`gpc_plus` cost ratio `1.032` on test), so the cart-pole policy improvement should be treated as a lightweight additional-setting reproduction rather than a robust multi-seed result.
 
 ## Current Milestone
 
-`core_claim`. The environment runs the paper's GPC mechanism end-to-end. Pendulum supports the core claim under the previous validated run; cart-pole plus status is being rechecked after correcting the reusable evaluator to report realized one-step closed-loop cost and after removing a method-specific training-loss target from scoring.
+`core_claim_plus`. The environment runs the paper's GPC mechanism end-to-end. Pendulum supports the core claim, and corrected standalone cart-pole scoring plus cart-pole warm-start scoring support an additional setting.
 
 ## Current Turn
 
@@ -72,12 +77,14 @@
 - Patched `eval/evaluate_pendulum.py`, `eval/evaluate_cartpole.py`, and the method-side diagnostic evaluators to accumulate `running_cost(states, applied_action, cfg)` before stepping the dynamics, matching the paper's average-cost-per-time-step metric.
 - Final verification found that the former pendulum training-stability target exposed a method-specific training objective. Removed `pendulum_training_stability_scaled` from `scoring/reference.json`, existing score files, split evaluators, and method-agnostic scoring documentation.
 - Syntax checks and `python validate.py --compare` pass locally; a CPU validation job will regenerate `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` inside the packaged environment.
+- Job `a5050121-b44` completed on the CPU test resource in about two minutes, regenerated standalone/train/test scores, and passed `python validate.py --compare`.
+- Restored the milestone to `core_claim_plus` because the corrected standalone cart-pole result still shows GPC+ outperforming same-slice SPC and the warm-start claim holds on cart-pole.
 
 ## Remaining
 
 - Future expansion: reproduce double-cart-pole or the crane domain-randomization experiment.
 - Future expansion: run additional random seeds to estimate variance of the small GPC+ vs SPC gap.
-- Immediate next step: inspect corrected realized-cost scores after the submitted CPU validation job completes and restore `core_claim_plus` only if the cart-pole expansion remains supported.
+- Future improvement: broaden the evaluator artifact interface so from-scratch methods can be scored without matching this reproduction's checkpoint schema.
 
 ## Issues
 
@@ -87,6 +94,7 @@
 - Cart-pole job `d2ef095f-d66` was a scheduler/runtime failure on the CPU-test resource, not a method failure. The next submission requests one GPU and uses resume checkpoints to avoid losing progress if interrupted.
 - Cart-pole job `05c5c91c-2cd` resolved the corrected cart-pole expansion and supports `core_claim_plus`.
 - The previous `core_claim_plus` score set used predicted planning-horizon costs as the closed-loop cost metric. This turn corrected the evaluator to use realized one-step costs; the old cart-pole plus claim is pending revalidation under the corrected metric.
+- Job `a5050121-b44` resolved the corrected-metric validation and supports restoring `core_claim_plus`; held-out cart-pole policy performance is weaker than the standalone score, so multi-seed or larger-scale cart-pole validation remains a limitation.
 - The previous scoring contract included a pendulum training-loss experiment that was too specific to this reproduction's internal method. Final verification removed it so from-scratch agents are scored only on controller behavior and constraints.
 - The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
 - The pendulum scores are on a different numeric scale than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
