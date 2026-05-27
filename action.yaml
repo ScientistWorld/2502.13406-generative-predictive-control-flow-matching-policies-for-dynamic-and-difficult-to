@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reproduced the paper's GPC method on pendulum and a corrected cart-pole setting. Final scores support the core GPC+/warm-start claims on pendulum and an additional cart-pole experiment; environment and scoring are packaged."
+notes: "Reproduced the paper's GPC method on pendulum and a corrected cart-pole setting. Cart-pole scores now use scale-normalized primary metrics while retaining raw clean-room costs; validation passes and the environment is packaged."

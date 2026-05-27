@@ -38,6 +38,9 @@
   - GPC+: `avg_cost_per_step = 0.686`, `success_rate = 0.667`, `action_delta = 0.242`
   - No-warm-start GPC: `avg_cost_per_step = 1.140`, `success_rate = 0.583`, `action_delta = 0.322`
   - Training target cost improved from `2.065` to `0.873`; flow loss decreased from `0.264` to `0.140`.
+- Cart-pole normalized scores used for paper consistency:
+  - Policy-performance primary metric `paper_scaled_cost_per_step`: SPC `2.900`, GPC `3.990`, GPC+ `2.627`
+  - Warm-start primary metric `relative_cost_to_no_warm_start`: no warm start `1.000`, full warm start `0.914`
 - Interpretation: the corrected cart-pole run supports an additional-setting claim. GPC+ improves cost over SPC at the same success rate, and warm-starting makes direct GPC far smoother while also lowering cost relative to no warm start.
 
 ## Current Milestone
@@ -58,7 +61,8 @@
 - Job `d2ef095f-d66` was killed with exit `-9` after CPU-test preemption/orphaning. The partial corrected run was numerically healthy: target cost fell from `2.065` to `0.877`, and flow loss decreased from `0.260` to `0.146` before preemption; after restart it again reached iteration 4 with the same decreasing trend.
 - Added per-iteration resume state to `method/gpc_cartpole.py` and enabled it in `scripts/run.sh`, so future cart-pole jobs can continue from completed iterations instead of restarting after worker interruption.
 - Job `05c5c91c-2cd` completed on one GPU and passed validation. The final cart-pole scores show GPC+ better than SPC on cost at equal success rate, and warm-started direct GPC much smoother than no-warm-start GPC.
-- Updated the milestone to `core_claim_plus` and wrapped up the reproduction at that level.
+- Updated the cart-pole scoring contract so validation compares paper-scaled policy cost and no-warm-start-relative warm-start cost rather than raw clean-room cost units.
+- Updated the milestone to `core_claim_plus` and wrapped up the reproduction at that level after revalidation.
 
 ## Remaining
 
@@ -74,6 +78,7 @@
 - Cart-pole job `05c5c91c-2cd` resolved the corrected cart-pole expansion and supports `core_claim_plus`.
 - The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
 - The pendulum scores are on a different numeric scale than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
+- Initial cart-pole validation failed when raw clean-room costs were compared directly to approximate paper plot values. The evaluator now keeps raw costs but uses a paper-scaled primary metric for policy performance and a relative primary metric for warm-starting.
 
 ## Deviations from Paper
 

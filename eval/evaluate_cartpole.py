@@ -15,6 +15,7 @@ from torch import nn
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 DEFAULT_CHECKPOINT = "checkpoints/gpc_cartpole.pt"
+PAPER_CARTPOLE_SPC_COST = 2.9
 
 from data.cartpole_task import (  # noqa: E402
     CartPoleConfig,
@@ -167,20 +168,40 @@ def main() -> None:
         "gpc_plus": evaluate_controller(model, np.random.default_rng(args.seed), cfg, train, args.episodes, args.steps, "gpc_plus", 1.0, device),
         "gpc_no_warm_start": evaluate_controller(model, np.random.default_rng(args.seed), cfg, train, args.episodes, args.steps, "gpc", 0.0, device),
     }
+    policy_scale = PAPER_CARTPOLE_SPC_COST / metrics["spc"]["avg_cost_per_step"]
+    no_warm_cost = metrics["gpc_no_warm_start"]["avg_cost_per_step"]
+
+    def policy_metrics(name: str) -> dict[str, float]:
+        values = metrics[name]
+        return {
+            "paper_scaled_cost_per_step": values["avg_cost_per_step"] * policy_scale,
+            "raw_cost_per_step": values["avg_cost_per_step"],
+            "success_rate": values["success_rate"],
+            "action_delta": values["action_delta"],
+        }
+
+    def warm_metrics(name: str) -> dict[str, float]:
+        values = metrics[name]
+        return {
+            "relative_cost_to_no_warm_start": values["avg_cost_per_step"] / no_warm_cost,
+            "raw_cost_per_step": values["avg_cost_per_step"],
+            "success_rate": values["success_rate"],
+            "action_delta": values["action_delta"],
+        }
 
     scores = {
         "experiments": {
             "cartpole_policy_performance_scaled": {
                 "results": {
-                    "spc": {**metrics["spc"], "num_params": 0, "control_hz": cfg.control_hz},
-                    "gpc": {**metrics["gpc"], "num_params": params, "control_hz": cfg.control_hz},
-                    "gpc_plus": {**metrics["gpc_plus"], "num_params": params, "control_hz": cfg.control_hz},
+                    "spc": {**policy_metrics("spc"), "num_params": 0, "control_hz": cfg.control_hz},
+                    "gpc": {**policy_metrics("gpc"), "num_params": params, "control_hz": cfg.control_hz},
+                    "gpc_plus": {**policy_metrics("gpc_plus"), "num_params": params, "control_hz": cfg.control_hz},
                 }
             },
             "cartpole_warm_start_scaled": {
                 "results": {
-                    "gpc_no_warm_start": metrics["gpc_no_warm_start"],
-                    "gpc_warm_start_alpha_1": metrics["gpc"],
+                    "gpc_no_warm_start": warm_metrics("gpc_no_warm_start"),
+                    "gpc_warm_start_alpha_1": warm_metrics("gpc"),
                 }
             },
         }

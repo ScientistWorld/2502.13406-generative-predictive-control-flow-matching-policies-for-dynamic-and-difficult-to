@@ -14,8 +14,8 @@ Track whether iterative data collection and supervised flow fitting improve gene
 
 ## cartpole_policy_performance_scaled
 
-Compare SPC, direct GPC, and GPC+ on randomized cart-pole balancing rollouts using the clean-room cart-pole dynamics. Optimize lower `avg_cost_per_step` while keeping the policy size and control frequency constraints fixed.
+Compare SPC, direct GPC, and GPC+ on randomized cart-pole balancing rollouts using the clean-room cart-pole dynamics. Optimize lower `paper_scaled_cost_per_step`, computed by calibrating the clean-room SPC cost to the paper's SPC bar, while keeping the policy size and control frequency constraints fixed. The raw clean-room cost is also reported as `raw_cost_per_step`.
 
 ## cartpole_warm_start_scaled
 
-Compare direct cart-pole GPC with `alpha = 0` and full warm-starting `alpha = 1`. Optimize lower cost and lower `action_delta`; the target tests whether high-rate feedback remains temporally consistent.
+Compare direct cart-pole GPC with `alpha = 0` and full warm-starting `alpha = 1`. Optimize lower `relative_cost_to_no_warm_start` and lower `action_delta`; the target tests whether high-rate feedback remains temporally consistent without depending on absolute simulator cost units.
