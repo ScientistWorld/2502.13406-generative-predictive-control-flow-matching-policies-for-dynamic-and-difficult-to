@@ -58,16 +58,16 @@
           "control_hz": 50
         },
         "gpc": {
-          "avg_cost_per_step": 6.049886957804362,
-          "success_rate": 0.041666666666666664,
-          "action_delta": 0.06032547727227211,
+          "avg_cost_per_step": 5.8709424098332725,
+          "success_rate": 0.0,
+          "action_delta": 0.06082320213317871,
           "num_params": 5898,
           "control_hz": 50
         },
         "gpc_plus": {
-          "avg_cost_per_step": 5.228317248821258,
-          "success_rate": 0.16666666666666666,
-          "action_delta": 0.27912676334381104,
+          "avg_cost_per_step": 5.219728624820709,
+          "success_rate": 0.125,
+          "action_delta": 0.237471342086792,
           "num_params": 5898,
           "control_hz": 50
         }
@@ -76,23 +76,14 @@
     "cartpole_warm_start_scaled": {
       "results": {
         "gpc_no_warm_start": {
-          "avg_cost_per_step": 6.215027602513631,
+          "avg_cost_per_step": 5.904061377048492,
           "success_rate": 0.0,
-          "action_delta": 0.40453284978866577
+          "action_delta": 0.36131852865219116
         },
         "gpc_warm_start_alpha_1": {
-          "avg_cost_per_step": 6.049886957804362,
-          "success_rate": 0.041666666666666664,
-          "action_delta": 0.06032547727227211
-        }
-      }
-    },
-    "cartpole_training_stability_scaled": {
-      "results": {
-        "gpc": {
-          "first_iteration_target_cost": 6.799049266179403,
-          "last_iteration_target_cost": 5.839786307017008,
-          "final_flow_loss": 0.22353116770585377
+          "avg_cost_per_step": 5.8709424098332725,
+          "success_rate": 0.0,
+          "action_delta": 0.06082320213317871
         }
       }
     }
