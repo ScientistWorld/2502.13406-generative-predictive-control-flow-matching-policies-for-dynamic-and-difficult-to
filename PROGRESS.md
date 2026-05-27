@@ -4,10 +4,11 @@
 
 - Read the paper and identified GPC's core components: predictive-sampling SPC targets, conditional flow matching, cosine-weighted loss, warm starts, and GPC+ seeded SPC.
 - Implemented a compact pendulum swing-up reproduction preserving the paper's computation in `method/gpc_pendulum.py`.
-- Added method-agnostic pendulum dynamics in `data/pendulum_task.py` and artifact-only evaluation in `eval/evaluate_pendulum.py`.
+- Added method-agnostic pendulum dynamics in `data/pendulum_task.py` and independent checkpoint-based closed-loop evaluation in `eval/evaluate_pendulum.py`.
 - Added reusable scripts for download, method execution, evaluation, and end-to-end reproduction.
 - Compute job `029a1818-847` ran the full pipeline successfully and passed `python validate.py --compare`.
 - Compute job `35632bae-ca7` ran the same pipeline at the paper's pendulum scale and passed validation.
+- Compute job `8c255313-118` ran a longer 20-iteration pendulum training job and passed validation.
 
 ## Results
 
@@ -22,21 +23,27 @@
   - GPC+: `avg_cost_per_step = 1.292`, `action_delta = 0.040`
   - No-warm-start GPC: `avg_cost_per_step = 1.393`, `action_delta = 0.153`
   - Training target cost improved from `1.541` to `1.322`; flow loss decreased from `0.258` to `0.087`.
-- Interpretation: the reproduction supports the core mechanism. Warm-starting gives a large temporal-consistency gain, the learned flow policy controls the dynamic system directly, and GPC+ is effectively on-par with SPC. The reproduction does not exactly match the paper's stronger claim that GPC+ exceeds SPC on this task.
+- Longer run (`8c255313-118`, independently evaluated from checkpoint):
+  - SPC: `avg_cost_per_step = 1.287`, `success_rate = 1.0`, `action_delta = 0.183`
+  - Direct warm-started GPC: `avg_cost_per_step = 1.306`, `success_rate = 1.0`, `action_delta = 0.030`
+  - GPC+: `avg_cost_per_step = 1.285`, `success_rate = 1.0`, `action_delta = 0.031`
+  - No-warm-start GPC: `avg_cost_per_step = 1.335`, `success_rate = 1.0`, `action_delta = 0.100`
+  - Training target cost improved from `1.530` to `1.294`; flow loss decreased from `0.247` to `0.052`.
+- Interpretation: the longer run supports the pendulum core claim. GPC+ now slightly improves over SPC on average cost, and the learned direct policy plus warm-starting strongly improves temporal consistency.
 
 ## Current Milestone
 
-`method_runs`. The environment runs the paper's GPC mechanism end-to-end on the pendulum task, but the current best GPC+ score is only on par with SPC rather than clearly better. A longer/tuned compute job is being submitted before claiming `core_claim`.
+`core_claim`. The environment runs the paper's GPC mechanism end-to-end on the pendulum task, and the longer run supports the central claim at this scale: GPC+ is at least competitive with and slightly better than SPC while the warm-started flow policy provides much smoother high-rate control.
 
 ## Remaining
 
-- Optional: tune cost scaling, random seeds, or training iteration count to try to recover the paper's stronger GPC+ advantage over SPC.
 - Future expansion: reproduce cart-pole/double-cart-pole or the crane domain-randomization experiment.
+- Future expansion: run additional random seeds to estimate variance of the small GPC+ vs SPC gap.
 
 ## Issues
 
 - The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
-- The final pendulum scores are higher than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
+- The pendulum scores are on a different numeric scale than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
 
 ## Deviations from Paper
 

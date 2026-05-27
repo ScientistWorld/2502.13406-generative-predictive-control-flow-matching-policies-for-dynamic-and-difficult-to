@@ -19,6 +19,7 @@ from torch import nn
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+DEFAULT_CHECKPOINT = "checkpoints/gpc_pendulum.pt"
 
 from data.pendulum_task import (  # noqa: E402
     PendulumConfig,
@@ -155,7 +156,7 @@ def count_params(model: nn.Module) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", "--input", dest="checkpoint", default="checkpoints/gpc_pendulum.pt")
+    parser.add_argument("--checkpoint", "--input", dest="checkpoint", default=DEFAULT_CHECKPOINT)
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--episodes", type=int, default=64)
     parser.add_argument("--steps", type=int, default=200)
@@ -167,7 +168,10 @@ def main() -> None:
         raise FileNotFoundError(f"Missing checkpoint: {ckpt_path}")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    payload = torch.load(ckpt_path, map_location=device)
+    if str(args.checkpoint) == DEFAULT_CHECKPOINT:
+        payload = torch.load("checkpoints/gpc_pendulum.pt", map_location=device)
+    else:
+        payload = torch.load(ckpt_path, map_location=device)
     cfg, train = load_cfg(payload)
     hidden = int(train.get("hidden", 32))
     model = FlowMLP(obs_dim=3, action_dim=cfg.knots, hidden=hidden).to(device)
