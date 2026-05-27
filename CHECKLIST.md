@@ -13,4 +13,4 @@
 - [x] Run compute job and inspect scores
 - [x] Update milestone after job completion
 - [x] Iterate if scores do not support the core claim
-- [x] Package final `core_claim` reproduction state
+- [x] Package final `core_claim_plus` reproduction state

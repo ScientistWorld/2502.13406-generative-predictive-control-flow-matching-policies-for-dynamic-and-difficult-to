@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: core_claim
-notes: "Rerun corrected cart-pole GPC expansion with per-iteration resume checkpoints after CPU-test preemption killed the healthy prior run. Request one GPU to avoid the one-hour CPU-test resource and to use the method's CUDA path where available."
+milestone: core_claim_plus
+notes: "Reproduced the paper's GPC method on pendulum and a corrected cart-pole setting. Final scores support the core GPC+/warm-start claims on pendulum and an additional cart-pole experiment; environment and scoring are packaged."

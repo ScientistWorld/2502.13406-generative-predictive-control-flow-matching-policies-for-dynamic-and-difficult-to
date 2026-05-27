@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -29,5 +29,10 @@
 - Partial corrected cart-pole training was healthy: target cost dropped from `2.065` to below `0.9`, and flow loss decreased from `0.260` to `0.146` before the first worker was preempted.
 - Added per-iteration cart-pole resume checkpoints and prepared the same corrected run on one GPU so progress survives future interruptions.
 
+### [2026-05-27 14:55] - core_claim_plus
+- Job `05c5c91c-2cd` completed the corrected cart-pole run and passed `python validate.py --compare`.
+- On cart-pole, GPC+ improved over SPC on average cost (`0.686` vs `0.758`) with the same success rate (`0.667`) while preserving Table III's parameter-count and 50 Hz control-rate constraints.
+- Warm-started direct GPC remained much smoother than no-warm-start GPC (`action_delta = 0.017` vs `0.322`) and lower cost (`1.043` vs `1.140`), supporting the warm-start claim on a second setting.
+
 ## Stop Justification
-- Not stopped. Preparing a follow-up job to test the same GPC procedure on cart-pole.
+- Stopped at `core_claim_plus`: the paper's GPC loop is reproduced on pendulum and an additional cart-pole setting. Remaining double-cart-pole/crane experiments require additional clean-room task implementations beyond the current reproduction budget.

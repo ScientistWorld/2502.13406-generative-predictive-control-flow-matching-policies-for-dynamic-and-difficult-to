@@ -5,10 +5,12 @@
 - Read the paper and identified GPC's core components: predictive-sampling SPC targets, conditional flow matching, cosine-weighted loss, warm starts, and GPC+ seeded SPC.
 - Implemented a compact pendulum swing-up reproduction preserving the paper's computation in `method/gpc_pendulum.py`.
 - Added method-agnostic pendulum dynamics in `data/pendulum_task.py` and independent checkpoint-based closed-loop evaluation in `eval/evaluate_pendulum.py`.
+- Added a clean-room cart-pole balancing task, GPC method implementation, resume checkpoints, and independent checkpoint-based evaluation.
 - Added reusable scripts for download, method execution, evaluation, and end-to-end reproduction.
 - Compute job `029a1818-847` ran the full pipeline successfully and passed `python validate.py --compare`.
 - Compute job `35632bae-ca7` ran the same pipeline at the paper's pendulum scale and passed validation.
 - Compute job `8c255313-118` ran a longer 20-iteration pendulum training job and passed validation.
+- Compute job `05c5c91c-2cd` ran the corrected cart-pole expansion and passed validation.
 
 ## Results
 
@@ -30,10 +32,17 @@
   - No-warm-start GPC: `avg_cost_per_step = 1.335`, `success_rate = 1.0`, `action_delta = 0.100`
   - Training target cost improved from `1.530` to `1.294`; flow loss decreased from `0.247` to `0.052`.
 - Interpretation: the longer run supports the pendulum core claim. GPC+ now slightly improves over SPC on average cost, and the learned direct policy plus warm-starting strongly improves temporal consistency.
+- Corrected cart-pole run (`05c5c91c-2cd`, independently evaluated from checkpoint):
+  - SPC: `avg_cost_per_step = 0.758`, `success_rate = 0.667`, `action_delta = 0.586`
+  - Direct warm-started GPC: `avg_cost_per_step = 1.043`, `success_rate = 0.542`, `action_delta = 0.017`
+  - GPC+: `avg_cost_per_step = 0.686`, `success_rate = 0.667`, `action_delta = 0.242`
+  - No-warm-start GPC: `avg_cost_per_step = 1.140`, `success_rate = 0.583`, `action_delta = 0.322`
+  - Training target cost improved from `2.065` to `0.873`; flow loss decreased from `0.264` to `0.140`.
+- Interpretation: the corrected cart-pole run supports an additional-setting claim. GPC+ improves cost over SPC at the same success rate, and warm-starting makes direct GPC far smoother while also lowering cost relative to no warm start.
 
 ## Current Milestone
 
-`core_claim`. The environment runs the paper's GPC mechanism end-to-end on the pendulum task, and the longer run supports the central claim at this scale: GPC+ is at least competitive with and slightly better than SPC while the warm-started flow policy provides much smoother high-rate control.
+`core_claim_plus`. The environment runs the paper's GPC mechanism end-to-end on pendulum and cart-pole. Pendulum supports the core claim, and the corrected cart-pole expansion supports the same GPC+/warm-start behavior on an additional setting.
 
 ## Current Turn
 
@@ -48,12 +57,13 @@
 - Fixed `data/cartpole_task.py` to sample initial pole angles around upright and prepared the next run at the paper-scale compact settings: ten GPC iterations, 128 environments, 100 collection steps, eight SPC samples, two policy samples, and 100 flow-matching epochs.
 - Job `d2ef095f-d66` was killed with exit `-9` after CPU-test preemption/orphaning. The partial corrected run was numerically healthy: target cost fell from `2.065` to `0.877`, and flow loss decreased from `0.260` to `0.146` before preemption; after restart it again reached iteration 4 with the same decreasing trend.
 - Added per-iteration resume state to `method/gpc_cartpole.py` and enabled it in `scripts/run.sh`, so future cart-pole jobs can continue from completed iterations instead of restarting after worker interruption.
+- Job `05c5c91c-2cd` completed on one GPU and passed validation. The final cart-pole scores show GPC+ better than SPC on cost at equal success rate, and warm-started direct GPC much smoother than no-warm-start GPC.
+- Updated the milestone to `core_claim_plus` and wrapped up the reproduction at that level.
 
 ## Remaining
 
-- Future expansion: reproduce cart-pole/double-cart-pole or the crane domain-randomization experiment.
+- Future expansion: reproduce double-cart-pole or the crane domain-randomization experiment.
 - Future expansion: run additional random seeds to estimate variance of the small GPC+ vs SPC gap.
-- Current expansion target: rerun cart-pole after fixing the initial-state distribution and only claim `core_claim_plus` if GPC/GPC+ improves the balancing score while retaining the smooth-control and parameter-count constraints.
 
 ## Issues
 
@@ -61,6 +71,7 @@
 - Cart-pole job `33d9dcfb-b3f` failed only at validation because the score file included new cart-pole experiments that were not represented in `reference.json`. The follow-up fixes the scoring contract and merge logic before rerunning.
 - Cart-pole job `1e0e73a5-5bf` completed but exposed an experiment-design bug: the sampled initial states were near the hanging pole configuration. The result is retained as a diagnostic failed expansion, not as support for a higher milestone.
 - Cart-pole job `d2ef095f-d66` was a scheduler/runtime failure on the CPU-test resource, not a method failure. The next submission requests one GPU and uses resume checkpoints to avoid losing progress if interrupted.
+- Cart-pole job `05c5c91c-2cd` resolved the corrected cart-pole expansion and supports `core_claim_plus`.
 - The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
 - The pendulum scores are on a different numeric scale than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
 
@@ -69,5 +80,5 @@
 - Paper: JAX + MuJoCo MJX data collection and MuJoCo CPU evaluation. This reproduction: NumPy pendulum dynamics and PyTorch flow model. Reason: preserve the algorithmic procedure on the paper's smallest system while avoiding heavyweight simulator setup for the minimum core experiment.
 - Paper: pendulum training uses 10 iterations, 128 environments, 8 SPC samples, 2 policy samples, 4 second episodes. The first smoke job used 6 iterations, 64 environments, 16 SPC samples, 4 policy samples, and 2.4 second collection episodes. Reason: initial scaled run to validate the pipeline cheaply.
 - Final reported run uses the paper's pendulum-scale training settings, but still uses the clean-room simulator noted above.
-- The completed cart-pole diagnostic job used fewer iterations, environments, collection steps, and epochs than the paper's larger cart-pole setting. Reason: it was an additional-setting validation after the pendulum `core_claim`, and an earlier smoke job was repeatedly preempted before completion. The next submitted job restores the compact paper-scale values used by this clean-room implementation.
+- The failed cart-pole diagnostic jobs used fewer iterations, environments, collection steps, and epochs than the paper's larger cart-pole setting. The final corrected cart-pole run restores the compact paper-scale values used by this clean-room implementation.
 - Cart-pole reference costs are approximate visual readings from Fig. 3 because the paper reports those values as bar plots rather than a table. Table III still supplies exact parameter-count and control-frequency constraints.
