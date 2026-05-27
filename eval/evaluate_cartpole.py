@@ -21,6 +21,7 @@ from data.cartpole_task import (  # noqa: E402
     CartPoleConfig,
     dynamics_step,
     observe,
+    running_cost,
     rollout_cost,
     sample_initial_states,
 )
@@ -115,7 +116,7 @@ def evaluate_controller(
         else:
             raise ValueError(mode)
         action = target[:, 0]
-        total_cost += float(np.sum(rollout_cost(states, target[:, : cfg.knots], cfg) / cfg.horizon_steps))
+        total_cost += float(np.sum(running_cost(states, action, cfg)))
         if k > 0:
             smooth_terms.append(np.abs(action - last_action))
         states = dynamics_step(states, action, cfg)

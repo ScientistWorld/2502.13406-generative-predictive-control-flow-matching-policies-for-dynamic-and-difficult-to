@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -50,5 +50,10 @@
 - Cleaned method-agnostic problem, evaluation, experiment, target, constraint, and direction documentation so from-scratch agents see the task and metrics without solution-specific procedure.
 - Revalidated the score contract and train/test split checks with `python validate.py --compare`.
 
+### [2026-05-27 15:55] - core_claim
+- External audit found the reusable evaluator was scoring each applied action by the controller's predicted planning-horizon cost rather than the realized one-step closed-loop running cost reported by the paper.
+- Corrected pendulum and cart-pole standalone/train/test evaluators through their shared controller scoring path to accumulate realized one-step cost.
+- Kept `core_claim` as the conservative current milestone while a CPU validation job regenerates the score files under the corrected metric.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Pending corrected-metric validation job.

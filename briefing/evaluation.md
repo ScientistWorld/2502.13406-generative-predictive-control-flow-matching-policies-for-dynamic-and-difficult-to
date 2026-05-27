@@ -4,7 +4,7 @@ Run `bash scripts/evaluate.sh [checkpoint_or_directory] [output_json]` after a c
 
 Primary metrics:
 
-- Pendulum uses `avg_cost_per_step`: lower is better. This is the average finite-horizon task cost under randomized closed-loop rollouts.
+- Pendulum uses `avg_cost_per_step`: lower is better. This is the realized one-step task cost averaged over randomized closed-loop rollouts, matching the paper's average-cost-per-time-step metric.
 - Cart-pole policy performance uses `cost_ratio_to_spc`: lower is better. This compares each controller against the same-slice sampling baseline without relying on identical absolute simulator cost units.
 - Cart-pole temporal-consistency performance uses `relative_cost_to_no_warm_start`: lower is better. This compares a temporally initialized controller against the same controller run from an uninitialized action sequence.
 

@@ -25,6 +25,7 @@ from data.pendulum_task import (  # noqa: E402
     PendulumConfig,
     dynamics_step,
     observe,
+    running_cost,
     rollout_cost,
     sample_initial_states,
 )
@@ -133,7 +134,7 @@ def evaluate_controller(
             raise ValueError(mode)
 
         action = target[:, 0]
-        total_cost += float(np.sum(rollout_cost(states, target[:, : cfg.knots], cfg) / cfg.horizon_steps))
+        total_cost += float(np.sum(running_cost(states, action, cfg)))
         if k > 0:
             smooth_terms.append(np.abs(action - last_action))
         states = dynamics_step(states, action, cfg)
@@ -154,12 +155,48 @@ def count_params(model: nn.Module) -> int:
     return int(sum(p.numel() for p in model.parameters()))
 
 
+def flow_validation_loss(
+    model: FlowMLP,
+    rng: np.random.Generator,
+    cfg: PendulumConfig,
+    train: dict,
+    examples: int,
+    device: torch.device,
+) -> float:
+    sigma = float(train.get("sigma", 0.75))
+    gamma = float(train.get("gamma", 2.0))
+    spc_samples = max(int(train.get("spc_samples", 8)), 32)
+    states = sample_initial_states(examples, rng)
+    prev = np.clip(rng.normal(0.0, sigma, size=(examples, cfg.knots)), -1.0, 1.0).astype(np.float32)
+    obs = observe(states)
+    target = predictive_sampling(states, prev, rng, cfg, sigma, spc_samples)
+
+    obs_t = torch.as_tensor(obs, dtype=torch.float32, device=device)
+    prev_t = torch.as_tensor(prev, dtype=torch.float32, device=device)
+    target_t = torch.as_tensor(target, dtype=torch.float32, device=device)
+    u0 = torch.as_tensor(rng.normal(size=target.shape), dtype=torch.float32, device=device)
+    t = torch.as_tensor(rng.random((examples, 1)), dtype=torch.float32, device=device)
+    u_t = t * target_t + (1.0 - t) * u0
+    desired = target_t - u0
+    update = target_t - prev_t
+    flow_dir = target_t - u0
+
+    model.eval()
+    with torch.no_grad():
+        pred = model(u_t, obs_t, t)
+        cos = nn.functional.cosine_similarity(update, flow_dir, dim=-1, eps=1e-6)
+        weight = torch.exp(-gamma * (1.0 - cos))
+        loss = (weight * torch.mean((pred - desired) ** 2, dim=-1)).mean()
+    return float(loss.cpu())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", "--input", dest="checkpoint", default=DEFAULT_CHECKPOINT)
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--episodes", type=int, default=64)
     parser.add_argument("--steps", type=int, default=200)
+    parser.add_argument("--flow-examples", type=int, default=512)
     parser.add_argument("--seed", type=int, default=1007)
     args = parser.parse_args()
 
@@ -223,12 +260,16 @@ def main() -> None:
         }
     }
     if history:
+        heldout_loss = flow_validation_loss(
+            model, np.random.default_rng(eval_seed + 17), cfg, train, args.flow_examples, device
+        )
         scores["experiments"]["pendulum_training_stability_scaled"] = {
             "results": {
                 "gpc": {
                     "first_iteration_target_cost": history[0]["spc_target_cost"],
                     "last_iteration_target_cost": history[-1]["spc_target_cost"],
                     "final_flow_loss": history[-1]["flow_loss"],
+                    "heldout_final_flow_loss": heldout_loss,
                 }
             }
         }
