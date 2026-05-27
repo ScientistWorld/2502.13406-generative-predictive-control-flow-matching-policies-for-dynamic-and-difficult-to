@@ -1,14 +1,5 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+This workspace reproduces the core idea of "Generative Predictive Control: Flow Matching Policies for Dynamic, Difficult-to-Demonstrate Tasks" on the paper's smallest benchmark, pendulum swing-up.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+The environment generates its own supervision by running predictive-sampling control in simulation, trains a conditional flow-matching policy on the resulting action sequences, and evaluates direct GPC, warm-started GPC, GPC+, and SPC through a reusable scoring interface.

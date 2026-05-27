@@ -10,5 +10,8 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/gpc_pendulum.py \
+  --output checkpoints/gpc_pendulum.pt \
+  --metrics checkpoints/gpc_pendulum_metrics.json
+
+bash scripts/evaluate.sh checkpoints/gpc_pendulum_metrics.json scoring/scores.json

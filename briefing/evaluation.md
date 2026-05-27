@@ -1,15 +1,16 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Run `bash scripts/evaluate.sh` after a method has written `checkpoints/gpc_pendulum_metrics.json`. The evaluator is method-agnostic: it only reads the artifact and writes `scoring/scores.json`.
 
-## Metrics
+Primary metric:
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `avg_cost_per_step`: lower is better. This is the average finite-horizon pendulum cost under randomized closed-loop rollouts.
 
-## Baselines and Targets
+Additional metrics:
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+- `success_rate`: fraction of rollouts ending near upright with low angular velocity.
+- `action_delta`: mean absolute change between consecutive applied actions, lower is smoother.
+- `num_params`: policy parameter count constraint for learned methods.
+- `control_hz`: closed-loop control frequency constraint from the paper setup.
 
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The first reproduction target is the pendulum policy-performance comparison: SPC, direct GPC, and GPC+. A second target compares direct GPC with and without full warm-starting. A third target records whether the iterative training loop improves the quality of generated SPC targets.

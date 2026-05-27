@@ -1,17 +1,7 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Train and evaluate a controller for torque-limited pendulum swing-up. The system starts near the stable downward equilibrium and must swing to the upright configuration, then remain balanced under a 50 Hz receding-horizon feedback loop.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The observable state is `[sin(theta), cos(theta), theta_dot]`. Actions are normalized torques in `[-1, 1]`, mapped to the physical torque limit by the task dynamics. Each controller outputs a short action sequence represented by five zero-order-hold knots over a 0.5 second horizon; only the first action is applied before replanning.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+Success is measured by closed-loop cost per timestep and final upright rate over randomized initial states. Action smoothness is also reported as a constraint metric because the paper emphasizes temporal consistency at high feedback rates.

@@ -1,0 +1,62 @@
+{
+  "experiments": {
+    "pendulum_policy_performance_scaled": {
+      "description": "Pendulum policy performance from Fig. 3a. Cost values are read approximately from the paper figure; parameter count and control frequency come from Table III.",
+      "weight": 0.54,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {"higher_is_better": false, "coefficient": 1.0},
+        "success_rate": {"higher_is_better": true, "coefficient": 0.4},
+        "action_delta": {"higher_is_better": false, "coefficient": -0.1},
+        "num_params": {"higher_is_better": false, "coefficient": -0.2},
+        "control_hz": {"higher_is_better": true, "coefficient": 0.1}
+      },
+      "results": {
+        "spc": {"type": "baseline", "avg_cost_per_step": 0.92, "success_rate": 0.0, "action_delta": 0.0, "num_params": 0, "control_hz": 50},
+        "gpc": {"type": "proposed", "avg_cost_per_step": 0.80, "success_rate": 0.0, "action_delta": 0.0, "num_params": 1541, "control_hz": 50},
+        "gpc_plus": {"type": "proposed", "avg_cost_per_step": 0.74, "success_rate": 0.0, "action_delta": 0.0, "num_params": 1541, "control_hz": 50}
+      }
+    },
+    "pendulum_warm_start_scaled": {
+      "description": "Pendulum warm-start comparison from Fig. 3b. Cost values are read approximately from the paper figure.",
+      "weight": 0.3,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {"higher_is_better": false, "coefficient": 1.0},
+        "success_rate": {"higher_is_better": true, "coefficient": 0.4},
+        "action_delta": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "gpc_no_warm_start": {"type": "proposed", "avg_cost_per_step": 0.92, "success_rate": 0.0, "action_delta": 0.0},
+        "gpc_warm_start_alpha_1": {"type": "proposed", "avg_cost_per_step": 0.82, "success_rate": 0.0, "action_delta": 0.0}
+      }
+    },
+    "pendulum_training_stability_scaled": {
+      "description": "Training stability target from Fig. 5: GPC should improve SPC-generated policy sample quality over iterations while optimizing the supervised flow loss.",
+      "weight": 0.15,
+      "primary_metric": "last_iteration_target_cost",
+      "metrics": {
+        "first_iteration_target_cost": {"higher_is_better": false, "coefficient": -0.2},
+        "last_iteration_target_cost": {"higher_is_better": false, "coefficient": 1.0},
+        "final_flow_loss": {"higher_is_better": false, "coefficient": 0.3}
+      },
+      "results": {
+        "gpc": {"type": "proposed", "first_iteration_target_cost": 0.9, "last_iteration_target_cost": 0.75, "final_flow_loss": 0.0}
+      }
+    },
+    "crane_domain_randomization": {
+      "description": "Luffing crane robustness from Table I. Lower total time to visit 50 targets is better. Included as a paper reference target, not reproduced by the first pendulum job.",
+      "weight": 0.01,
+      "primary_metric": "with_model_error_seconds",
+      "metrics": {
+        "nominal_seconds": {"higher_is_better": false, "coefficient": 0.5},
+        "with_model_error_seconds": {"higher_is_better": false, "coefficient": 1.0}
+      },
+      "results": {
+        "no_dr": {"type": "baseline", "nominal_seconds": 106, "with_model_error_seconds": 165},
+        "average_dr": {"type": "baseline", "nominal_seconds": 103, "with_model_error_seconds": 184},
+        "cvar_dr": {"type": "proposed", "nominal_seconds": 133, "with_model_error_seconds": 139}
+      }
+    }
+  }
+}
