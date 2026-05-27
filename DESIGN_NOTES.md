@@ -22,3 +22,9 @@
 - `validate.py --reference-only` passes, but its heuristic still warns that `eval/train/evaluate.py` and `eval/test/evaluate.py` regenerate rollouts. This is expected for closed-loop control scoring, but the runner should verify that scores actually change when checkpoint weights change. The evaluators read `.pt` checkpoint artifacts and load `model_state`; a future method must produce compatible checkpoint artifacts unless the interface is broadened.
 - Success rates may saturate on pendulum for strong methods, so cost, SPC-normalized cost ratio, action smoothness, and parameter constraints should carry the distinction.
 - Test and train differ by held-out RNG seeds, not by task family or dynamics parameters. This is calibrated for a lightweight repeated benchmark, but it mainly catches seed overfit and metric gaming rather than large distribution-shift failures.
+
+## Real-Run Result
+
+- Job `ad4f3ba9-5bd` completed successfully on CPU and generated `scoring/scores_train.json` and `scoring/scores_test.json`.
+- The final split has 5 experiments, 11 method entries, and 62 metric values per slice. Method keys match exactly between train and test, no `null`/NaN values remain, and validator checks pass.
+- Primary train/test gaps are small on pendulum, moderate on cart-pole policy performance, and non-identical for the held-out flow-validation metric. Cart-pole remains the hardest slice: GPC+ is near SPC on train and worse on test, while warm-starting still improves cost and action smoothness relative to no warm-starting.

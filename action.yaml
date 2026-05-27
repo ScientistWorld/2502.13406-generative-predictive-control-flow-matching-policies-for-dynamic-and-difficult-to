@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Re-run train/test evaluation after replacing unsplittable pendulum history primary with held-out flow validation loss."
+notes: "Held-out RNG-seed split; 62 train metrics, 62 test metrics; validator passes with matching method keys and non-identical primary metrics. Pendulum gaps are small; cart-pole policy/warm-start gaps are moderate but not collapsed."
