@@ -43,16 +43,21 @@
 - Reduced the submitted cart-pole expansion defaults to a smaller but still nontrivial GPC run: four iterations, 48 environments, 60 collection steps, six SPC candidates, one policy candidate, and 20 supervised epochs.
 - Job `33d9dcfb-b3f` completed that smaller run but validation failed because `reference.json` did not yet include cart-pole experiments. The run produced valid artifacts and showed improved target quality, but GPC+ remained close to the SPC baseline rather than clearly better.
 - Added cart-pole policy-performance and warm-start score definitions, documented them in the scoring files, removed the stale cart-pole training-stability score group, and increased the next cart-pole configuration to eight iterations, 64 environments, 80 collection steps, eight SPC samples, two policy samples, and 40 epochs.
+- Job `1e0e73a5-5bf` completed and passed validation with the expanded cart-pole score contract. The result did not justify `core_claim_plus`: SPC reached `avg_cost_per_step = 5.069`, GPC reached `5.871`, and GPC+ reached `5.220`, while warm-started GPC reduced `action_delta` from `0.361` to `0.061`.
+- Audited the cart-pole task after the weak result and found the initial-state distribution was sampling the pole near `theta = 0`, while this clean-room task defines upright as `theta = pi`. That made the expansion a swing-up problem rather than the paper's cart-pole balancing setting.
+- Fixed `data/cartpole_task.py` to sample initial pole angles around upright and prepared the next run at the paper-scale compact settings: ten GPC iterations, 128 environments, 100 collection steps, eight SPC samples, two policy samples, and 100 flow-matching epochs.
 
 ## Remaining
 
 - Future expansion: reproduce cart-pole/double-cart-pole or the crane domain-randomization experiment.
 - Future expansion: run additional random seeds to estimate variance of the small GPC+ vs SPC gap.
+- Current expansion target: rerun cart-pole after fixing the initial-state distribution and only claim `core_claim_plus` if GPC/GPC+ improves the balancing score while retaining the smooth-control and parameter-count constraints.
 
 ## Issues
 
 - Cart-pole job `29f1e098-28d` was cancelled after repeated test-node preemptions. The follow-up submission uses a normal CPU job and a smaller expansion configuration.
 - Cart-pole job `33d9dcfb-b3f` failed only at validation because the score file included new cart-pole experiments that were not represented in `reference.json`. The follow-up fixes the scoring contract and merge logic before rerunning.
+- Cart-pole job `1e0e73a5-5bf` completed but exposed an experiment-design bug: the sampled initial states were near the hanging pole configuration. The result is retained as a diagnostic failed expansion, not as support for a higher milestone.
 - The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
 - The pendulum scores are on a different numeric scale than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
 
@@ -61,5 +66,5 @@
 - Paper: JAX + MuJoCo MJX data collection and MuJoCo CPU evaluation. This reproduction: NumPy pendulum dynamics and PyTorch flow model. Reason: preserve the algorithmic procedure on the paper's smallest system while avoiding heavyweight simulator setup for the minimum core experiment.
 - Paper: pendulum training uses 10 iterations, 128 environments, 8 SPC samples, 2 policy samples, 4 second episodes. The first smoke job used 6 iterations, 64 environments, 16 SPC samples, 4 policy samples, and 2.4 second collection episodes. Reason: initial scaled run to validate the pipeline cheaply.
 - Final reported run uses the paper's pendulum-scale training settings, but still uses the clean-room simulator noted above.
-- Cart-pole expansion job uses fewer iterations, environments, collection steps, and policy candidates than the paper's larger cart-pole setting. Reason: the CPU-only follow-up is an additional-setting validation after the pendulum `core_claim`, and the larger smoke job was repeatedly preempted before completion.
+- The completed cart-pole diagnostic job used fewer iterations, environments, collection steps, and epochs than the paper's larger cart-pole setting. Reason: it was an additional-setting validation after the pendulum `core_claim`, and an earlier smoke job was repeatedly preempted before completion. The next submitted job restores the compact paper-scale values used by this clean-room implementation.
 - Cart-pole reference costs are approximate visual readings from Fig. 3 because the paper reports those values as bar plots rather than a table. Table III still supplies exact parameter-count and control-frequency constraints.

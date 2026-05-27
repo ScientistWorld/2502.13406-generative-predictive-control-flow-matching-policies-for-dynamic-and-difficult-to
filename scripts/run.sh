@@ -19,12 +19,12 @@ cd /home/user
 python validate.py --reference-only
 
 python method/gpc_cartpole.py \
-  --iterations "${CARTPOLE_GPC_ITERATIONS:-8}" \
-  --envs "${CARTPOLE_GPC_ENVS:-64}" \
-  --episode-steps "${CARTPOLE_GPC_EPISODE_STEPS:-80}" \
+  --iterations "${CARTPOLE_GPC_ITERATIONS:-10}" \
+  --envs "${CARTPOLE_GPC_ENVS:-128}" \
+  --episode-steps "${CARTPOLE_GPC_EPISODE_STEPS:-100}" \
   --spc-samples "${CARTPOLE_GPC_SPC_SAMPLES:-8}" \
   --policy-samples "${CARTPOLE_GPC_POLICY_SAMPLES:-2}" \
-  --epochs "${CARTPOLE_GPC_EPOCHS:-40}" \
+  --epochs "${CARTPOLE_GPC_EPOCHS:-100}" \
   --batch-size "${CARTPOLE_GPC_BATCH_SIZE:-128}" \
   --output checkpoints/gpc_cartpole.pt \
   --metrics checkpoints/gpc_cartpole_metrics.json \

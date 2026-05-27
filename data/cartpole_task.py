@@ -53,7 +53,7 @@ def observe(states: np.ndarray) -> np.ndarray:
 def sample_initial_states(n: int, rng: np.random.Generator) -> np.ndarray:
     x = rng.uniform(-0.15, 0.15, size=n).astype(np.float32)
     x_dot = rng.uniform(-0.25, 0.25, size=n).astype(np.float32)
-    theta = rng.uniform(-0.35, 0.35, size=n).astype(np.float32)
+    theta = (math.pi + rng.uniform(-0.75, 0.75, size=n)).astype(np.float32)
     theta_dot = rng.uniform(-0.4, 0.4, size=n).astype(np.float32)
     return np.stack([x, x_dot, theta, theta_dot], axis=-1)
 

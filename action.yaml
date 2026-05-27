@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Rerun cart-pole GPC expansion after fixing the missing reference experiments and stale-score merge. Uses a stronger 8-iteration cart-pole configuration, evaluates the checkpoint, merges only current cart-pole scores, and validates."
+notes: "Rerun cart-pole GPC expansion after fixing the initial-state distribution to match the paper's upright balancing task. Uses compact paper-scale cart-pole settings, evaluates the checkpoint, merges current cart-pole scores, and validates."

@@ -19,5 +19,10 @@
 - Added cart-pole policy-performance and warm-start experiments to the scoring contract using approximate Fig. 3 values and Table III constraints.
 - Fixed `scripts/run.sh` to validate the reference before regeneration, remove stale `cartpole_*` scores during merge, and retry cart-pole with a stronger configuration.
 
+### [2026-05-27 13:15] - core_claim
+- Job `1e0e73a5-5bf` completed and validated, but the cart-pole expansion did not support `core_claim_plus`: GPC+ remained slightly worse than SPC on cost.
+- Diagnosed the cart-pole setup as mismatched to the paper's balancing task: initial states placed the pole near the hanging configuration even though upright is `theta = pi`.
+- Fixed cart-pole initial states to sample around upright and prepared a paper-scale cart-pole training run.
+
 ## Stop Justification
 - Not stopped. Preparing a follow-up job to test the same GPC procedure on cart-pole.
