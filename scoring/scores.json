@@ -1,0 +1,52 @@
+{
+  "experiments": {
+    "pendulum_policy_performance_scaled": {
+      "results": {
+        "spc": {
+          "avg_cost_per_step": 1.2902190053241793,
+          "success_rate": 1.0,
+          "action_delta": 0.18348267674446106,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "gpc": {
+          "avg_cost_per_step": 1.340340999848995,
+          "success_rate": 1.0,
+          "action_delta": 0.02937537617981434,
+          "num_params": 1541,
+          "control_hz": 50
+        },
+        "gpc_plus": {
+          "avg_cost_per_step": 1.2258723034169816,
+          "success_rate": 1.0,
+          "action_delta": 0.04972480982542038,
+          "num_params": 1541,
+          "control_hz": 50
+        }
+      }
+    },
+    "pendulum_warm_start_scaled": {
+      "results": {
+        "gpc_no_warm_start": {
+          "avg_cost_per_step": 1.4361417370615528,
+          "success_rate": 1.0,
+          "action_delta": 0.23349931836128235
+        },
+        "gpc_warm_start_alpha_1": {
+          "avg_cost_per_step": 1.340340999848995,
+          "success_rate": 1.0,
+          "action_delta": 0.02937537617981434
+        }
+      }
+    },
+    "pendulum_training_stability_scaled": {
+      "results": {
+        "gpc": {
+          "first_iteration_target_cost": 2.3381830380608637,
+          "last_iteration_target_cost": 2.1653036492100606,
+          "final_flow_loss": 0.10602842627300156
+        }
+      }
+    }
+  }
+}
