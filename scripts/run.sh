@@ -28,6 +28,8 @@ python method/gpc_cartpole.py \
   --batch-size "${CARTPOLE_GPC_BATCH_SIZE:-128}" \
   --output checkpoints/gpc_cartpole.pt \
   --metrics checkpoints/gpc_cartpole_metrics.json \
+  --resume \
+  --resume-state checkpoints/gpc_cartpole_resume.pt \
   --skip-internal-eval
 
 python eval/evaluate_cartpole.py \

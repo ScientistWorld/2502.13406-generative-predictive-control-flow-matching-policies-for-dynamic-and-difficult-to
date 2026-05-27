@@ -46,6 +46,8 @@
 - Job `1e0e73a5-5bf` completed and passed validation with the expanded cart-pole score contract. The result did not justify `core_claim_plus`: SPC reached `avg_cost_per_step = 5.069`, GPC reached `5.871`, and GPC+ reached `5.220`, while warm-started GPC reduced `action_delta` from `0.361` to `0.061`.
 - Audited the cart-pole task after the weak result and found the initial-state distribution was sampling the pole near `theta = 0`, while this clean-room task defines upright as `theta = pi`. That made the expansion a swing-up problem rather than the paper's cart-pole balancing setting.
 - Fixed `data/cartpole_task.py` to sample initial pole angles around upright and prepared the next run at the paper-scale compact settings: ten GPC iterations, 128 environments, 100 collection steps, eight SPC samples, two policy samples, and 100 flow-matching epochs.
+- Job `d2ef095f-d66` was killed with exit `-9` after CPU-test preemption/orphaning. The partial corrected run was numerically healthy: target cost fell from `2.065` to `0.877`, and flow loss decreased from `0.260` to `0.146` before preemption; after restart it again reached iteration 4 with the same decreasing trend.
+- Added per-iteration resume state to `method/gpc_cartpole.py` and enabled it in `scripts/run.sh`, so future cart-pole jobs can continue from completed iterations instead of restarting after worker interruption.
 
 ## Remaining
 
@@ -58,6 +60,7 @@
 - Cart-pole job `29f1e098-28d` was cancelled after repeated test-node preemptions. The follow-up submission uses a normal CPU job and a smaller expansion configuration.
 - Cart-pole job `33d9dcfb-b3f` failed only at validation because the score file included new cart-pole experiments that were not represented in `reference.json`. The follow-up fixes the scoring contract and merge logic before rerunning.
 - Cart-pole job `1e0e73a5-5bf` completed but exposed an experiment-design bug: the sampled initial states were near the hanging pole configuration. The result is retained as a diagnostic failed expansion, not as support for a higher milestone.
+- Cart-pole job `d2ef095f-d66` was a scheduler/runtime failure on the CPU-test resource, not a method failure. The next submission requests one GPU and uses resume checkpoints to avoid losing progress if interrupted.
 - The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
 - The pendulum scores are on a different numeric scale than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
 

@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 0
+gpus: 1
 test: false
 milestone: core_claim
-notes: "Rerun cart-pole GPC expansion after fixing the initial-state distribution to match the paper's upright balancing task. Uses compact paper-scale cart-pole settings, evaluates the checkpoint, merges current cart-pole scores, and validates."
+notes: "Rerun corrected cart-pole GPC expansion with per-iteration resume checkpoints after CPU-test preemption killed the healthy prior run. Request one GPU to avoid the one-hour CPU-test resource and to use the method's CUDA path where available."

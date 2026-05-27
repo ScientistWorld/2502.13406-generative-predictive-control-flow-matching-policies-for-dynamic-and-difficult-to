@@ -26,6 +26,13 @@ from data.cartpole_task import (  # noqa: E402
 )
 
 
+def load_torch_checkpoint(path: Path, device: torch.device) -> dict:
+    try:
+        return torch.load(path, map_location=device, weights_only=False)
+    except TypeError:
+        return torch.load(path, map_location=device)
+
+
 @dataclass
 class TrainConfig:
     seed: int = 11
@@ -227,6 +234,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="checkpoints/gpc_cartpole.pt")
     parser.add_argument("--metrics", default="checkpoints/gpc_cartpole_metrics.json")
+    parser.add_argument("--resume-state", default="checkpoints/gpc_cartpole_resume.pt")
+    parser.add_argument("--resume", action="store_true", help="Resume from --resume-state if it exists.")
     parser.add_argument("--iterations", type=int, default=TrainConfig.iterations)
     parser.add_argument("--envs", type=int, default=TrainConfig.envs)
     parser.add_argument("--episode-steps", type=int, default=TrainConfig.episode_steps)
@@ -258,7 +267,43 @@ def main() -> None:
 
     obs_all, prev_all, target_all = [], [], []
     history = []
-    for it in range(tc.iterations):
+    resume_path = Path(args.resume_state)
+    if args.resume and resume_path.exists():
+        state = load_torch_checkpoint(resume_path, device)
+        saved_tc = state.get("train_config")
+        saved_cfg = state.get("task_config")
+        if saved_tc != asdict(tc) or saved_cfg != asdict(cfg):
+            raise ValueError(f"Resume state {resume_path} does not match the requested cart-pole configuration")
+        model.load_state_dict(state["model_state"])
+        obs_all = state["obs_all"]
+        prev_all = state["prev_all"]
+        target_all = state["target_all"]
+        history = state["history"]
+        rng.bit_generator.state = state["rng_state"]
+        if "torch_rng_state" in state:
+            torch.random.set_rng_state(state["torch_rng_state"].cpu())
+        if device.type == "cuda" and "cuda_rng_state_all" in state:
+            torch.cuda.set_rng_state_all(state["cuda_rng_state_all"])
+        print(json.dumps({"resumed_iterations": len(history), "resume_state": str(resume_path)}), flush=True)
+
+    def write_training_state() -> None:
+        payload = {
+            "model_state": model.state_dict(),
+            "train_config": asdict(tc),
+            "task_config": asdict(cfg),
+            "history": history,
+            "obs_all": obs_all,
+            "prev_all": prev_all,
+            "target_all": target_all,
+            "rng_state": rng.bit_generator.state,
+            "torch_rng_state": torch.random.get_rng_state(),
+        }
+        if device.type == "cuda":
+            payload["cuda_rng_state_all"] = torch.cuda.get_rng_state_all()
+        resume_path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(payload, resume_path)
+
+    for it in range(len(history), tc.iterations):
         obs, prev, target, spc_cost = collect_iteration(model if it > 0 else None, rng, cfg, tc, device)
         obs_all.append(obs)
         prev_all.append(prev)
@@ -266,6 +311,7 @@ def main() -> None:
         loss = train_flow(model, np.concatenate(obs_all), np.concatenate(prev_all), np.concatenate(target_all), tc, device)
         history.append({"iteration": it + 1, "spc_target_cost": spc_cost, "flow_loss": loss})
         print(json.dumps(history[-1]), flush=True)
+        write_training_state()
 
     ckpt = {
         "model_state": model.state_dict(),

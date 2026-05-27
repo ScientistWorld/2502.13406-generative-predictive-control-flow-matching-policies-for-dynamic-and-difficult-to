@@ -24,5 +24,10 @@
 - Diagnosed the cart-pole setup as mismatched to the paper's balancing task: initial states placed the pole near the hanging configuration even though upright is `theta = pi`.
 - Fixed cart-pole initial states to sample around upright and prepared a paper-scale cart-pole training run.
 
+### [2026-05-27 14:20] - core_claim
+- Job `d2ef095f-d66` was killed by the CPU-test worker after preemption/orphaning, not by a numerical failure.
+- Partial corrected cart-pole training was healthy: target cost dropped from `2.065` to below `0.9`, and flow loss decreased from `0.260` to `0.146` before the first worker was preempted.
+- Added per-iteration cart-pole resume checkpoints and prepared the same corrected run on one GPU so progress survives future interruptions.
+
 ## Stop Justification
 - Not stopped. Preparing a follow-up job to test the same GPC procedure on cart-pole.
