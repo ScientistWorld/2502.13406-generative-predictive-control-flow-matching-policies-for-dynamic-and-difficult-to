@@ -10,11 +10,11 @@ Compare direct GPC with `alpha = 0` and full warm-starting `alpha = 1`. Optimize
 
 ## pendulum_training_stability_scaled
 
-Track whether iterative data collection and supervised flow fitting improve generated target quality over training iterations. Optimize lower last-iteration target cost and final flow loss.
+Track whether iterative data collection and supervised flow fitting improve generated target quality over training iterations. Optimize lower held-out final flow loss; checkpoint-history target costs are reported as diagnostics because they are not split-specific.
 
 ## cartpole_policy_performance_scaled
 
-Compare SPC, direct GPC, and GPC+ on randomized cart-pole balancing rollouts using the clean-room cart-pole dynamics. Optimize lower `paper_scaled_cost_per_step`, computed by calibrating the clean-room SPC cost to the paper's SPC bar, while keeping the policy size and control frequency constraints fixed. The raw clean-room cost is also reported as `raw_cost_per_step`.
+Compare SPC, direct GPC, and GPC+ on randomized cart-pole balancing rollouts using the clean-room cart-pole dynamics. Optimize lower `cost_ratio_to_spc`, computed against the same-slice SPC baseline, while keeping the policy size and control frequency constraints fixed. The raw clean-room cost and historical plotted-scale cost are reported only as diagnostics.
 
 ## cartpole_warm_start_scaled
 

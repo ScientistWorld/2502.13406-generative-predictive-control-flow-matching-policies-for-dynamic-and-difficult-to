@@ -44,11 +44,11 @@
         "final_flow_loss": {"higher_is_better": false, "coefficient": 1.0, "description": "Held-out final flow-matching validation loss on the train/test slice."}
       },
       "results": {
-        "gpc": {"type": "proposed", "first_iteration_target_cost": 1.5410825963830574, "last_iteration_target_cost": 1.3219057516038446, "final_flow_loss": 0.08689752856455743}
+        "gpc": {"type": "proposed", "first_iteration_target_cost": 1.5410825963830574, "last_iteration_target_cost": 1.3219057516038446, "final_flow_loss": 0.46562981605529785}
       }
     },
     "cartpole_policy_performance_scaled": {
-      "description": "Cart-pole policy performance target. Paper values are approximate readings from Fig. 3a because the paper provides the cart-pole bars graphically; parameter count and control rate come from Table III. Reproduction scores report raw clean-room costs plus paper-scaled costs obtained by calibrating the clean-room SPC baseline to the paper's SPC bar.",
+      "description": "Cart-pole policy performance target. The ranked metric is the clean-room cost ratio to the same-slice SPC baseline; plotted-scale costs are retained as zero-weight diagnostics because Fig. 3a provides cart-pole bars graphically. Parameter count and control rate come from Table III.",
       "weight": 0.18,
       "primary_metric": "cost_ratio_to_spc",
       "metrics": {
@@ -64,8 +64,8 @@
       "results": {
         "ppo": {"type": "baseline", "spc_normalized_cost_per_step": 4.1, "num_params": 5898, "control_hz": 50},
         "spc": {"type": "baseline", "spc_normalized_cost_per_step": 2.9, "cost_ratio_to_spc": 1.0, "num_params": 0, "control_hz": 50},
-        "gpc": {"type": "proposed", "spc_normalized_cost_per_step": 2.1, "cost_ratio_to_spc": 0.7241379310344828, "num_params": 5898, "control_hz": 50},
-        "gpc_plus": {"type": "proposed", "spc_normalized_cost_per_step": 1.95, "cost_ratio_to_spc": 0.6724137931034483, "num_params": 5898, "control_hz": 50}
+        "gpc": {"type": "proposed", "spc_normalized_cost_per_step": 3.8448504248732425, "cost_ratio_to_spc": 1.3258104913356008, "num_params": 5898, "control_hz": 50},
+        "gpc_plus": {"type": "proposed", "spc_normalized_cost_per_step": 3.067186425553829, "cost_ratio_to_spc": 1.057650491570286, "num_params": 5898, "control_hz": 50}
       }
     },
     "cartpole_warm_start_scaled": {

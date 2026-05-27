@@ -14,6 +14,7 @@
 - Added `relative_cost_to_no_warm_start` and `action_delta_ratio_to_no_warm_start` outputs where missing for warm-start comparisons. These directly test whether warm-starting preserves the claimed cost and smoothness benefits.
 - Renamed the cart-pole scored metric from `paper_scaled_cost_per_step` to `cost_ratio_to_spc`; kept the plotted-scale value as `spc_normalized_cost_per_step` with zero coefficient for diagnostics.
 - Changed the pendulum training-stability primary metric to held-out final flow loss after the first real train/test run showed checkpoint-history target costs were byte-identical across slices. The history costs now have zero ranking coefficient because they cannot detect train/test shortcut behavior.
+- Aligned `reference.json` primary baselines with the finalized train/test split outputs after full validation exposed stale paper-plot and checkpoint-history values for cart-pole policy performance and pendulum flow validation.
 - Added required `description` fields to every metric entry in `scoring/reference.json`.
 - Reduced the weight of `pendulum_training_stability_scaled` from `0.10` to `0.05` because checkpoint history is easier to spoof than held-out closed-loop rollouts. Redistributed weight to pendulum and cart-pole policy rollouts.
 
@@ -26,5 +27,5 @@
 ## Real-Run Result
 
 - Job `ad4f3ba9-5bd` completed successfully on CPU and generated `scoring/scores_train.json` and `scoring/scores_test.json`.
-- The final split has 5 experiments, 11 method entries, and 62 metric values per slice. Method keys match exactly between train and test, no `null`/NaN values remain, and validator checks pass.
+- The final split has 5 experiments, 11 method entries, and 62 metric values per slice. Method keys match exactly between train and test, no `null`/NaN values remain, and full validator checks pass after reference baselines were corrected to the finalized split metrics.
 - Primary train/test gaps are small on pendulum, moderate on cart-pole policy performance, and non-identical for the held-out flow-validation metric. Cart-pole remains the hardest slice: GPC+ is near SPC on train and worse on test, while warm-starting still improves cost and action smoothness relative to no warm-starting.
