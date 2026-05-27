@@ -45,5 +45,10 @@
 - Made `scripts/evaluate.sh` score both completed tasks from a checkpoint directory and made `scripts/run.sh` regenerate missing method artifacts before train/test scoring.
 - Revalidated the score contract with `python validate.py --compare`.
 
+### [2026-05-27 15:50] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Cleaned method-agnostic problem, evaluation, experiment, target, constraint, and direction documentation so from-scratch agents see the task and metrics without solution-specific procedure.
+- Revalidated the score contract and train/test split checks with `python validate.py --compare`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

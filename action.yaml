@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final package audited: GPC method implemented, ratio score contract aligned, run/evaluate scripts regenerate and score both pendulum and cart-pole artifacts, validation passes."
+notes: "Final verification passed; method-agnostic docs cleaned, scoring contract validated, workspace ready with documented clean-room limitations."
