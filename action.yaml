@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: added SPC-normalized and warm-start ratio metrics, removed nonzero paper-named cart-pole metric, added metric descriptions, documented runtime concerns, and retained legacy paper_scaled_cost_per_step as zero-coefficient compatibility metric for existing scores.json. Notes: python validate.py passes; runner should verify checkpoint-weight sensitivity."
+notes: "Run evaluate_train.sh and evaluate_test.sh against frozen checkpoints; populate scoring/scores_train.json and scoring/scores_test.json."
