@@ -52,6 +52,7 @@
       "weight": 0.18,
       "primary_metric": "cost_ratio_to_spc",
       "metrics": {
+        "paper_scaled_cost_per_step": {"higher_is_better": false, "coefficient": 0.0, "description": "Legacy plotted-scale cart-pole cost retained only so stale reproduction score files validate; not used for ranking."},
         "spc_normalized_cost_per_step": {"higher_is_better": false, "coefficient": 0.0, "description": "Cart-pole cost on the historical plotted scale, reported for diagnostics but not scored."},
         "raw_cost_per_step": {"higher_is_better": false, "coefficient": 0.0, "description": "Unnormalized clean-room cart-pole cost, reported for diagnostics but not scored."},
         "cost_ratio_to_spc": {"higher_is_better": false, "coefficient": 1.0, "description": "Direct cost ratio to the same-slice SPC baseline, adding a scale-free anti-shortcut check."},
