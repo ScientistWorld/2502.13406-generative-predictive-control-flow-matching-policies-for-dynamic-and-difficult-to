@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke job: install dependencies, train the compact pendulum GPC reproduction, evaluate SPC/GPC/GPC+, and validate scores."
+milestone: method_runs
+notes: "Scaled CPU run using the paper's pendulum settings: 10 iterations, 128 envs, 4s collection episodes, 8 SPC samples, 2 policy samples, 10 epochs. Goal is to strengthen direct GPC/GPC+ and warm-start evidence for core_claim."
