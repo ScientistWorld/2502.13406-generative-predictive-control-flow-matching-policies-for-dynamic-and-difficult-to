@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Job 8c255313-118 completed successfully. The independently evaluated longer pendulum run supports the core claim: GPC+ avg_cost_per_step 1.2851 beats SPC 1.2872, with 100% success and much smoother actions; warm-started GPC also improves over no-warm-start GPC."
+milestone: method_runs
+notes: ""
