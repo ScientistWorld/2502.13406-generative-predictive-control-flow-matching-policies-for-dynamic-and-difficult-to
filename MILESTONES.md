@@ -66,4 +66,4 @@
 - Warm-started cart-pole direct GPC remains lower cost and much smoother than no-warm-start GPC (`relative_cost = 0.917`, `action_delta_ratio = 0.046`), so the verified milestone is restored to `core_claim_plus`.
 
 ## Stop Justification
-- Final verified package is ready at `core_claim_plus`.
+- Completed at milestone `core_claim_plus`.
