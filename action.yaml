@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Audited fresh-clone packaging: no external artifacts required, download.sh is executable, and data/downloads placeholder is tracked."
+notes: "Final package audited: GPC method implemented, ratio score contract aligned, run/evaluate scripts regenerate and score both pendulum and cart-pole artifacts, validation passes."

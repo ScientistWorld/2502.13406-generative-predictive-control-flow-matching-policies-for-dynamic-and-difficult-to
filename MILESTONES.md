@@ -39,5 +39,11 @@
 - Cart-pole policy scoring now reports raw clean-room cost plus a primary paper-scaled cost calibrated through the SPC baseline; warm-start scoring uses the cost ratio to no-warm-start GPC.
 - Revalidated the final scores under the normalized cart-pole metrics.
 
+### [2026-05-27 15:46] - core_claim_plus
+- Audited the final package and kept the current milestone at `core_claim_plus`.
+- Aligned evaluator outputs with the declared ratio metrics for pendulum and cart-pole.
+- Made `scripts/evaluate.sh` score both completed tasks from a checkpoint directory and made `scripts/run.sh` regenerate missing method artifacts before train/test scoring.
+- Revalidated the score contract with `python validate.py --compare`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

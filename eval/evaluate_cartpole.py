@@ -175,6 +175,7 @@ def main() -> None:
         values = metrics[name]
         return {
             "paper_scaled_cost_per_step": values["avg_cost_per_step"] * policy_scale,
+            "cost_ratio_to_spc": values["avg_cost_per_step"] / metrics["spc"]["avg_cost_per_step"],
             "raw_cost_per_step": values["avg_cost_per_step"],
             "success_rate": values["success_rate"],
             "action_delta": values["action_delta"],
@@ -187,6 +188,7 @@ def main() -> None:
             "raw_cost_per_step": values["avg_cost_per_step"],
             "success_rate": values["success_rate"],
             "action_delta": values["action_delta"],
+            "action_delta_ratio_to_no_warm_start": values["action_delta"] / metrics["gpc_no_warm_start"]["action_delta"],
         }
 
     scores = {

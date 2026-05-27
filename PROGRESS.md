@@ -63,6 +63,11 @@
 - Job `05c5c91c-2cd` completed on one GPU and passed validation. The final cart-pole scores show GPC+ better than SPC on cost at equal success rate, and warm-started direct GPC much smoother than no-warm-start GPC.
 - Updated the cart-pole scoring contract so validation compares paper-scaled policy cost and no-warm-start-relative warm-start cost rather than raw clean-room cost units.
 - Updated the milestone to `core_claim_plus` and wrapped up the reproduction at that level after revalidation.
+- Audited the final package after a fresh verifier turn. The method code still implements the paper's actual GPC loop: predictive-sampling targets, conditional flow matching, cosine weighting, warm-started direct GPC, and GPC+ seeded sampling.
+- Fixed the reusable score contract so `eval/evaluate_pendulum.py`, `eval/evaluate_cartpole.py`, and `scoring/scores.json` report the active ratio metrics named in `scoring/TARGETS.md` and `scoring/reference.json`.
+- Updated `scripts/evaluate.sh` to score a checkpoint directory and merge pendulum plus cart-pole score files through `eval/merge_scores.py`.
+- Updated `scripts/method.sh` and `scripts/run.sh` so a fresh compute job can regenerate missing pendulum and cart-pole method artifacts instead of assuming untracked local checkpoints exist.
+- Re-ran `python validate.py --compare`; validation passes. Local direct evaluator execution is not possible outside the container because the login-node Python lacks NumPy, but `environment/setup.sh` installs `numpy` and `torch` into the container overlay used by jobs.
 
 ## Remaining
 
@@ -79,6 +84,7 @@
 - The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
 - The pendulum scores are on a different numeric scale than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
 - Initial cart-pole validation failed when raw clean-room costs were compared directly to approximate paper plot values. The evaluator now keeps raw costs but uses a paper-scaled primary metric for policy performance and a relative primary metric for warm-starting.
+- The login-node Python environment does not include NumPy, so evaluator scripts that require NumPy/Torch must be run inside the packaged container or via submitted jobs. Syntax checks and JSON validation were run locally.
 
 ## Deviations from Paper
 

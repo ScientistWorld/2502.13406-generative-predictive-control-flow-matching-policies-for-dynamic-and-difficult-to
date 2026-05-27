@@ -26,7 +26,32 @@ cd /home/user
 
 mkdir -p scoring
 
-INPUT="${1:-checkpoints/gpc_pendulum.pt}"
+INPUT="${1:-checkpoints}"
 OUTPUT="${2:-scoring/scores.json}"
 
-python eval/evaluate_pendulum.py --checkpoint "$INPUT" --output "$OUTPUT"
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+if [ -d "$INPUT" ]; then
+  PENDULUM_CKPT="$INPUT/gpc_pendulum.pt"
+  CARTPOLE_CKPT="$INPUT/gpc_cartpole.pt"
+else
+  PENDULUM_CKPT="$INPUT"
+  CARTPOLE_CKPT=""
+fi
+
+PARTS=()
+if [ -f "$PENDULUM_CKPT" ]; then
+  python eval/evaluate_pendulum.py --checkpoint "$PENDULUM_CKPT" --output "$TMP_DIR/pendulum.json"
+  PARTS+=("$TMP_DIR/pendulum.json")
+fi
+if [ -n "$CARTPOLE_CKPT" ] && [ -f "$CARTPOLE_CKPT" ]; then
+  python eval/evaluate_cartpole.py --checkpoint "$CARTPOLE_CKPT" --output "$TMP_DIR/cartpole.json"
+  PARTS+=("$TMP_DIR/cartpole.json")
+fi
+if [ "${#PARTS[@]}" -eq 0 ]; then
+  echo "No evaluable checkpoints found in $INPUT" >&2
+  exit 1
+fi
+
+python eval/merge_scores.py --output "$OUTPUT" "${PARTS[@]}"

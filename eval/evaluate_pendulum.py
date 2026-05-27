@@ -186,20 +186,38 @@ def main() -> None:
         "gpc_plus": evaluate_controller(model, np.random.default_rng(eval_seed), cfg, train, args.episodes, args.steps, "gpc_plus", 1.0, device),
         "gpc_no_warm_start": evaluate_controller(model, np.random.default_rng(eval_seed), cfg, train, args.episodes, args.steps, "gpc", 0.0, device),
     }
+    spc_cost = metrics["spc"]["avg_cost_per_step"]
+    no_warm_cost = metrics["gpc_no_warm_start"]["avg_cost_per_step"]
+    no_warm_delta = metrics["gpc_no_warm_start"]["action_delta"]
+
+    def policy_metrics(name: str) -> dict[str, float]:
+        values = metrics[name]
+        return {
+            **values,
+            "cost_ratio_to_spc": values["avg_cost_per_step"] / spc_cost,
+        }
+
+    def warm_metrics(name: str) -> dict[str, float]:
+        values = metrics[name]
+        return {
+            **values,
+            "relative_cost_to_no_warm_start": values["avg_cost_per_step"] / no_warm_cost,
+            "action_delta_ratio_to_no_warm_start": values["action_delta"] / no_warm_delta,
+        }
 
     scores = {
         "experiments": {
             "pendulum_policy_performance_scaled": {
                 "results": {
-                    "spc": {**metrics["spc"], "num_params": 0, "control_hz": cfg.control_hz},
-                    "gpc": {**metrics["gpc"], "num_params": params, "control_hz": cfg.control_hz},
-                    "gpc_plus": {**metrics["gpc_plus"], "num_params": params, "control_hz": cfg.control_hz},
+                    "spc": {**policy_metrics("spc"), "num_params": 0, "control_hz": cfg.control_hz},
+                    "gpc": {**policy_metrics("gpc"), "num_params": params, "control_hz": cfg.control_hz},
+                    "gpc_plus": {**policy_metrics("gpc_plus"), "num_params": params, "control_hz": cfg.control_hz},
                 }
             },
             "pendulum_warm_start_scaled": {
                 "results": {
-                    "gpc_no_warm_start": metrics["gpc_no_warm_start"],
-                    "gpc_warm_start_alpha_1": metrics["gpc"],
+                    "gpc_no_warm_start": warm_metrics("gpc_no_warm_start"),
+                    "gpc_warm_start_alpha_1": warm_metrics("gpc"),
                 }
             },
         }
