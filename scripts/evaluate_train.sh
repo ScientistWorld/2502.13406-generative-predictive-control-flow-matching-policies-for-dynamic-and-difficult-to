@@ -19,6 +19,5 @@ python eval/train/evaluate.py \
   --output "$OUTPUT" \
   --pendulum-episodes "${EVAL_TRAIN_PENDULUM_EPISODES:-64}" \
   --pendulum-steps "${EVAL_TRAIN_PENDULUM_STEPS:-200}" \
-  --pendulum-flow-examples "${EVAL_TRAIN_PENDULUM_FLOW_EXAMPLES:-512}" \
   --cartpole-episodes "${EVAL_TRAIN_CARTPOLE_EPISODES:-64}" \
   --cartpole-steps "${EVAL_TRAIN_CARTPOLE_STEPS:-100}"

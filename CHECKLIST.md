@@ -15,5 +15,6 @@
 - [x] Iterate if scores do not support the core claim
 - [x] Verify evaluator score fields match scoring target metrics
 - [x] Ensure run script can regenerate missing method artifacts
+- [x] Remove method-specific training-loss target from gym scoring
 - [ ] Regenerate scores under realized one-step closed-loop cost metric
-- [x] Package final `core_claim_plus` reproduction state
+- [ ] Package final reproduction state after corrected validation job

@@ -13,9 +13,11 @@ Additional metrics:
 - `success_rate`: fraction of rollouts ending near upright with low angular velocity.
 - `action_delta`: mean absolute change between consecutive applied actions, lower is smoother.
 - `raw_cost_per_step`: unnormalized clean-room cart-pole cost, reported for transparency.
-- `num_params`: controller parameter-count constraint for learned methods.
+- `num_params`: controller parameter-count constraint for parameterized methods.
 - `control_hz`: required closed-loop control frequency.
 
-The first reproduction target is pendulum policy performance across a pure sampling controller, a direct learned controller, and a learned-plus-sampling controller. A second target compares direct controller execution with and without temporal initialization. A third target records whether the learned controller remains accurate on held-out pendulum states.
+The pendulum policy-performance target compares controller artifacts on the same randomized closed-loop rollout slice. A second pendulum target compares execution with and without temporal initialization, measuring whether carrying state between feedback steps improves cost and smoothness.
 
 The cart-pole expansion repeats the policy-performance and temporal-consistency comparisons on the higher-dimensional balancing task. Cart-pole reference values are approximate readings from the paper figure because those costs are provided graphically rather than in a numeric table.
+
+The evaluator scores submitted artifacts; it does not train a controller. Future methods should preserve the task interface, checkpoint metadata, and action-sequence output contract so the same rollout evaluator can compare them under identical dynamics, costs, initial-state seeds, and controller budgets.

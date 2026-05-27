@@ -45,7 +45,7 @@
 
 ## Current Milestone
 
-`core_claim`. The environment runs the paper's GPC mechanism end-to-end. Pendulum supports the core claim under the previous validated run; cart-pole plus status is being rechecked after correcting the reusable evaluator to report realized one-step closed-loop cost.
+`core_claim`. The environment runs the paper's GPC mechanism end-to-end. Pendulum supports the core claim under the previous validated run; cart-pole plus status is being rechecked after correcting the reusable evaluator to report realized one-step closed-loop cost and after removing a method-specific training-loss target from scoring.
 
 ## Current Turn
 
@@ -70,8 +70,8 @@
 - Re-ran `python validate.py --compare`; validation passes. Local direct evaluator execution is not possible outside the container because the login-node Python lacks NumPy, but `environment/setup.sh` installs `numpy` and `torch` into the container overlay used by jobs.
 - Received an external audit finding that the reusable evaluator was accumulating the selected action sequence's predicted finite-horizon cost at each feedback step rather than the realized one-step running cost from the executed closed-loop trajectory.
 - Patched `eval/evaluate_pendulum.py`, `eval/evaluate_cartpole.py`, and the method-side diagnostic evaluators to accumulate `running_cost(states, applied_action, cfg)` before stepping the dynamics, matching the paper's average-cost-per-time-step metric.
-- Added `heldout_final_flow_loss` to the standalone pendulum evaluator so `scripts/evaluate.sh` emits every metric declared in `scoring/reference.json`.
-- Syntax checks and `python validate.py --reference-only` pass locally; a CPU validation job will regenerate `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` inside the packaged environment.
+- Final verification found that the former pendulum training-stability target exposed a method-specific training objective. Removed `pendulum_training_stability_scaled` from `scoring/reference.json`, existing score files, split evaluators, and method-agnostic scoring documentation.
+- Syntax checks and `python validate.py --compare` pass locally; a CPU validation job will regenerate `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` inside the packaged environment.
 
 ## Remaining
 
@@ -87,6 +87,7 @@
 - Cart-pole job `d2ef095f-d66` was a scheduler/runtime failure on the CPU-test resource, not a method failure. The next submission requests one GPU and uses resume checkpoints to avoid losing progress if interrupted.
 - Cart-pole job `05c5c91c-2cd` resolved the corrected cart-pole expansion and supports `core_claim_plus`.
 - The previous `core_claim_plus` score set used predicted planning-horizon costs as the closed-loop cost metric. This turn corrected the evaluator to use realized one-step costs; the old cart-pole plus claim is pending revalidation under the corrected metric.
+- The previous scoring contract included a pendulum training-loss experiment that was too specific to this reproduction's internal method. Final verification removed it so from-scratch agents are scored only on controller behavior and constraints.
 - The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
 - The pendulum scores are on a different numeric scale than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
 - Initial cart-pole validation failed when raw clean-room costs were compared directly to approximate paper plot values. The evaluator now keeps raw costs but uses a paper-scaled primary metric for policy performance and a relative primary metric for warm-starting.

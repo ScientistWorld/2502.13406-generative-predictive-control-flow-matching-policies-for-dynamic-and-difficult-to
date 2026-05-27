@@ -55,5 +55,10 @@
 - Corrected pendulum and cart-pole standalone/train/test evaluators through their shared controller scoring path to accumulate realized one-step cost.
 - Kept `core_claim` as the conservative current milestone while a CPU validation job regenerates the score files under the corrected metric.
 
+### [2026-05-27 16:04] - core_claim
+- Final verification found that `pendulum_training_stability_scaled` exposed a method-specific training loss as a scored gym target.
+- Removed that experiment from `reference.json`, stale score files, split evaluators, and method-agnostic scoring documentation.
+- Kept `core_claim` pending a CPU validation job that regenerates standalone/train/test scores after both evaluation fixes.
+
 ## Stop Justification
-- Pending corrected-metric validation job.
+- Pending corrected-metric validation job with the method-specific training-loss target removed.

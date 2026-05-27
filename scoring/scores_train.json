@@ -53,16 +53,6 @@
         }
       }
     },
-    "pendulum_training_stability_scaled": {
-      "results": {
-        "gpc": {
-          "first_iteration_target_cost": 1.530424599056132,
-          "last_iteration_target_cost": 1.2943174573461147,
-          "final_flow_loss": 0.4658149182796478,
-          "heldout_final_flow_loss": 0.4658149182796478
-        }
-      }
-    },
     "cartpole_policy_performance_scaled": {
       "results": {
         "spc": {

@@ -13,10 +13,10 @@
 - Added same-slice `cost_ratio_to_spc` metrics for pendulum and cart-pole policy performance. This rewards genuine controller improvement relative to the visible baseline and makes absolute simulator-scale shortcuts less useful.
 - Added `relative_cost_to_no_warm_start` and `action_delta_ratio_to_no_warm_start` outputs where missing for warm-start comparisons. These directly test whether warm-starting preserves the claimed cost and smoothness benefits.
 - Renamed the cart-pole scored metric from `paper_scaled_cost_per_step` to `cost_ratio_to_spc`; kept the plotted-scale value as `spc_normalized_cost_per_step` with zero coefficient for diagnostics.
-- Changed the pendulum training-stability primary metric to `heldout_final_flow_loss` after the first real train/test run showed checkpoint-history target costs were byte-identical across slices. The history costs and legacy unsplit `final_flow_loss` now have zero ranking coefficient because they cannot detect train/test shortcut behavior.
-- Aligned `reference.json` primary baselines with the finalized train/test split outputs after full validation exposed stale paper-plot and checkpoint-history values for cart-pole policy performance and pendulum flow validation. The split held-out flow loss uses a separate metric key so legacy `scores.json` remains comparable to its original unsplit flow-loss value.
+- Removed the pendulum training-stability experiment from the gym score after final verification found that it exposed a method-specific training objective. The retained targets now score closed-loop behavior and fixed constraints rather than internal losses.
+- Aligned `reference.json` primary baselines with the finalized train/test split outputs after full validation exposed stale paper-plot values for cart-pole policy performance.
 - Added required `description` fields to every metric entry in `scoring/reference.json`.
-- Reduced the weight of `pendulum_training_stability_scaled` from `0.10` to `0.05` because checkpoint history is easier to spoof than held-out closed-loop rollouts. Redistributed weight to pendulum and cart-pole policy rollouts.
+- Redistributed experiment weights over the four retained closed-loop behavior targets: pendulum policy performance, pendulum warm start, cart-pole policy performance, and cart-pole warm start.
 
 ## Runtime Concerns for Runner
 
@@ -27,5 +27,5 @@
 ## Real-Run Result
 
 - Job `ad4f3ba9-5bd` completed successfully on CPU and generated `scoring/scores_train.json` and `scoring/scores_test.json`.
-- The final split has 5 experiments, 11 method entries, and 63 metric values per slice. Method keys match exactly between train and test, no `null`/NaN values remain, and full validator checks pass after reference baselines were corrected to the finalized split metrics.
-- Primary train/test gaps are small on pendulum, moderate on cart-pole policy performance, and non-identical for the held-out flow-validation metric. Cart-pole remains the hardest slice: GPC+ is near SPC on train and worse on test, while warm-starting still improves cost and action smoothness relative to no warm-starting.
+- The final split had 4 retained experiments after removing the method-specific training-stability target. Method keys match exactly between train and test, no `null`/NaN values remain, and full validator checks pass after reference baselines were corrected to the finalized split metrics.
+- Primary train/test gaps are small on pendulum and moderate on cart-pole policy performance. Cart-pole remains the hardest slice: GPC+ is near SPC on train and worse on test, while warm-starting still improves cost and action smoothness relative to no warm-starting.

@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU validation job to regenerate standalone/train/test scores after correcting closed-loop cost evaluation to use realized one-step running cost."
+notes: "CPU validation job to regenerate standalone/train/test scores after corrected realized-cost evaluation and removal of a method-specific training-loss target."

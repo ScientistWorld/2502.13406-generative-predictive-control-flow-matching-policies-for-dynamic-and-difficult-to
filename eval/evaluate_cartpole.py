@@ -161,7 +161,6 @@ def main() -> None:
     model = FlowMLP(obs_dim=5, action_dim=cfg.knots, hidden=int(train.get("hidden", 64))).to(device)
     model.load_state_dict(payload["model_state"])
     params = count_params(model)
-    history = payload.get("history", [])
 
     metrics = {
         "spc": evaluate_controller(None, np.random.default_rng(args.seed), cfg, train, args.episodes, args.steps, "spc", 1.0, device),
@@ -174,8 +173,10 @@ def main() -> None:
 
     def policy_metrics(name: str) -> dict[str, float]:
         values = metrics[name]
+        scaled_cost = values["avg_cost_per_step"] * policy_scale
         return {
-            "paper_scaled_cost_per_step": values["avg_cost_per_step"] * policy_scale,
+            "paper_scaled_cost_per_step": scaled_cost,
+            "spc_normalized_cost_per_step": scaled_cost,
             "cost_ratio_to_spc": values["avg_cost_per_step"] / metrics["spc"]["avg_cost_per_step"],
             "raw_cost_per_step": values["avg_cost_per_step"],
             "success_rate": values["success_rate"],
