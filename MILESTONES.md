@@ -14,5 +14,10 @@
 - Partial logs showed the cart-pole GPC loop was numerically healthy: target cost decreased from `5.530` to `4.348` and flow loss decreased from `0.272` to `0.205` over four iterations.
 - Reduced the follow-up cart-pole run size and removed duplicate in-method evaluation so the independent evaluator can score the checkpoint within a normal CPU job.
 
+### [2026-05-27 13:08] - core_claim
+- Job `33d9dcfb-b3f` completed cart-pole training and evaluation but failed validation because the new cart-pole score groups were missing from `reference.json`.
+- Added cart-pole policy-performance and warm-start experiments to the scoring contract using approximate Fig. 3 values and Table III constraints.
+- Fixed `scripts/run.sh` to validate the reference before regeneration, remove stale `cartpole_*` scores during merge, and retry cart-pole with a stronger configuration.
+
 ## Stop Justification
 - Not stopped. Preparing a follow-up job to test the same GPC procedure on cart-pole.

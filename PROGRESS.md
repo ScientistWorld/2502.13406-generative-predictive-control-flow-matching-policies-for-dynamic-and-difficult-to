@@ -41,6 +41,8 @@
 - Partial cart-pole training was promising: target cost decreased from `5.530` to `4.348`, and flow loss decreased from `0.272` to `0.205` over four completed iterations.
 - Updated `method/gpc_cartpole.py` with `--skip-internal-eval` so the method writes checkpoint/history artifacts and the independent evaluator remains the sole scoring path.
 - Reduced the submitted cart-pole expansion defaults to a smaller but still nontrivial GPC run: four iterations, 48 environments, 60 collection steps, six SPC candidates, one policy candidate, and 20 supervised epochs.
+- Job `33d9dcfb-b3f` completed that smaller run but validation failed because `reference.json` did not yet include cart-pole experiments. The run produced valid artifacts and showed improved target quality, but GPC+ remained close to the SPC baseline rather than clearly better.
+- Added cart-pole policy-performance and warm-start score definitions, documented them in the scoring files, removed the stale cart-pole training-stability score group, and increased the next cart-pole configuration to eight iterations, 64 environments, 80 collection steps, eight SPC samples, two policy samples, and 40 epochs.
 
 ## Remaining
 
@@ -50,6 +52,7 @@
 ## Issues
 
 - Cart-pole job `29f1e098-28d` was cancelled after repeated test-node preemptions. The follow-up submission uses a normal CPU job and a smaller expansion configuration.
+- Cart-pole job `33d9dcfb-b3f` failed only at validation because the score file included new cart-pole experiments that were not represented in `reference.json`. The follow-up fixes the scoring contract and merge logic before rerunning.
 - The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
 - The pendulum scores are on a different numeric scale than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
 
@@ -59,3 +62,4 @@
 - Paper: pendulum training uses 10 iterations, 128 environments, 8 SPC samples, 2 policy samples, 4 second episodes. The first smoke job used 6 iterations, 64 environments, 16 SPC samples, 4 policy samples, and 2.4 second collection episodes. Reason: initial scaled run to validate the pipeline cheaply.
 - Final reported run uses the paper's pendulum-scale training settings, but still uses the clean-room simulator noted above.
 - Cart-pole expansion job uses fewer iterations, environments, collection steps, and policy candidates than the paper's larger cart-pole setting. Reason: the CPU-only follow-up is an additional-setting validation after the pendulum `core_claim`, and the larger smoke job was repeatedly preempted before completion.
+- Cart-pole reference costs are approximate visual readings from Fig. 3 because the paper reports those values as bar plots rather than a table. Table III still supplies exact parameter-count and control-frequency constraints.

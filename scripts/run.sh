@@ -13,19 +13,18 @@ set -e
 
 cd /home/user
 
-# Preserve the current pendulum core-claim score, then run the same GPC
-# procedure on cart-pole as a compact additional setting. The defaults are
-# sized for CPU completion after the previous full cart-pole smoke job was
-# preempted twice near the test-node wall time.
-python validate.py --compare
+# Check the benchmark definition before regenerating scores. Existing scores
+# can be stale after an interrupted expansion run, so the full compare happens
+# only after this script has written fresh outputs.
+python validate.py --reference-only
 
 python method/gpc_cartpole.py \
-  --iterations "${CARTPOLE_GPC_ITERATIONS:-4}" \
-  --envs "${CARTPOLE_GPC_ENVS:-48}" \
-  --episode-steps "${CARTPOLE_GPC_EPISODE_STEPS:-60}" \
-  --spc-samples "${CARTPOLE_GPC_SPC_SAMPLES:-6}" \
-  --policy-samples "${CARTPOLE_GPC_POLICY_SAMPLES:-1}" \
-  --epochs "${CARTPOLE_GPC_EPOCHS:-20}" \
+  --iterations "${CARTPOLE_GPC_ITERATIONS:-8}" \
+  --envs "${CARTPOLE_GPC_ENVS:-64}" \
+  --episode-steps "${CARTPOLE_GPC_EPISODE_STEPS:-80}" \
+  --spc-samples "${CARTPOLE_GPC_SPC_SAMPLES:-8}" \
+  --policy-samples "${CARTPOLE_GPC_POLICY_SAMPLES:-2}" \
+  --epochs "${CARTPOLE_GPC_EPOCHS:-40}" \
   --batch-size "${CARTPOLE_GPC_BATCH_SIZE:-128}" \
   --output checkpoints/gpc_cartpole.pt \
   --metrics checkpoints/gpc_cartpole_metrics.json \
@@ -45,7 +44,11 @@ scores_path = Path("scoring/scores.json")
 cartpole_path = Path("scoring/scores_cartpole.json")
 scores = json.loads(scores_path.read_text())
 cartpole = json.loads(cartpole_path.read_text())
-scores.setdefault("experiments", {}).update(cartpole.get("experiments", {}))
+experiments = scores.setdefault("experiments", {})
+for name in list(experiments):
+    if name.startswith("cartpole_"):
+        del experiments[name]
+experiments.update(cartpole.get("experiments", {}))
 scores_path.write_text(json.dumps(scores, indent=2))
 PY
 

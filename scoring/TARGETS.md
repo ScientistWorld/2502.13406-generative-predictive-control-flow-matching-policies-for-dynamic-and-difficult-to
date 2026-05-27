@@ -11,3 +11,11 @@ Compare direct GPC with `alpha = 0` and full warm-starting `alpha = 1`. Optimize
 ## pendulum_training_stability_scaled
 
 Track whether iterative data collection and supervised flow fitting improve generated target quality over training iterations. Optimize lower last-iteration target cost and final flow loss.
+
+## cartpole_policy_performance_scaled
+
+Compare SPC, direct GPC, and GPC+ on randomized cart-pole balancing rollouts using the clean-room cart-pole dynamics. Optimize lower `avg_cost_per_step` while keeping the policy size and control frequency constraints fixed.
+
+## cartpole_warm_start_scaled
+
+Compare direct cart-pole GPC with `alpha = 0` and full warm-starting `alpha = 1`. Optimize lower cost and lower `action_delta`; the target tests whether high-rate feedback remains temporally consistent.

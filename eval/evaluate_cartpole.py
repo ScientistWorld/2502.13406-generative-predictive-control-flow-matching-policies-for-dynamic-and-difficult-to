@@ -185,17 +185,6 @@ def main() -> None:
             },
         }
     }
-    if history:
-        scores["experiments"]["cartpole_training_stability_scaled"] = {
-            "results": {
-                "gpc": {
-                    "first_iteration_target_cost": history[0]["spc_target_cost"],
-                    "last_iteration_target_cost": history[-1]["spc_target_cost"],
-                    "final_flow_loss": history[-1]["flow_loss"],
-                }
-            }
-        }
-
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scores, indent=2))

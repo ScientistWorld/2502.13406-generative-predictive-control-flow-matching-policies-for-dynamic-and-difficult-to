@@ -2,7 +2,7 @@
   "experiments": {
     "pendulum_policy_performance_scaled": {
       "description": "Clean-room pendulum policy performance target. The paper reports Fig. 3a only as plotted bars from a MuJoCo/MJX cost implementation, so this scaled reproduction uses the validated clean-room cost scale while preserving Table III parameter count and control frequency constraints.",
-      "weight": 0.55,
+      "weight": 0.4,
       "primary_metric": "avg_cost_per_step",
       "metrics": {
         "avg_cost_per_step": {"higher_is_better": false, "coefficient": 1.0},
@@ -19,7 +19,7 @@
     },
     "pendulum_warm_start_scaled": {
       "description": "Clean-room pendulum warm-start comparison target. The metric scale is the validated reproduction cost scale; the qualitative paper claim is that full warm-starting improves temporal consistency relative to no warm-starting.",
-      "weight": 0.3,
+      "weight": 0.25,
       "primary_metric": "avg_cost_per_step",
       "metrics": {
         "avg_cost_per_step": {"higher_is_better": false, "coefficient": 1.0},
@@ -33,7 +33,7 @@
     },
     "pendulum_training_stability_scaled": {
       "description": "Clean-room training stability target corresponding to Fig. 5's qualitative claim that GPC improves generated target quality while optimizing the supervised flow loss.",
-      "weight": 0.15,
+      "weight": 0.1,
       "primary_metric": "last_iteration_target_cost",
       "metrics": {
         "first_iteration_target_cost": {"higher_is_better": false, "coefficient": -0.2},
@@ -42,6 +42,39 @@
       },
       "results": {
         "gpc": {"type": "proposed", "first_iteration_target_cost": 1.5410825963830574, "last_iteration_target_cost": 1.3219057516038446, "final_flow_loss": 0.08689752856455743}
+      }
+    },
+    "cartpole_policy_performance_scaled": {
+      "description": "Cart-pole policy performance target. Paper values are approximate readings from Fig. 3a because the paper provides the cart-pole bars graphically; parameter count and control rate come from Table III.",
+      "weight": 0.15,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {"higher_is_better": false, "coefficient": 1.0},
+        "success_rate": {"higher_is_better": true, "coefficient": 0.3},
+        "action_delta": {"higher_is_better": false, "coefficient": -0.1},
+        "num_params": {"higher_is_better": false, "coefficient": -0.2},
+        "control_hz": {"higher_is_better": true, "coefficient": 0.1}
+      },
+      "results": {
+        "ppo": {"type": "baseline", "avg_cost_per_step": 4.1, "num_params": 5898, "control_hz": 50},
+        "spc": {"type": "baseline", "avg_cost_per_step": 2.9, "num_params": 0, "control_hz": 50},
+        "gpc": {"type": "proposed", "avg_cost_per_step": 2.1, "num_params": 5898, "control_hz": 50},
+        "gpc_plus": {"type": "proposed", "avg_cost_per_step": 1.95, "num_params": 5898, "control_hz": 50}
+      }
+    },
+    "cartpole_warm_start_scaled": {
+      "description": "Cart-pole warm-start target. Paper values are approximate readings from Fig. 3b; the target checks that full warm-starting keeps direct GPC competitive with no warm-starting while preserving high-rate control.",
+      "weight": 0.1,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {"higher_is_better": false, "coefficient": 1.0},
+        "success_rate": {"higher_is_better": true, "coefficient": 0.3},
+        "action_delta": {"higher_is_better": false, "coefficient": -0.4}
+      },
+      "results": {
+        "action_inpainting": {"type": "baseline", "avg_cost_per_step": 2.45},
+        "gpc_no_warm_start": {"type": "proposed", "avg_cost_per_step": 2.35},
+        "gpc_warm_start_alpha_1": {"type": "proposed", "avg_cost_per_step": 2.1}
       }
     }
   }
