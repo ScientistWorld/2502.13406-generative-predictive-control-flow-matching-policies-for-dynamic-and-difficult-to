@@ -1,0 +1,130 @@
+{
+  "paper": {
+    "arxiv_id": "2502.13406",
+    "title": "Generative Predictive Control: Flow Matching Policies for Dynamic and Difficult-to-Demonstrate Tasks",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.118,
+    "total_cpu_hours_used": 0.118,
+    "gpu_budget": 30,
+    "duration_sec": 1332.8,
+    "cost_usd": null,
+    "input_tokens": 4712938,
+    "output_tokens": 30705,
+    "cached_input_tokens": 4439552,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 4712938,
+    "num_turns": 73,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 578.0467526912689,
+      "building": 0.09156966209411621,
+      "installing": 2.367863655090332,
+      "waiting": 518.0721356868744
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1779876790.698351,
+      "finished_at": 1779878123.4700084,
+      "duration_sec": 1332.8,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.118,
+      "time_breakdown": {
+        "working": 578.0467526912689,
+        "building": 0.09156966209411621,
+        "installing": 2.367863655090332,
+        "waiting": 518.0721356868744
+      },
+      "cost_usd": null,
+      "input_tokens": 4712938,
+      "output_tokens": 30705,
+      "cached_input_tokens": 4439552,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 4712938,
+      "num_turns": 73,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 62,
+        "file_edit": 11
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "029a1818-847",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "2f2da7ce",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.0,
+          "submitted_at": 1779877246.0762913,
+          "started_at": 1779877280.1518295,
+          "completed_at": 1779877340.18635
+        },
+        {
+          "run_id": "35632bae-ca7",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "9b128350",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 363.7,
+          "submitted_at": 1779877479.5835776,
+          "started_at": 1779877529.7402732,
+          "completed_at": 1779877893.4302135
+        }
+      ],
+      "progress_log": "### [2026-05-27 10:19] - none\n- Read the paper and extracted the GPC algorithm, task settings, metrics, baselines, and reported numeric references.\n- Implemented the pendulum GPC reproduction pipeline but have not yet run it on a compute node.\n- Prepared scripts and scoring for the first training/evaluation job.\n\n### [2026-05-27 10:23] - method_runs\n- Compute job `029a1818-847` completed successfully.\n- The implemented GPC loop ran end-to-end: SPC target collection, conditional flow training, warm-started policy rollout, GPC+ seeded SPC, scoring, and validation.\n- First scaled results: GPC+ cost 1.226 vs SPC cost 1.290, and warm-started GPC action delta 0.029 vs no-warm-start 0.233.\n- Direct GPC remained slightly higher-cost than SPC, so the next job scales to the paper's pendulum settings before claiming `core_claim`.\n\n### [2026-05-27 10:32] - core_claim\n- Compute job `35632bae-ca7` completed successfully with the paper's pendulum-scale settings.\n- Training followed the paper's procedure: 10 GPC iterations, 128 parallel environments, 4-second episodes, 8 Gaussian SPC samples, 2 policy samples, 10 epochs, and a 1,541-parameter MLP.\n- The flow loss decreased from 0.258 to 0.087 and SPC target cost improved from 1.541 to 1.322.\n- Warm-started GPC reproduced the temporal-consistency claim: action delta fell from 0.153 without warm-starting to 0.030 with full warm-starting.\n- GPC and GPC+ were cost-competitive with SPC on identical evaluation seeds: SPC 1.287, direct GPC 1.323, GPC+ 1.292 average cost per step. This supports the scaled core claim, though it does not reproduce the paper's stronger pendulum ranking exactly."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

@@ -1,26 +1,90 @@
+# Overview
+
+This workspace reproduces the core idea of "Generative Predictive Control: Flow Matching Policies for Dynamic, Difficult-to-Demonstrate Tasks" on the paper's smallest benchmark, pendulum swing-up.
+
+The environment generates its own supervision by running predictive-sampling control in simulation, trains a conditional flow-matching policy on the resulting action sequences, and evaluates direct GPC, warm-started GPC, GPC+, and SPC through a reusable scoring interface.
+
+---
+
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Train and evaluate a controller for torque-limited pendulum swing-up. The system starts near the stable downward equilibrium and must swing to the upright configuration, then remain balanced under a 50 Hz receding-horizon feedback loop.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The observable state is `[sin(theta), cos(theta), theta_dot]`. Actions are normalized torques in `[-1, 1]`, mapped to the physical torque limit by the task dynamics. Each controller outputs a short action sequence represented by five zero-order-hold knots over a 0.5 second horizon; only the first action is applied before replanning.
 
-## Research Question
+Success is measured by closed-loop cost per timestep and final upright rate over randomized initial states. Action smoothness is also reported as a constraint metric because the paper emphasizes temporal consistency at high feedback rates.
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+---
 
-## Why It Matters
+# Method
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+The paper proposes Generative Predictive Control (GPC). The method alternates between sampling-based predictive control and supervised conditional flow matching.
 
-## Success Criteria
+For each simulated state, predictive-sampling SPC draws Gaussian action-sequence candidates around the previous horizon, rolls each sequence through the dynamics, and keeps the lowest-cost candidate. These improved action sequences are stored as training targets.
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The policy is a conditional flow model. Given a noised action sequence, observation, and flow time `t`, it predicts the vector field from Gaussian noise toward the SPC target action sequence. Training uses the paper's flow-matching loss with cosine-distance weighting between the SPC update direction and the flow target direction.
+
+At deployment, direct GPC integrates the learned vector field to generate the next action sequence. Warm-starting initializes the flow from the previous action sequence instead of pure Gaussian noise, preserving temporal consistency. GPC+ uses flow-generated candidates together with Gaussian candidates inside predictive sampling at inference time.
+
+This reproduction implements the pendulum MLP setting from the paper: observation size 3, 0.5 second horizon, 5 planning knots, 50 Hz control, and a 1,541-parameter MLP flow network.
+
+---
+
+# Evaluation
+
+Run `bash scripts/evaluate.sh` after a method has written `checkpoints/gpc_pendulum_metrics.json`. The evaluator is method-agnostic: it only reads the artifact and writes `scoring/scores.json`.
+
+Primary metric:
+
+- `avg_cost_per_step`: lower is better. This is the average finite-horizon pendulum cost under randomized closed-loop rollouts.
+
+Additional metrics:
+
+- `success_rate`: fraction of rollouts ending near upright with low angular velocity.
+- `action_delta`: mean absolute change between consecutive applied actions, lower is smoother.
+- `num_params`: policy parameter count constraint for learned methods.
+- `control_hz`: closed-loop control frequency constraint from the paper setup.
+
+The first reproduction target is the pendulum policy-performance comparison: SPC, direct GPC, and GPC+. A second target compares direct GPC with and without full warm-starting. A third target records whether the iterative training loop improves the quality of generated SPC targets.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 10m | **GPU**: 0.0h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-27 10:19] - none
+- Read the paper and extracted the GPC algorithm, task settings, metrics, baselines, and reported numeric references.
+- Implemented the pendulum GPC reproduction pipeline but have not yet run it on a compute node.
+- Prepared scripts and scoring for the first training/evaluation job.
+
+### [2026-05-27 10:23] - method_runs
+- Compute job `029a1818-847` completed successfully.
+- The implemented GPC loop ran end-to-end: SPC target collection, conditional flow training, warm-started policy rollout, GPC+ seeded SPC, scoring, and validation.
+- First scaled results: GPC+ cost 1.226 vs SPC cost 1.290, and warm-started GPC action delta 0.029 vs no-warm-start 0.233.
+- Direct GPC remained slightly higher-cost than SPC, so the next job scales to the paper's pendulum settings before claiming `core_claim`.
+
+### [2026-05-27 10:32] - core_claim
+- Compute job `35632bae-ca7` completed successfully with the paper's pendulum-scale settings.
+- Training followed the paper's procedure: 10 GPC iterations, 128 parallel environments, 4-second episodes, 8 Gaussian SPC samples, 2 policy samples, 10 epochs, and a 1,541-parameter MLP.
+- The flow loss decreased from 0.258 to 0.087 and SPC target cost improved from 1.541 to 1.322.
+- Warm-started GPC reproduced the temporal-consistency claim: action delta fell from 0.153 without warm-starting to 0.030 with full warm-starting.
+- GPC and GPC+ were cost-competitive with SPC on identical evaluation seeds: SPC 1.287, direct GPC 1.323, GPC+ 1.292 average cost per step. This supports the scaled core claim, though it does not reproduce the paper's stronger pendulum ranking exactly.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

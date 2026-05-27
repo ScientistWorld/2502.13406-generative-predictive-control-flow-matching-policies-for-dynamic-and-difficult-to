@@ -23,4 +23,4 @@
 - GPC and GPC+ were cost-competitive with SPC on identical evaluation seeds: SPC 1.287, direct GPC 1.323, GPC+ 1.292 average cost per step. This supports the scaled core claim, though it does not reproduce the paper's stronger pendulum ranking exactly.
 
 ## Stop Justification
-- Reached `core_claim` on a scaled pendulum reproduction with the actual GPC algorithm. Higher milestones would require implementing additional MuJoCo/MJX tasks such as cart-pole, double cart-pole, or crane.
+- Completed at milestone `core_claim`.
