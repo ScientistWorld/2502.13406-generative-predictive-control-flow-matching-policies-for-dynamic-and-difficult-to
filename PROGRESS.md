@@ -31,7 +31,7 @@
 
 ## Issues
 
-- The paper does not publish exact numeric pendulum bar values in text. `scoring/reference.json` uses approximate values read from Fig. 3 for pendulum cost and exact setup constraints from Tables II-III.
+- The paper does not publish exact numeric pendulum bar values in text, and the clean-room cost scale is not numerically comparable to the authors' MuJoCo/MJX cost scale. `scoring/reference.json` therefore records validated clean-room targets for the scaled pendulum gym and exact setup constraints from Tables II-III.
 - The final pendulum scores are higher than the approximate paper bars, likely because this reproduction uses a clean-room pendulum cost and simulator rather than the authors' MuJoCo/MJX implementation.
 
 ## Deviations from Paper

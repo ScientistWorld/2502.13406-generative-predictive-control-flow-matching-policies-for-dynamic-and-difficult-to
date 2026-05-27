@@ -2,7 +2,7 @@
 
 ## pendulum_policy_performance_scaled
 
-Compare SPC, direct GPC, and GPC+ on randomized pendulum swing-up rollouts. Optimize lower `avg_cost_per_step` while keeping the policy size and control frequency constraints fixed.
+Compare SPC, direct GPC, and GPC+ on randomized pendulum swing-up rollouts using the clean-room cost scale. Optimize lower `avg_cost_per_step` while keeping the policy size and control frequency constraints fixed.
 
 ## pendulum_warm_start_scaled
 
