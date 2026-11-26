@@ -1,0 +1,26 @@
+diff --git a/data/cartpole_task.py b/data/cartpole_task.py
+index 1a12439..a517ecb 100644
+--- a/data/cartpole_task.py
++++ b/data/cartpole_task.py
+@@ -53,7 +53,7 @@ def observe(states: np.ndarray) -> np.ndarray:
+ def sample_initial_states(n: int, rng: np.random.Generator) -> np.ndarray:
+     x = rng.uniform(-0.15, 0.15, size=n).astype(np.float32)
+     x_dot = rng.uniform(-0.25, 0.25, size=n).astype(np.float32)
+-    theta = (math.pi + rng.uniform(-0.75, 0.75, size=n)).astype(np.float32)
++    theta = (math.pi + rng.uniform(-0.1, 0.1, size=n)).astype(np.float32)
+     theta_dot = rng.uniform(-0.4, 0.4, size=n).astype(np.float32)
+     return np.stack([x, x_dot, theta, theta_dot], axis=-1)
+ 
+diff --git a/data/pendulum_task.py b/data/pendulum_task.py
+index 871104b..77e67fa 100644
+--- a/data/pendulum_task.py
++++ b/data/pendulum_task.py
+@@ -46,7 +46,7 @@ def observe(states: np.ndarray) -> np.ndarray:
+ 
+ 
+ def sample_initial_states(n: int, rng: np.random.Generator) -> np.ndarray:
+-    theta = rng.uniform(-0.35, 0.35, size=n).astype(np.float32)
++    theta = (math.pi + rng.uniform(-0.35, 0.35, size=n)).astype(np.float32)
+     omega = rng.uniform(-0.5, 0.5, size=n).astype(np.float32)
+     return np.stack([theta, omega], axis=-1)
+ 

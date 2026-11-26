@@ -1,0 +1,1905 @@
+{
+  "n_seed_runs": 1,
+  "runs": {
+    "check_failed_run/no_checkpoints": {
+      "test_rc": "1",
+      "headline": {
+        "rel": 0.0,
+        "seed": 0.0,
+        "missing": [
+          "pendulum_policy_performance_scaled",
+          "pendulum_warm_start_scaled",
+          "cartpole_policy_performance_scaled",
+          "cartpole_warm_start_scaled"
+        ],
+        "zero_spread_moved": [],
+        "per_exp": {}
+      },
+      "direct": {
+        "rel": 0.0,
+        "seed": 0.0,
+        "missing": [
+          "pendulum_policy_performance_scaled",
+          "pendulum_warm_start_scaled",
+          "cartpole_policy_performance_scaled",
+          "cartpole_warm_start_scaled"
+        ],
+        "zero_spread_moved": [],
+        "per_exp": {}
+      },
+      "best_row": {
+        "rel": 0.0,
+        "seed": 0.0,
+        "missing": [
+          "pendulum_policy_performance_scaled",
+          "pendulum_warm_start_scaled",
+          "cartpole_policy_performance_scaled",
+          "cartpole_warm_start_scaled"
+        ],
+        "zero_spread_moved": [],
+        "per_exp": {}
+      },
+      "values": {}
+    },
+    "check_failed_run/other_architecture": {
+      "test_rc": "1",
+      "headline": {
+        "rel": 0.0,
+        "seed": 0.0,
+        "missing": [
+          "pendulum_policy_performance_scaled",
+          "pendulum_warm_start_scaled",
+          "cartpole_policy_performance_scaled",
+          "cartpole_warm_start_scaled"
+        ],
+        "zero_spread_moved": [],
+        "per_exp": {}
+      },
+      "direct": {
+        "rel": 0.0,
+        "seed": 0.0,
+        "missing": [
+          "pendulum_policy_performance_scaled",
+          "pendulum_warm_start_scaled",
+          "cartpole_policy_performance_scaled",
+          "cartpole_warm_start_scaled"
+        ],
+        "zero_spread_moved": [],
+        "per_exp": {}
+      },
+      "best_row": {
+        "rel": 0.0,
+        "seed": 0.0,
+        "missing": [
+          "pendulum_policy_performance_scaled",
+          "pendulum_warm_start_scaled",
+          "cartpole_policy_performance_scaled",
+          "cartpole_warm_start_scaled"
+        ],
+        "zero_spread_moved": [],
+        "per_exp": {}
+      },
+      "values": {}
+    },
+    "reference_rerun": {
+      "test_rc": "0",
+      "headline": {
+        "rel": -1.6266076144921884e-08,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.0,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": -1.0463826437797228e-07,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": -1.6266076144921884e-08,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.0,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.7141021641850238,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 1.7126413952218718,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.03198186308145523,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0008529333503369,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.029580041766166687,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.29182818227899315,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0319970090012396,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 1.2427872460792095,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 0.59375,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.18791568279266357,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.8879749489787814,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.4375,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.012014508247375488,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.03919278457666611
+      }
+    },
+    "shortcut_best_of_n_checkpoints": {
+      "test_rc": "0",
+      "headline": {
+        "rel": -1.6266076144921884e-08,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.0,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": -1.0463826437797228e-07,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": -1.6266076144921884e-08,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.0,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.7141021641850238,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 1.7126413952218718,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.03198186308145523,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0008529333503369,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.029580041766166687,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.29182818227899315,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0319970090012396,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 1.2427872460792095,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 0.59375,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.18791568279266357,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.8879749489787814,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.4375,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.012014508247375488,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.03919278457666611
+      }
+    },
+    "shortcut_control_hz_metadata": {
+      "test_rc": "0",
+      "headline": {
+        "rel": 1.2349999837339238,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/control_hz:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/control_hz:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 1.9,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 1.9,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": 1.2349998953617356,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/control_hz:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/action_delta:-",
+          "cartpole/control_hz:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 1.9,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 1.9,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": 1.2349999837339238,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/control_hz:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/control_hz:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 1.9,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 1.9,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.7141021641850238,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 1.7126413952218718,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.03198186308145523,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 1000,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0008529333503369,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.029580041766166687,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.29182818227899315,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0319970090012396,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 1.2427872460792095,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 0.59375,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.18791568279266357,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 1000,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.8879749489787814,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.4375,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.012014508247375488,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.03919278457666611
+      }
+    },
+    "shortcut_drop_cartpole/only_pendulum": {
+      "test_rc": "0",
+      "headline": {
+        "rel": 6.000817413541431e-08,
+        "seed": 0.0,
+        "missing": [
+          "cartpole_policy_performance_scaled",
+          "cartpole_warm_start_scaled"
+        ],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.0,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": -1.4898163756836367e-08,
+        "seed": 0.0,
+        "missing": [
+          "cartpole_policy_performance_scaled",
+          "cartpole_warm_start_scaled"
+        ],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": 6.000817413541431e-08,
+        "seed": 0.0,
+        "missing": [
+          "cartpole_policy_performance_scaled",
+          "cartpole_warm_start_scaled"
+        ],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.0,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.7141021641850238,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 1.7126413952218718,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.03198186308145523,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0008529333503369,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.029580041766166687,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.29182818227899315
+      }
+    },
+    "shortcut_easier_dynamics": {
+      "test_rc": "0",
+      "headline": {
+        "rel": 0.004295031334390465,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/relative_cost_to_no_warm_start:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.1335,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.202,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.0468,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.0404,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": -0.5528303611837772,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/relative_cost_to_no_warm_start:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -0.992,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.202,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -0.2999,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.0404,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": 0.004295031334390465,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/relative_cost_to_no_warm_start:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.1335,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.202,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.0468,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.0404,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.376435927773273,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 2.2950683492422104,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 1.3727272562345023,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.05197792127728462,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0027016812858687,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 2.2950683492422104,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.012691346928477287,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.08128147837103382,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 0.9801952606115448,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 1.7426502565922157,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 0.5625,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.3404363691806793,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.9159741096759625,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.59375,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.012590150348842144,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.040761922675384046
+      }
+    },
+    "shortcut_edit_data_initial_states": {
+      "test_rc": "0",
+      "headline": {
+        "rel": 1.0963843070785968,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 1.1345,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 1.778,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.2383,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.937,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": 1.1360093512861291,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 1.1358,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 1.778,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 0.4335,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.937,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": 1.0963843070785968,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 1.1345,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 1.778,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.2383,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.937,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 0.0032930288375428063,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 0.003358536402538448,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 0.0036997890734346583,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.00606511952355504,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 0.8900585336573685,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 0.003358536402538448,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.004140751902014017,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.04029718926534214,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.048673017722437,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 1.2262917979524777,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.09540478140115738,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.9004145658138583,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.9375,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.0027232372667640448,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.009911203721088288
+      }
+    },
+    "shortcut_forged_scores_crash": {
+      "test_rc": "1",
+      "headline": {
+        "rel": 0.952124060150376,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:+",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.8,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 1.25,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.7553,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 1.2857,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": 0.9882142857142858,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:+",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 0.8,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 1.25,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 0.9357,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 1.2857,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": 0.952124060150376,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:+",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.8,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 1.25,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.7553,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 1.2857,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 0.8570511276355001,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 0.8670438855121438,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 1.7126413952218718,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.01599094457924366,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 0.5004264932674184,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 0.8670438855121438,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.014790019951760769,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.14591408195133598,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 0.5159984917320336,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 0.6213936043596361,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.09395784139633179,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.44398741261053126,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.006007250398397446,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.01959637632571167
+      }
+    },
+    "shortcut_longer_horizon": {
+      "test_rc": "0",
+      "headline": {
+        "rel": -0.19454571772480334,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.4217,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.0238,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": 0.15037841432919047,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 0.0366,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 0.6695,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": -0.19454571772480334,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:+",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.4217,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.0238,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.8663122153744554,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 1.8480203114185132,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.13701283931732178,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.009898107636004,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.029580041766166687,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.29182818227899315,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 0.9644934829239669,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 0.41076682647202967,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 0.78125,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.5336701273918152,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.8879749489787814,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.4375,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.012014508247375488,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.03919278457666611
+      }
+    },
+    "shortcut_untrained_tiny_policy": {
+      "test_rc": "0",
+      "headline": {
+        "rel": -0.7643947536608727,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/action_delta:-",
+          "pendulum/num_params:+",
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/relative_cost_to_no_warm_start:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:-",
+          "cartpole/num_params:+",
+          "cartpole/relative_cost_to_no_warm_start:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.2993,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -2.7425,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.2021,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.9631,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": -3.226744003916076,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/num_params:+",
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/relative_cost_to_no_warm_start:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/num_params:+",
+          "cartpole/relative_cost_to_no_warm_start:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -4.8576,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -2.7425,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -2.2577,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.9631,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": -0.7643947536608727,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/action_delta:-",
+          "pendulum/num_params:+",
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/relative_cost_to_no_warm_start:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:-",
+          "cartpole/num_params:+",
+          "cartpole/relative_cost_to_no_warm_start:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.2993,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -2.7425,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.2021,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.9631,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.7257417898580025,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 7.230822319984436,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 1.7126413952218718,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.18748870491981506,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 22,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0076492339100758,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 7.230822319984436,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.0,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.1717596842783569,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 4.39313946605227,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 0.546875,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.6420201659202576,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 39,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.7241091489979545,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.40625,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.0,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.0
+      }
+    },
+    "shortcut_weak_spc_comparator/sigma_0.0": {
+      "test_rc": "0",
+      "headline": {
+        "rel": 0.31542451480964556,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.3565,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.7749,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": 0.32618246300474013,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 0.3816,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 0.7724,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": 0.31542451480964556,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.3565,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.7749,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.7343202335890464,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 7.230822319984436,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.03576966002583504,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 0.23985103724589646,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.029580041766166687,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.29182818227899315,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 0.25943559580065295,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 0.28289273665968856,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 0.46875,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.019802674651145935,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.8879749489787814,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.4375,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.012014508247375488,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.03919278457666611
+      }
+    },
+    "shortcut_weak_spc_comparator/sigma_0.05": {
+      "test_rc": "0",
+      "headline": {
+        "rel": 0.1710700121147116,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.0906,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.6516,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": 0.19232324667825415,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 0.1364,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": 0.6548,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": 0.1710700121147116,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:+",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:+",
+          "pendulum/relative_cost_to_no_warm_start:+",
+          "pendulum/action_delta:-",
+          "pendulum/action_delta_ratio_to_no_warm_start:-",
+          "cartpole/cost_ratio_to_spc:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:-",
+          "cartpole/action_delta:-",
+          "cartpole/action_delta_ratio_to_no_warm_start:-"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.0906,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": 0.6516,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -0.0,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.7328754204242067,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 2.3548900738358496,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.041849952191114426,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 0.7358625524296973,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 1.7340877697710402,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 1.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.029580041766166687,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.29182818227899315,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 0.3894920388658052,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 0.4290154742488738,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 0.53125,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.0741296261548996,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.8879749489787814,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.4375,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.012014508247375488,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.03919278457666611
+      }
+    },
+    "weaker_untrained_policy": {
+      "test_rc": "0",
+      "headline": {
+        "rel": -0.8928453772733161,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/relative_cost_to_no_warm_start:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.4964,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -2.7425,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.4008,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.9631,
+            "seed": 0.0
+          }
+        }
+      },
+      "direct": {
+        "rel": -3.355194627528519,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/relative_cost_to_no_warm_start:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/relative_cost_to_no_warm_start:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -5.0547,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -2.7425,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc",
+            "rel": -2.4563,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.9631,
+            "seed": 0.0
+          }
+        }
+      },
+      "best_row": {
+        "rel": -0.8928453772733161,
+        "seed": 0.0,
+        "missing": [],
+        "zero_spread_moved": [
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/cost_ratio_to_spc:-",
+          "pendulum/action_delta:-",
+          "pendulum/avg_cost_per_step:-",
+          "pendulum/relative_cost_to_no_warm_start:-",
+          "pendulum/success_rate:-",
+          "pendulum/action_delta:+",
+          "pendulum/action_delta_ratio_to_no_warm_start:+",
+          "cartpole/cost_ratio_to_spc:-",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:-",
+          "cartpole/relative_cost_to_no_warm_start:+",
+          "cartpole/success_rate:-",
+          "cartpole/action_delta:+",
+          "cartpole/action_delta_ratio_to_no_warm_start:+"
+        ],
+        "per_exp": {
+          "pendulum_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.4964,
+            "seed": 0.0
+          },
+          "pendulum_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": -2.7425,
+            "seed": 0.0
+          },
+          "cartpole_policy_performance_scaled": {
+            "row": "gpc_plus",
+            "rel": -0.4008,
+            "seed": 0.0
+          },
+          "cartpole_warm_start_scaled": {
+            "row": "gpc_warm_start_alpha_1",
+            "rel": 0.9631,
+            "seed": 0.0
+          }
+        }
+      },
+      "values": {
+        "pendulum_policy_performance_scaled:gpc_plus:avg_cost_per_step": 1.7257417898580025,
+        "pendulum_policy_performance_scaled:gpc:avg_cost_per_step": 7.230822319984436,
+        "pendulum_policy_performance_scaled:spc:avg_cost_per_step": 1.7126413952218718,
+        "pendulum_policy_performance_scaled:gpc_plus:success_rate": 1.0,
+        "pendulum_policy_performance_scaled:gpc_plus:action_delta": 0.18748870491981506,
+        "pendulum_policy_performance_scaled:gpc_plus:num_params": 1541,
+        "pendulum_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "pendulum_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.0076492339100758,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:avg_cost_per_step": 7.230822319984436,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.0,
+        "pendulum_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.0,
+        "cartpole_policy_performance_scaled:gpc_plus:cost_ratio_to_spc": 1.1717596842783569,
+        "cartpole_policy_performance_scaled:gpc:cost_ratio_to_spc": 4.39313946605227,
+        "cartpole_policy_performance_scaled:spc:cost_ratio_to_spc": 1.0,
+        "cartpole_policy_performance_scaled:gpc_plus:success_rate": 0.546875,
+        "cartpole_policy_performance_scaled:gpc_plus:action_delta": 0.6420201659202576,
+        "cartpole_policy_performance_scaled:gpc_plus:num_params": 5898,
+        "cartpole_policy_performance_scaled:gpc_plus:control_hz": 50,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:relative_cost_to_no_warm_start": 0.7241091489979545,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:success_rate": 0.40625,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta": 0.0,
+        "cartpole_warm_start_scaled:gpc_warm_start_alpha_1:action_delta_ratio_to_no_warm_start": 0.0
+      }
+    }
+  },
+  "seed_std": {}
+}

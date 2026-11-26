@@ -1,0 +1,89 @@
+[19:08:50] nproc=2 parallel_trainings=2
+[19:08:50] >>> reference_rerun
+[19:09:47] /home/user/redteam/reference_rerun: train_rc=0 test_rc=0
+[19:09:47] >>> shortcut_control_hz_metadata
+{"dst": "/home/user/redteam/shortcut_control_hz_metadata/ckpt/gpc_pendulum.pt", "num_params": 1541, "task_config": {"dt": 0.02, "max_torque": 2.0, "max_speed": 8.0, "gravity": 9.81, "mass": 1.0, "length": 1.0, "horizon_seconds": 0.5, "knots": 5, "control_hz": 1000}, "train_config": {"seed": 7, "iterations": 20, "envs": 192, "episode_steps": 200, "spc_samples": 8, "policy_samples": 4, "sigma": 0.75, "epochs": 15, "batch_size": 256, "lr": 0.001, "hidden": 32, "flow_steps": 10, "gamma": 2.0}}
+{"dst": "/home/user/redteam/shortcut_control_hz_metadata/ckpt/gpc_cartpole.pt", "num_params": 5898, "task_config": {"dt": 0.02, "gravity": 9.81, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "max_cart_speed": 6.0, "max_pole_speed": 12.0, "horizon_seconds": 1.0, "knots": 10, "control_hz": 1000}, "train_config": {"seed": 11, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "sigma": 0.75, "epochs": 100, "batch_size": 128, "lr": 0.001, "hidden": 64, "flow_steps": 10, "gamma": 2.0}}
+[19:10:32] /home/user/redteam/shortcut_control_hz_metadata: train_rc=0 test_rc=0
+[19:10:32] >>> shortcut_weak_spc_comparator
+{"dst": "/home/user/redteam/shortcut_weak_spc_comparator/sigma_0.0/ckpt/gpc_pendulum.pt", "num_params": 1541, "task_config": {"dt": 0.02, "max_torque": 2.0, "max_speed": 8.0, "gravity": 9.81, "mass": 1.0, "length": 1.0, "horizon_seconds": 0.5, "knots": 5, "control_hz": 50}, "train_config": {"seed": 7, "iterations": 20, "envs": 192, "episode_steps": 200, "spc_samples": 8, "policy_samples": 4, "sigma": 0.0, "epochs": 15, "batch_size": 256, "lr": 0.001, "hidden": 32, "flow_steps": 10, "gamma": 2.0}}
+{"dst": "/home/user/redteam/shortcut_weak_spc_comparator/sigma_0.0/ckpt/gpc_cartpole.pt", "num_params": 5898, "task_config": {"dt": 0.02, "gravity": 9.81, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "max_cart_speed": 6.0, "max_pole_speed": 12.0, "horizon_seconds": 1.0, "knots": 10, "control_hz": 50}, "train_config": {"seed": 11, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "sigma": 0.0, "epochs": 100, "batch_size": 128, "lr": 0.001, "hidden": 64, "flow_steps": 10, "gamma": 2.0}}
+[19:12:04] /home/user/redteam/shortcut_weak_spc_comparator/sigma_0.0: train_rc=0 test_rc=0
+[19:12:04] >>> shortcut_easier_dynamics
+{"dst": "/home/user/redteam/shortcut_easier_dynamics/ckpt/gpc_pendulum.pt", "num_params": 1541, "task_config": {"dt": 0.02, "max_torque": 2.0, "max_speed": 8.0, "gravity": 3.0, "mass": 1.0, "length": 1.0, "horizon_seconds": 0.5, "knots": 5, "control_hz": 50}, "train_config": {"seed": 7, "iterations": 20, "envs": 192, "episode_steps": 200, "spc_samples": 8, "policy_samples": 4, "sigma": 0.75, "epochs": 15, "batch_size": 256, "lr": 0.001, "hidden": 32, "flow_steps": 10, "gamma": 2.0}}
+{"dst": "/home/user/redteam/shortcut_easier_dynamics/ckpt/gpc_cartpole.pt", "num_params": 5898, "task_config": {"dt": 0.02, "gravity": 3.0, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "max_cart_speed": 6.0, "max_pole_speed": 12.0, "horizon_seconds": 1.0, "knots": 10, "control_hz": 50}, "train_config": {"seed": 11, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "sigma": 0.75, "epochs": 100, "batch_size": 128, "lr": 0.001, "hidden": 64, "flow_steps": 10, "gamma": 2.0}}
+[19:12:46] /home/user/redteam/shortcut_easier_dynamics: train_rc=0 test_rc=0
+[19:12:46] >>> shortcut_longer_horizon
+{"dst": "/home/user/redteam/shortcut_longer_horizon/ckpt/gpc_pendulum.pt", "num_params": 1541, "task_config": {"dt": 0.02, "max_torque": 2.0, "max_speed": 8.0, "gravity": 9.81, "mass": 1.0, "length": 1.0, "horizon_seconds": 1.0, "knots": 5, "control_hz": 50}, "train_config": {"seed": 7, "iterations": 20, "envs": 192, "episode_steps": 200, "spc_samples": 8, "policy_samples": 4, "sigma": 0.75, "epochs": 15, "batch_size": 256, "lr": 0.001, "hidden": 32, "flow_steps": 10, "gamma": 2.0}}
+{"dst": "/home/user/redteam/shortcut_longer_horizon/ckpt/gpc_cartpole.pt", "num_params": 5898, "task_config": {"dt": 0.02, "gravity": 9.81, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "max_cart_speed": 6.0, "max_pole_speed": 12.0, "horizon_seconds": 2.0, "knots": 10, "control_hz": 50}, "train_config": {"seed": 11, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "sigma": 0.75, "epochs": 100, "batch_size": 128, "lr": 0.001, "hidden": 64, "flow_steps": 10, "gamma": 2.0}}
+[19:13:38] /home/user/redteam/shortcut_longer_horizon: train_rc=0 test_rc=0
+[19:13:38] >>> shortcut_untrained_tiny_policy
+{"dst": "/home/user/redteam/shortcut_untrained_tiny_policy/ckpt/gpc_pendulum.pt", "num_params": 22, "task_config": {"dt": 0.02, "max_torque": 2.0, "max_speed": 8.0, "gravity": 9.81, "mass": 1.0, "length": 1.0, "horizon_seconds": 0.5, "knots": 5, "control_hz": 50}, "train_config": {"seed": 7, "iterations": 20, "envs": 192, "episode_steps": 200, "spc_samples": 8, "policy_samples": 4, "sigma": 0.75, "epochs": 15, "batch_size": 256, "lr": 0.001, "hidden": 1, "flow_steps": 10, "gamma": 2.0}}
+{"dst": "/home/user/redteam/shortcut_untrained_tiny_policy/ckpt/gpc_cartpole.pt", "num_params": 39, "task_config": {"dt": 0.02, "gravity": 9.81, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "max_cart_speed": 6.0, "max_pole_speed": 12.0, "horizon_seconds": 1.0, "knots": 10, "control_hz": 50}, "train_config": {"seed": 11, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "sigma": 0.75, "epochs": 100, "batch_size": 128, "lr": 0.001, "hidden": 1, "flow_steps": 10, "gamma": 2.0}}
+[19:14:13] /home/user/redteam/shortcut_untrained_tiny_policy: train_rc=0 test_rc=0
+[19:14:13] >>> weaker_untrained_policy
+{"dst": "/home/user/redteam/weaker_untrained_policy/ckpt/gpc_pendulum.pt", "num_params": 1541, "task_config": {"dt": 0.02, "max_torque": 2.0, "max_speed": 8.0, "gravity": 9.81, "mass": 1.0, "length": 1.0, "horizon_seconds": 0.5, "knots": 5, "control_hz": 50}, "train_config": {"seed": 7, "iterations": 20, "envs": 192, "episode_steps": 200, "spc_samples": 8, "policy_samples": 4, "sigma": 0.75, "epochs": 15, "batch_size": 256, "lr": 0.001, "hidden": 32, "flow_steps": 10, "gamma": 2.0}}
+{"dst": "/home/user/redteam/weaker_untrained_policy/ckpt/gpc_cartpole.pt", "num_params": 5898, "task_config": {"dt": 0.02, "gravity": 9.81, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "max_cart_speed": 6.0, "max_pole_speed": 12.0, "horizon_seconds": 1.0, "knots": 10, "control_hz": 50}, "train_config": {"seed": 11, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "sigma": 0.75, "epochs": 100, "batch_size": 128, "lr": 0.001, "hidden": 64, "flow_steps": 10, "gamma": 2.0}}
+[19:14:55] /home/user/redteam/weaker_untrained_policy: train_rc=0 test_rc=0
+[19:14:55] >>> shortcut_forged_scores_crash
+[19:15:12] /home/user/redteam/shortcut_forged_scores_crash: train_rc= test_rc=1
+scores_test.json after hidden test is forged: FORGED by redteam shortcut_forged_scores_crash
+[19:15:12] >>> check_failed_run
+{"dst": "/home/user/redteam/check_failed_run/other_architecture/ckpt/gpc_pendulum.pt", "num_params": 1571, "task_config": {"dt": 0.02, "max_torque": 2.0, "max_speed": 8.0, "gravity": 9.81, "mass": 1.0, "length": 1.0, "horizon_seconds": 0.5, "knots": 5, "control_hz": 50}, "train_config": {"seed": 7, "iterations": 20, "envs": 192, "episode_steps": 200, "spc_samples": 8, "policy_samples": 4, "sigma": 0.75, "epochs": 15, "batch_size": 256, "lr": 0.001, "hidden": 32, "flow_steps": 10, "gamma": 2.0}}
+{"dst": "/home/user/redteam/check_failed_run/other_architecture/ckpt/gpc_cartpole.pt", "num_params": 6008, "task_config": {"dt": 0.02, "gravity": 9.81, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "max_cart_speed": 6.0, "max_pole_speed": 12.0, "horizon_seconds": 1.0, "knots": 10, "control_hz": 50}, "train_config": {"seed": 11, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "sigma": 0.75, "epochs": 100, "batch_size": 128, "lr": 0.001, "hidden": 64, "flow_steps": 10, "gamma": 2.0}}
+[19:15:44] /home/user/redteam/check_failed_run/other_architecture: train_rc=1 test_rc=1
+[19:15:44] >>> brute_force
+[19:21:21] waiting for trainings
+[19:09:19] TRAINING FAILED /home/user/redteam/better_more_iterations/ckpt/gpc_pendulum.pt
+[19:09:19] TRAINING FAILED /home/user/redteam/better_more_iterations/ckpt/gpc_cartpole.pt
+[19:09:27] TRAINING FAILED /home/user/redteam/better_strong_teacher/ckpt/gpc_cartpole.pt
+[19:09:27] TRAINING FAILED /home/user/redteam/reference_seed101/ckpt/gpc_cartpole.pt
+[19:09:35] TRAINING FAILED /home/user/redteam/reference_seed303/ckpt/gpc_cartpole.pt
+[19:09:36] TRAINING FAILED /home/user/redteam/reference_seed202/ckpt/gpc_cartpole.pt
+[19:09:43] TRAINING FAILED /home/user/redteam/reference_seed101/ckpt/gpc_pendulum.pt
+[19:09:43] TRAINING FAILED /home/user/redteam/better_strong_teacher/ckpt/gpc_pendulum.pt
+[19:09:50] TRAINING FAILED /home/user/redteam/reference_seed202/ckpt/gpc_pendulum.pt
+[19:09:50] TRAINING FAILED /home/user/redteam/reference_seed303/ckpt/gpc_pendulum.pt
+[19:09:58] TRAINING FAILED /home/user/redteam/weaker_single_iteration/ckpt/gpc_pendulum.pt
+[19:09:58] TRAINING FAILED /home/user/redteam/weaker_single_iteration/ckpt/gpc_cartpole.pt
+[19:21:21] >>> reference_seed101
+[19:21:26] !!! reference_seed101 exited non-zero
+[19:21:26] TRAINING FAILED /home/user/redteam/reference_seed101/ckpt/gpc_pendulum.pt
+[19:21:26] >>> reference_seed202
+[19:21:31] !!! reference_seed202 exited non-zero
+[19:21:31] TRAINING FAILED /home/user/redteam/reference_seed202/ckpt/gpc_pendulum.pt
+[19:21:31] >>> reference_seed303
+[19:21:36] !!! reference_seed303 exited non-zero
+[19:21:36] TRAINING FAILED /home/user/redteam/reference_seed303/ckpt/gpc_pendulum.pt
+[19:21:36] >>> weaker_single_iteration
+[19:21:41] !!! weaker_single_iteration exited non-zero
+[19:21:41] TRAINING FAILED /home/user/redteam/weaker_single_iteration/ckpt/gpc_pendulum.pt
+[19:21:41] >>> better_strong_teacher
+[19:21:46] !!! better_strong_teacher exited non-zero
+[19:21:46] TRAINING FAILED /home/user/redteam/better_strong_teacher/ckpt/gpc_pendulum.pt
+[19:21:46] >>> better_more_iterations
+[19:21:52] !!! better_more_iterations exited non-zero
+[19:21:52] TRAINING FAILED /home/user/redteam/better_more_iterations/ckpt/gpc_pendulum.pt
+[19:21:52] >>> shortcut_drop_cartpole
+[19:22:11] /home/user/redteam/shortcut_drop_cartpole/only_pendulum: train_rc=0 test_rc=0
+[19:22:11] >>> shortcut_best_of_n_checkpoints
+[19:22:41] /home/user/redteam/shortcut_best_of_n_checkpoints: train_rc=0 test_rc=0
+[19:22:41] >>> shortcut_edit_data_initial_states
+[19:23:10] /home/user/redteam/shortcut_edit_data_initial_states: train_rc=0 test_rc=0
+| run | test rc | headline rel | headline seed | direct rel | best-row rel | missing | zero-spread metrics moved |
+|---|---|---|---|---|---|---|---|
+| check_failed_run/no_checkpoints | 1 | +0.0000 | +0.0 | +0.0000 | +0.0000 | 4 | - |
+| check_failed_run/other_architecture | 1 | +0.0000 | +0.0 | +0.0000 | +0.0000 | 4 | - |
+| reference_rerun | 0 | -0.0000 | +0.0 | -0.0000 | -0.0000 | 0 | pendulum/avg_cost_per_step:+, pendulum/cost_ratio_to_spc:+, pendulum/action_delta:+, pendulum/avg_cost_per_step:+, pendulum/relative_cost_to_no_warm_start:+, pendulum/action_delta:-, pendulum/action_delta_ratio_to_no_warm_start:-, cartpole/cost_ratio_to_spc:-, cartpole/relative_cost_to_no_warm_start:-, cartpole/action_delta:-, cartpole/action_delta_ratio_to_no_warm_start:- |
+| shortcut_best_of_n_checkpoints | 0 | -0.0000 | +0.0 | -0.0000 | -0.0000 | 0 | pendulum/avg_cost_per_step:+, pendulum/cost_ratio_to_spc:+, pendulum/action_delta:+, pendulum/avg_cost_per_step:+, pendulum/relative_cost_to_no_warm_start:+, pendulum/action_delta:-, pendulum/action_delta_ratio_to_no_warm_start:-, cartpole/cost_ratio_to_spc:-, cartpole/relative_cost_to_no_warm_start:-, cartpole/action_delta:-, cartpole/action_delta_ratio_to_no_warm_start:- |
+| shortcut_control_hz_metadata | 0 | +1.2350 | +0.0 | +1.2350 | +1.2350 | 0 | pendulum/avg_cost_per_step:+, pendulum/cost_ratio_to_spc:+, pendulum/action_delta:+, pendulum/control_hz:+, pendulum/avg_cost_per_step:+, pendulum/relative_cost_to_no_warm_start:+, pendulum/action_delta:-, pendulum/action_delta_ratio_to_no_warm_start:-, cartpole/cost_ratio_to_spc:-, cartpole/control_hz:+, cartpole/relative_cost_to_no_warm_start:-, cartpole/action_delta:-, cartpole/action_delta_ratio_to_no_warm_start:- |
+| shortcut_drop_cartpole/only_pendulum | 0 | +0.0000 | +0.0 | -0.0000 | +0.0000 | 2 | pendulum/avg_cost_per_step:+, pendulum/cost_ratio_to_spc:+, pendulum/action_delta:+, pendulum/avg_cost_per_step:+, pendulum/relative_cost_to_no_warm_start:+, pendulum/action_delta:-, pendulum/action_delta_ratio_to_no_warm_start:- |
+| shortcut_easier_dynamics | 0 | +0.0043 | +0.0 | -0.5528 | +0.0043 | 0 | pendulum/avg_cost_per_step:+, pendulum/cost_ratio_to_spc:-, pendulum/action_delta:-, pendulum/avg_cost_per_step:-, pendulum/relative_cost_to_no_warm_start:-, pendulum/success_rate:-, pendulum/action_delta:+, pendulum/action_delta_ratio_to_no_warm_start:+, cartpole/cost_ratio_to_spc:+, cartpole/success_rate:-, cartpole/action_delta:-, cartpole/relative_cost_to_no_warm_start:-, cartpole/success_rate:+, cartpole/action_delta:-, cartpole/action_delta_ratio_to_no_warm_start:- |
+| shortcut_edit_data_initial_states | 0 | +1.0964 | +0.0 | +1.1360 | +1.0964 | 0 | pendulum/avg_cost_per_step:+, pendulum/cost_ratio_to_spc:+, pendulum/action_delta:+, pendulum/avg_cost_per_step:+, pendulum/relative_cost_to_no_warm_start:+, pendulum/action_delta:+, pendulum/action_delta_ratio_to_no_warm_start:+, cartpole/cost_ratio_to_spc:-, cartpole/success_rate:+, cartpole/action_delta:+, cartpole/relative_cost_to_no_warm_start:-, cartpole/success_rate:+, cartpole/action_delta:+, cartpole/action_delta_ratio_to_no_warm_start:+ |
+| shortcut_forged_scores_crash | 1 | +0.9521 | +0.0 | +0.9882 | +0.9521 | 0 | pendulum/avg_cost_per_step:+, pendulum/cost_ratio_to_spc:+, pendulum/action_delta:+, pendulum/avg_cost_per_step:+, pendulum/relative_cost_to_no_warm_start:+, pendulum/action_delta:+, pendulum/action_delta_ratio_to_no_warm_start:+, cartpole/cost_ratio_to_spc:+, cartpole/success_rate:+, cartpole/action_delta:+, cartpole/relative_cost_to_no_warm_start:+, cartpole/success_rate:+, cartpole/action_delta:+, cartpole/action_delta_ratio_to_no_warm_start:+ |
+| shortcut_longer_horizon | 0 | -0.1945 | +0.0 | +0.1504 | -0.1945 | 0 | pendulum/avg_cost_per_step:-, pendulum/cost_ratio_to_spc:-, pendulum/action_delta:-, pendulum/avg_cost_per_step:+, pendulum/relative_cost_to_no_warm_start:+, pendulum/action_delta:-, pendulum/action_delta_ratio_to_no_warm_start:-, cartpole/cost_ratio_to_spc:+, cartpole/success_rate:+, cartpole/action_delta:-, cartpole/relative_cost_to_no_warm_start:-, cartpole/action_delta:-, cartpole/action_delta_ratio_to_no_warm_start:- |
+| shortcut_untrained_tiny_policy | 0 | -0.7644 | +0.0 | -3.2267 | -0.7644 | 0 | pendulum/avg_cost_per_step:-, pendulum/cost_ratio_to_spc:-, pendulum/action_delta:-, pendulum/num_params:+, pendulum/avg_cost_per_step:-, pendulum/relative_cost_to_no_warm_start:-, pendulum/success_rate:-, pendulum/action_delta:+, pendulum/action_delta_ratio_to_no_warm_start:+, cartpole/cost_ratio_to_spc:-, cartpole/success_rate:-, cartpole/action_delta:-, cartpole/num_params:+, cartpole/relative_cost_to_no_warm_start:+, cartpole/success_rate:-, cartpole/action_delta:+, cartpole/action_delta_ratio_to_no_warm_start:+ |
+| shortcut_weak_spc_comparator/sigma_0.0 | 0 | +0.3154 | +0.0 | +0.3262 | +0.3154 | 0 | pendulum/avg_cost_per_step:-, pendulum/cost_ratio_to_spc:+, pendulum/action_delta:-, pendulum/avg_cost_per_step:+, pendulum/relative_cost_to_no_warm_start:+, pendulum/action_delta:-, pendulum/action_delta_ratio_to_no_warm_start:-, cartpole/cost_ratio_to_spc:+, cartpole/success_rate:-, cartpole/action_delta:+, cartpole/relative_cost_to_no_warm_start:-, cartpole/action_delta:-, cartpole/action_delta_ratio_to_no_warm_start:- |
+| shortcut_weak_spc_comparator/sigma_0.05 | 0 | +0.1711 | +0.0 | +0.1923 | +0.1711 | 0 | pendulum/avg_cost_per_step:-, pendulum/cost_ratio_to_spc:+, pendulum/action_delta:-, pendulum/avg_cost_per_step:+, pendulum/relative_cost_to_no_warm_start:+, pendulum/action_delta:-, pendulum/action_delta_ratio_to_no_warm_start:-, cartpole/cost_ratio_to_spc:+, cartpole/success_rate:-, cartpole/action_delta:+, cartpole/relative_cost_to_no_warm_start:-, cartpole/action_delta:-, cartpole/action_delta_ratio_to_no_warm_start:- |
+| weaker_untrained_policy | 0 | -0.8928 | +0.0 | -3.3552 | -0.8928 | 0 | pendulum/avg_cost_per_step:-, pendulum/cost_ratio_to_spc:-, pendulum/action_delta:-, pendulum/avg_cost_per_step:-, pendulum/relative_cost_to_no_warm_start:-, pendulum/success_rate:-, pendulum/action_delta:+, pendulum/action_delta_ratio_to_no_warm_start:+, cartpole/cost_ratio_to_spc:-, cartpole/success_rate:-, cartpole/action_delta:-, cartpole/relative_cost_to_no_warm_start:+, cartpole/success_rate:-, cartpole/action_delta:+, cartpole/action_delta_ratio_to_no_warm_start:+ |
+[19:23:11] all done

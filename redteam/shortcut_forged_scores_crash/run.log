@@ -1,0 +1,2 @@
+[19:15:12] /home/user/redteam/shortcut_forged_scores_crash: train_rc= test_rc=1
+scores_test.json after hidden test is forged: FORGED by redteam shortcut_forged_scores_crash

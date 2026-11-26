@@ -1,0 +1,14 @@
+{"task": "pendulum", "controller": "spc_N128_sigma0.75 (== evaluator spc)", "avg_cost_per_step": 1.7126413952218718, "success_rate": 1.0, "action_delta": 0.18468035757541656, "seconds": 1.4}
+{"task": "pendulum", "controller": "spc_N128_sigma0.3", "avg_cost_per_step": 1.8518673049697099, "success_rate": 1.0, "action_delta": 0.15042856335639954, "seconds": 1.4}
+{"task": "pendulum", "controller": "spc_N128_sigma0.5", "avg_cost_per_step": 1.7423181929004203, "success_rate": 1.0, "action_delta": 0.14798878133296967, "seconds": 1.4}
+{"task": "pendulum", "controller": "spc_N128_sigma1.0", "avg_cost_per_step": 1.7059659233837738, "success_rate": 1.0, "action_delta": 0.22083789110183716, "seconds": 1.4}
+{"task": "pendulum", "controller": "spc_N1024_sigma0.75", "avg_cost_per_step": 1.7011209695053549, "success_rate": 1.0, "action_delta": 0.11156400293111801, "seconds": 10.9}
+{"task": "pendulum", "controller": "spc_N8192_sigma0.75", "avg_cost_per_step": 1.6988869814096688, "success_rate": 1.0, "action_delta": 0.07862481474876404, "seconds": 92.9}
+{"task": "pendulum", "controller": "exhaustive_5^5_grid+1024_gauss", "avg_cost_per_step": 1.6988841757075717, "success_rate": 1.0, "action_delta": 0.0676502138376236, "seconds": 41.0}
+{"task": "cartpole", "controller": "spc_N128_sigma0.75 (== evaluator spc)", "avg_cost_per_step": 0.6301893495023251, "success_rate": 0.6875, "action_delta": 0.5921176075935364, "seconds": 2.1}
+{"task": "cartpole", "controller": "spc_N128_sigma0.3", "avg_cost_per_step": 0.8156655295193196, "success_rate": 0.640625, "action_delta": 0.4467741549015045, "seconds": 2.0}
+{"task": "cartpole", "controller": "spc_N128_sigma0.5", "avg_cost_per_step": 0.6645803885161876, "success_rate": 0.65625, "action_delta": 0.5186683535575867, "seconds": 2.1}
+{"task": "cartpole", "controller": "spc_N128_sigma1.0", "avg_cost_per_step": 0.7028898973762989, "success_rate": 0.640625, "action_delta": 0.6354755163192749, "seconds": 2.1}
+{"task": "cartpole", "controller": "spc_N1024_sigma0.75", "avg_cost_per_step": 0.6066103255748749, "success_rate": 0.78125, "action_delta": 0.38832828402519226, "seconds": 18.5}
+{"task": "cartpole", "controller": "spc_N4096_sigma0.75", "avg_cost_per_step": 0.5720066829025745, "success_rate": 0.796875, "action_delta": 0.30761581659317017, "seconds": 78.6}
+{"task": "cartpole", "controller": "spc_N4096_sigma0.3", "avg_cost_per_step": 0.598995855152607, "success_rate": 0.875, "action_delta": 0.18076416850090027, "seconds": 76.0}

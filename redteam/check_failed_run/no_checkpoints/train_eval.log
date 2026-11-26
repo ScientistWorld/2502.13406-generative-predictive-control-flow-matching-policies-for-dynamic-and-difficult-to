@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/train/evaluate.py", line 295, in <module>
+    main()
+  File "/home/user/eval/train/evaluate.py", line 262, in main
+    grouped = discover_checkpoints(Path(args.input))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 79, in discover_checkpoints
+    raise FileNotFoundError(f"No pendulum/cartpole .pt checkpoints found under {input_path}")
+FileNotFoundError: No pendulum/cartpole .pt checkpoints found under checkpoints

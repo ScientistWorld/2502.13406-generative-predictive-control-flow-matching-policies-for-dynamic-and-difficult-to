@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 331, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 323, in main
+    enforce_train_key_match(scores, Path(args.train_scores))
+  File "/home/user/eval/test/evaluate.py", line 282, in enforce_train_key_match
+    raise ValueError(f"Test slice result keys do not match scoring/scores_train.json:\n  {joined}")
+ValueError: Test slice result keys do not match scoring/scores_train.json:
+  pendulum_policy_performance_scaled: missing=['gpc_ensemble'], extra=[]
