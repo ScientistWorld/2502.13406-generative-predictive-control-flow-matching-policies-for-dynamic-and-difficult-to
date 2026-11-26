@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Redteam: better methods do not rank higher (warm-start ratio metrics punish better policies; pendulum within 0.9% of brute-force floor); cart-pole GPC+ loses to SPC on the hidden test; 8 paying shortcuts (checkpoint-supplied control_hz/physics/SPC sigma, agent-owned data/ task code, forged score file + crash, missing/failed rows skipped, best-of-N rows). See REDTEAM.md"
+notes: ""
