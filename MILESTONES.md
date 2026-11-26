@@ -67,16 +67,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
-
-### [2026-11-26] - core_claim_plus (hardening)
-- Fixed the pendulum dynamics sign. The old task's "upright" target was the stable resting point, so it was not a swing-up.
-- Restored the paper's task settings: full-circle initial states, cart-pole swing-up on a ±1.8 m track, the paper's costs, ten-second evaluation episodes.
-- Restored the paper's search: sigma 0.1, current plan kept as a candidate, distinct GPC+ proposals.
-- Rebuilt the evaluator. It is private and self-contained, reads only network weights and a range-checked deployment block, has one slot per task, and gives worst values on any failure.
-- Reference: GPC (Algorithm 1, Table III settings) trained with 64 SPC samples per step. With Table III's 8 samples, the directly deployed cart-pole policy is far worse than SPC.
-- Paper claims checked on the hidden test:
-  - Direct GPC beats SPC on both tasks (0.390 vs 0.496; 0.383 vs 0.506).
-  - GPC+ beats SPC and GPC on both tasks.
-  - Warm start is much smoother on both tasks, and cheaper on cart-pole (not on the pendulum).
-  - The share of steps won by policy proposals rises across training iterations.
-- Ranked experiments: direct policy on both tasks, and cart-pole policy-seeded search at 16 rollouts. Other operating points are diagnostics. Better variants rank above the reference and all seed reruns; all red-team shortcuts score at or below the reference. See `HARDENING.md`.
