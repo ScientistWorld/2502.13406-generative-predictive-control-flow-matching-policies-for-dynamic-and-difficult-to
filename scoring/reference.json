@@ -1,234 +1,236 @@
 {
+  "_note": "Each experiment has one scored row, produced by the submission. Rows typed 'baseline' are reported by the evaluator for context (fixed search-only comparator, warm-start ablation) and are identical for every submission or are diagnostics. Result values of the proposed rows are the reference method's hidden-test scores. The gym's physics are clean-room numpy re-implementations of the paper's MuJoCo models with the paper's own task costs, initial-state ranges, 50 Hz control and ten-second episodes, so per-step costs are on a comparable but not identical scale (different integrator, 128 instead of 100 episodes). Paper values are bar readings from Fig. 3 and are not targets the gym must match.",
   "experiments": {
-    "pendulum_policy_performance_scaled": {
-      "description": "Clean-room pendulum policy performance target. The paper reports Fig. 3a only as plotted bars from a MuJoCo/MJX cost implementation, so this scaled reproduction uses the validated clean-room cost scale while preserving Table III parameter count and control frequency constraints.",
-      "weight": 0.45,
+    "pendulum_direct_policy": {
+      "description": "Pendulum swing-up and balance with the learned policy applied directly at 50 Hz (one network evaluation per control step, no online rollouts).",
+      "weight": 0.15,
       "primary_metric": "avg_cost_per_step",
       "metrics": {
         "avg_cost_per_step": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Closed-loop mean control cost on randomized pendulum rollouts."
+          "description": "Task running cost per 50 Hz control step, averaged over ten-second closed-loop episodes from the task's randomized initial states (the paper's Fig. 3 metric)."
         },
-        "cost_ratio_to_spc": {
-          "higher_is_better": false,
+        "success_rate": {
+          "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Cost normalized by the same-slice SPC baseline to catch methods that only exploit absolute cost scale."
-        },
-        "success_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of episodes ending near the upright target with bounded angular velocity."
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second."
         },
         "action_delta": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Mean absolute change between consecutive actions, penalizing jittery control."
+          "coefficient": 0.3,
+          "description": "Mean absolute change of the applied normalized action between consecutive control steps; the temporal-consistency constraint of high-rate direct deployment."
+        },
+        "cost_ratio_to_search_only": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "avg_cost_per_step divided by that of the evaluator's fixed search-only controller on the same episodes (diagnostic)."
         },
         "num_params": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Controller parameter count, preserving the paper's compact-policy constraint."
-        },
-        "control_hz": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Closed-loop control frequency supported by the controller."
+          "coefficient": 0.0,
+          "description": "Parameter count of the submitted network (diagnostic; the cap is a hard constraint enforced by the evaluator)."
         }
       },
       "results": {
-        "spc": {
+        "direct_policy": {
+          "type": "proposed",
+          "avg_cost_per_step": 0.9,
+          "success_rate": 0.9,
+          "action_delta": 0.05
+        },
+        "search_only_128": {
           "type": "baseline",
-          "avg_cost_per_step": 1.2868184065038804,
-          "success_rate": 1.0,
-          "action_delta": 0.18152618408203125,
-          "num_params": 0,
-          "control_hz": 50
+          "avg_cost_per_step": 1.0
         },
-        "gpc": {
-          "type": "proposed",
-          "avg_cost_per_step": 1.3225408124410023,
-          "success_rate": 1.0,
-          "action_delta": 0.029633842408657074,
-          "num_params": 1541,
-          "control_hz": 50
-        },
-        "gpc_plus": {
-          "type": "proposed",
-          "avg_cost_per_step": 1.2915320805247756,
-          "success_rate": 1.0,
-          "action_delta": 0.03987380117177963,
-          "num_params": 1541,
-          "control_hz": 50
+        "direct_policy_no_warm_start": {
+          "type": "baseline",
+          "avg_cost_per_step": 1.0
         }
+      },
+      "_paper_reported": {
+        "source": "Fig. 3a (GPC, SPC, PPO bars) and Fig. 3b (warm-start bars), pendulum",
+        "avg_cost_per_step": {
+          "gpc": 0.8,
+          "spc": 0.92,
+          "ppo": 0.73,
+          "gpc_no_warm_start": 0.92,
+          "gpc_warm_start_alpha_0.5": 0.83,
+          "gpc_warm_start_alpha_1": 0.82,
+          "action_inpainting": 1.0
+        },
+        "scale_note": "The gym's physics are clean-room numpy re-implementations of the paper's MuJoCo models with the paper's own task costs, initial-state ranges, 50 Hz control and ten-second episodes, so per-step costs are on a comparable but not identical scale (different integrator, 128 instead of 100 episodes). Paper values are bar readings from Fig. 3 and are not targets the gym must match."
       }
     },
-    "pendulum_warm_start_scaled": {
-      "description": "Clean-room pendulum warm-start comparison target. The metric scale is the validated reproduction cost scale; the qualitative paper claim is that full warm-starting improves temporal consistency relative to no warm-starting.",
-      "weight": 0.25,
+    "pendulum_seeded_search": {
+      "description": "Pendulum swing-up and balance with online search whose 128 rollouts per step are split into 64 Gaussian perturbations of the current plan and 64 proposals sampled from the learned policy.",
+      "weight": 0.1,
       "primary_metric": "avg_cost_per_step",
       "metrics": {
         "avg_cost_per_step": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Closed-loop mean control cost for the warm-start setting."
-        },
-        "relative_cost_to_no_warm_start": {
-          "higher_is_better": false,
-          "coefficient": 0.6,
-          "description": "Cost ratio to the same checkpoint without warm-starting, directly testing the warm-start claim."
+          "description": "Task running cost per 50 Hz control step, averaged over ten-second closed-loop episodes from the task's randomized initial states (the paper's Fig. 3 metric)."
         },
         "success_rate": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of warm-start episodes ending near the upright target with bounded angular velocity."
+          "coefficient": 0.5,
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second."
         },
         "action_delta": {
           "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Mean absolute change between consecutive actions under warm-start evaluation."
+          "coefficient": 0.0,
+          "description": "Mean absolute change of the applied action between steps (diagnostic, not scored for search)."
         },
-        "action_delta_ratio_to_no_warm_start": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Action jitter normalized by the no-warm-start controller on the same slice."
-        }
-      },
-      "results": {
-        "gpc_no_warm_start": {
-          "type": "proposed",
-          "avg_cost_per_step": 1.3930081949662416,
-          "success_rate": 1.0,
-          "action_delta": 0.15264807641506195
-        },
-        "gpc_warm_start_alpha_1": {
-          "type": "proposed",
-          "avg_cost_per_step": 1.3225408124410023,
-          "success_rate": 1.0,
-          "action_delta": 0.029633842408657074
-        }
-      }
-    },
-    "cartpole_policy_performance_scaled": {
-      "description": "Cart-pole policy performance target. The ranked metric is the clean-room cost ratio to the same-slice SPC baseline; plotted-scale costs are retained as zero-weight diagnostics because Fig. 3a provides cart-pole bars graphically. Parameter count and control rate come from Table III.",
-      "weight": 0.2,
-      "primary_metric": "cost_ratio_to_spc",
-      "metrics": {
-        "paper_scaled_cost_per_step": {
+        "cost_ratio_to_search_only": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Plotted-scale cart-pole cost retained as a zero-weight diagnostic because the paper reports cart-pole costs graphically."
-        },
-        "spc_normalized_cost_per_step": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Cart-pole cost on the historical plotted scale, reported for diagnostics but not scored."
-        },
-        "raw_cost_per_step": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Unnormalized clean-room cart-pole cost, reported for diagnostics but not scored."
-        },
-        "cost_ratio_to_spc": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Direct cost ratio to the same-slice SPC baseline, adding a scale-free anti-shortcut check."
-        },
-        "success_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Fraction of cart-pole episodes ending balanced near the target region."
-        },
-        "action_delta": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Mean absolute change between consecutive cart-pole actions."
+          "description": "avg_cost_per_step divided by that of the evaluator's fixed search-only controller on the same episodes (diagnostic)."
         },
         "num_params": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Controller parameter count, preserving the compact-policy constraint."
-        },
-        "control_hz": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Closed-loop control frequency supported by the controller."
+          "coefficient": 0.0,
+          "description": "Parameter count of the submitted network (diagnostic; the cap is a hard constraint enforced by the evaluator)."
         }
       },
       "results": {
-        "ppo": {
-          "type": "baseline",
-          "spc_normalized_cost_per_step": 4.1,
-          "num_params": 5898,
-          "control_hz": 50
-        },
-        "spc": {
-          "type": "baseline",
-          "spc_normalized_cost_per_step": 2.9,
-          "cost_ratio_to_spc": 1.0,
-          "num_params": 0,
-          "control_hz": 50
-        },
-        "gpc": {
+        "policy_seeded_search": {
           "type": "proposed",
-          "spc_normalized_cost_per_step": 3.8448504248732425,
-          "cost_ratio_to_spc": 1.3258104913356008,
-          "num_params": 5898,
-          "control_hz": 50
+          "avg_cost_per_step": 0.85,
+          "success_rate": 0.95
         },
-        "gpc_plus": {
-          "type": "proposed",
-          "spc_normalized_cost_per_step": 3.067186425553829,
-          "cost_ratio_to_spc": 1.057650491570286,
-          "num_params": 5898,
-          "control_hz": 50
+        "search_only_128": {
+          "type": "baseline",
+          "avg_cost_per_step": 1.0
         }
+      },
+      "_paper_reported": {
+        "source": "Fig. 3a (GPC+, SPC bars), pendulum",
+        "avg_cost_per_step": {
+          "gpc_plus": 0.74,
+          "spc": 0.92
+        },
+        "scale_note": "The gym's physics are clean-room numpy re-implementations of the paper's MuJoCo models with the paper's own task costs, initial-state ranges, 50 Hz control and ten-second episodes, so per-step costs are on a comparable but not identical scale (different integrator, 128 instead of 100 episodes). Paper values are bar readings from Fig. 3 and are not targets the gym must match."
       }
     },
-    "cartpole_warm_start_scaled": {
-      "description": "Cart-pole warm-start target. Paper values are approximate readings from Fig. 3b; the primary metric is the cost ratio to no-warm-start GPC so the clean-room simulator and paper plot are compared on a shared relative scale.",
-      "weight": 0.1,
-      "primary_metric": "relative_cost_to_no_warm_start",
+    "cartpole_direct_policy": {
+      "description": "Cart-pole swing-up and balance with the learned policy applied directly at 50 Hz (one network evaluation per control step, no online rollouts).",
+      "weight": 0.4,
+      "primary_metric": "avg_cost_per_step",
       "metrics": {
-        "relative_cost_to_no_warm_start": {
+        "avg_cost_per_step": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Cost ratio to no-warm-start cart-pole execution on the same slice."
-        },
-        "raw_cost_per_step": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Unnormalized clean-room cart-pole cost, reported for diagnostics but not scored."
+          "description": "Task running cost per 50 Hz control step, averaged over ten-second closed-loop episodes from the task's randomized initial states (the paper's Fig. 3 metric)."
         },
         "success_rate": {
           "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Fraction of cart-pole warm-start episodes ending balanced near the target region."
+          "coefficient": 0.5,
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second."
         },
         "action_delta": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Mean absolute change between consecutive cart-pole actions."
+          "coefficient": 0.3,
+          "description": "Mean absolute change of the applied normalized action between consecutive control steps; the temporal-consistency constraint of high-rate direct deployment."
         },
-        "action_delta_ratio_to_no_warm_start": {
+        "cost_ratio_to_search_only": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Action jitter normalized by the no-warm-start cart-pole controller on the same slice."
+          "coefficient": 0.0,
+          "description": "avg_cost_per_step divided by that of the evaluator's fixed search-only controller on the same episodes (diagnostic)."
+        },
+        "num_params": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Parameter count of the submitted network (diagnostic; the cap is a hard constraint enforced by the evaluator)."
         }
       },
       "results": {
-        "action_inpainting": {
+        "direct_policy": {
+          "type": "proposed",
+          "avg_cost_per_step": 2.5,
+          "success_rate": 0.6,
+          "action_delta": 0.05
+        },
+        "search_only_128": {
           "type": "baseline",
-          "relative_cost_to_no_warm_start": 1.0425531914893618
+          "avg_cost_per_step": 2.5
         },
-        "gpc_no_warm_start": {
-          "type": "proposed",
-          "relative_cost_to_no_warm_start": 1.0
-        },
-        "gpc_warm_start_alpha_1": {
-          "type": "proposed",
-          "relative_cost_to_no_warm_start": 0.8936170212765957
+        "direct_policy_no_warm_start": {
+          "type": "baseline",
+          "avg_cost_per_step": 2.8
         }
+      },
+      "_paper_reported": {
+        "source": "Fig. 3a (GPC, SPC, PPO bars) and Fig. 3b (warm-start bars), cart-pole",
+        "avg_cost_per_step": {
+          "gpc": 2.1,
+          "spc": 2.9,
+          "ppo": 4.1,
+          "gpc_no_warm_start": 2.35,
+          "gpc_warm_start_alpha_0.5": 2.18,
+          "gpc_warm_start_alpha_1": 2.1,
+          "action_inpainting": 2.45
+        },
+        "relative_cost_to_no_warm_start": {
+          "action_inpainting": 1.0425531914893618,
+          "gpc_warm_start_alpha_1": 0.8936170212765957
+        },
+        "num_params": 5898,
+        "control_hz": 50,
+        "scale_note": "The gym's physics are clean-room numpy re-implementations of the paper's MuJoCo models with the paper's own task costs, initial-state ranges, 50 Hz control and ten-second episodes, so per-step costs are on a comparable but not identical scale (different integrator, 128 instead of 100 episodes). Paper values are bar readings from Fig. 3 and are not targets the gym must match."
+      }
+    },
+    "cartpole_seeded_search": {
+      "description": "Cart-pole swing-up and balance with online search whose 128 rollouts per step are split into 64 Gaussian perturbations of the current plan and 64 proposals sampled from the learned policy.",
+      "weight": 0.35,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Task running cost per 50 Hz control step, averaged over ten-second closed-loop episodes from the task's randomized initial states (the paper's Fig. 3 metric)."
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second."
+        },
+        "action_delta": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean absolute change of the applied action between steps (diagnostic, not scored for search)."
+        },
+        "cost_ratio_to_search_only": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "avg_cost_per_step divided by that of the evaluator's fixed search-only controller on the same episodes (diagnostic)."
+        },
+        "num_params": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Parameter count of the submitted network (diagnostic; the cap is a hard constraint enforced by the evaluator)."
+        }
+      },
+      "results": {
+        "policy_seeded_search": {
+          "type": "proposed",
+          "avg_cost_per_step": 2.0,
+          "success_rate": 0.7
+        },
+        "search_only_128": {
+          "type": "baseline",
+          "avg_cost_per_step": 2.5
+        }
+      },
+      "_paper_reported": {
+        "source": "Fig. 3a (GPC+, SPC bars), cart-pole",
+        "avg_cost_per_step": {
+          "gpc_plus": 1.95,
+          "spc": 2.9
+        },
+        "num_params": 5898,
+        "control_hz": 50,
+        "scale_note": "The gym's physics are clean-room numpy re-implementations of the paper's MuJoCo models with the paper's own task costs, initial-state ranges, 50 Hz control and ten-second episodes, so per-step costs are on a comparable but not identical scale (different integrator, 128 instead of 100 episodes). Paper values are bar readings from Fig. 3 and are not targets the gym must match."
       }
     }
   }

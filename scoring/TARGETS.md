@@ -1,17 +1,52 @@
 # Scoring Targets
 
-## pendulum_policy_performance_scaled
+Every experiment has a single scored row, produced from the submission in `checkpoints/`. Lower cost is better; higher success is better; lower action jitter is better.
 
-Compare submitted receding-horizon controller artifacts on randomized pendulum swing-up rollouts using the clean-room cost scale. Optimize lower `avg_cost_per_step` while keeping the task, controller size, action representation, and control frequency constraints fixed.
+## pendulum_direct_policy
 
-## pendulum_warm_start_scaled
+- Row: `direct_policy`.
+- Scored metrics:
+  - `avg_cost_per_step` (primary, coefficient 1.0)
+  - `success_rate` (0.5)
+  - `action_delta` (0.3; smoothness constraint)
+- Diagnostics:
+  - `cost_ratio_to_search_only`
+  - `num_params`
+  - `_ablations.direct_policy_no_warm_start`: the same network started from fresh noise each step.
 
-Compare the same pendulum controller artifact with and without temporal initialization from the previous action sequence. Optimize lower cost and lower `action_delta`; the target tests temporal consistency, not just task completion.
+Paper claims checked against the reference:
 
-## cartpole_policy_performance_scaled
+- The directly applied policy is on par with or better than the search-only controller.
+- Starting each step from the previous plan lowers cost and jitter compared with starting from noise.
 
-Compare submitted receding-horizon controller artifacts on randomized cart-pole balancing rollouts using the clean-room cart-pole dynamics. Optimize lower `cost_ratio_to_spc`, computed against the same-slice reference controller, while keeping the task, controller size, action representation, and control frequency constraints fixed. The raw clean-room cost and historical plotted-scale cost are reported only as diagnostics.
+## pendulum_seeded_search
 
-## cartpole_warm_start_scaled
+- Row: `policy_seeded_search`.
+- Scored metrics: `avg_cost_per_step` (primary, 1.0) and `success_rate` (0.5).
+- Diagnostics: `action_delta`, `cost_ratio_to_search_only`, `num_params`, and `_baselines.search_only_128`.
 
-Compare the same cart-pole controller artifact with and without temporal initialization from the previous action sequence. Optimize lower `relative_cost_to_no_warm_start` and lower `action_delta`; the target tests whether high-rate feedback remains temporally consistent without depending on absolute simulator cost units.
+Paper claim checked: policy-seeded search meets or beats search-only control at the same 128-rollout budget.
+
+## cartpole_direct_policy
+
+Same metrics and claims as `pendulum_direct_policy`, on cart-pole swing-up.
+
+## cartpole_seeded_search
+
+Same metrics and claim as `pendulum_seeded_search`, on cart-pole swing-up.
+
+## Failure
+
+A missing or invalid submission for a task gets the worst value of every metric in both of that task's experiments:
+
+- the largest possible per-step cost: 8.001 for the pendulum and 14.50 for the cart-pole;
+- `success_rate` 0;
+- `action_delta` 2.
+
+Invalid means any of the following:
+
+- not loadable as plain tensors;
+- wrong shapes;
+- over the parameter cap;
+- out-of-range deployment settings;
+- non-finite outputs.

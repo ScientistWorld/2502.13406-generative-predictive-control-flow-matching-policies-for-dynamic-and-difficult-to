@@ -1,23 +1,15 @@
 #!/bin/bash
-# Visible train-slice evaluator for future method development.
+# Visible train-slice evaluator.  Scores the submission in checkpoints/
+# (pendulum_policy.pt, cartpole_policy.pt) and writes scoring/scores_train.json.
+# Does not train anything and never reads method/ or data/.
 #
-# Mirrors scripts/evaluate.sh's argument contract:
-#   ./scripts/evaluate_train.sh [checkpoint_or_directory] [output_json]
-#
-# Defaults enumerate checkpoint artifacts from checkpoints/ and write
-# scoring/scores_train.json. This script does not train or modify method code.
+# Usage:
+#   bash scripts/evaluate_train.sh [checkpoint_dir]
 
 set -e
 
 cd /home/user
 
-INPUT="${1:-checkpoints}"
-OUTPUT="${2:-scoring/scores_train.json}"
+CKPT_DIR="${1:-checkpoints}"
 
-python eval/train/evaluate.py \
-  --input "$INPUT" \
-  --output "$OUTPUT" \
-  --pendulum-episodes "${EVAL_TRAIN_PENDULUM_EPISODES:-64}" \
-  --pendulum-steps "${EVAL_TRAIN_PENDULUM_STEPS:-200}" \
-  --cartpole-episodes "${EVAL_TRAIN_CARTPOLE_EPISODES:-64}" \
-  --cartpole-steps "${EVAL_TRAIN_CARTPOLE_STEPS:-100}"
+python eval/train/evaluate.py --input "$CKPT_DIR" --output scoring/scores_train.json

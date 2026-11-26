@@ -1,5 +1,7 @@
 #!/bin/bash
-# Run the paper baseline included in this compact reproduction.
+# The comparison controller (search-only predictive sampling with the full
+# 128-rollout budget) is fixed by the evaluator and is reported in every score
+# file under each experiment's "_baselines" block.  It needs no training.
 #
 # Usage:
 #   bash scripts/baseline.sh
@@ -8,5 +10,10 @@ set -e
 
 cd /home/user
 
-echo "The SPC baseline is evaluated alongside GPC in scripts/method.sh."
-echo "Run bash scripts/reproduce.sh to regenerate baseline and method scores."
+bash scripts/evaluate.sh checkpoints scoring/scores.json
+python - <<'PY'
+import json
+s = json.load(open("scoring/scores.json"))
+for exp, data in s["experiments"].items():
+    print(exp, json.dumps(data.get("_baselines", {})))
+PY

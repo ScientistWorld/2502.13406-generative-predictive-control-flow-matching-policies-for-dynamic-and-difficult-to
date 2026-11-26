@@ -1,5 +1,12 @@
 # Overview
 
-This workspace reproduces the core idea of "Generative Predictive Control: Flow Matching Policies for Dynamic, Difficult-to-Demonstrate Tasks" on two clean-room benchmarks: pendulum swing-up and cart-pole balancing.
+This workspace is a research gym built from "Generative Predictive Control: Flow Matching Policies for Dynamic, Difficult-to-Demonstrate Tasks" (Kurtz & Burdick). It has two clean-room simulated tasks that follow the paper's pendulum and cart-pole examples: torque-limited pendulum swing-up, and cart-pole swing-up on a limited track.
 
-The environment generates its own supervision by running predictive-sampling control in simulation, trains a conditional flow-matching policy on the resulting action sequences, and evaluates direct GPC, warm-started GPC, GPC+, and SPC through a reusable scoring interface. The final milestone is `core_claim_plus`: the pendulum run supports the core claim, and the corrected cart-pole run supports the same GPC+/warm-start behavior on an additional setting.
+A submission is one small conditional flow network per task, saved in `checkpoints/`. The evaluator (`eval/`) runs it in a 50 Hz closed loop in two ways and scores the average task cost, the final balance rate, and action smoothness:
+
+- **Direct**: the network alone, with no online simulation.
+- **Policy-seeded search**: the network provides half of the candidates of a fixed 128-rollout online planner.
+
+`briefing/problem.md` describes the tasks and `briefing/evaluation.md` describes the submission format and the measurement.
+
+The reference submission was trained with the paper's method (`method/gpc.py`, run via `scripts/method.sh`), using the paper's Table III settings.

@@ -1,7 +1,30 @@
 # Research Direction
 
-Work within the paper's problem family: receding-horizon controllers for fast nonlinear simulated systems, including learned controllers that output short action sequences and hybrid controllers that combine learned proposals with bounded online search.
+The problem family is learning controllers for fast, underactuated systems that are easy to simulate but hard to demonstrate.
 
-Valid improvements include better controller representations at comparable size, improved use of generated supervision, better temporal initialization or action-sequence parameterization, more efficient use of the allowed online search budget, and broader task coverage such as cart-pole, double cart-pole, or crane.
+The controllers output short action plans in a 50 Hz receding-horizon loop. They are judged both when used alone, with no online simulation, and when used as a proposal distribution for an online planner with a fixed rollout budget.
 
-Invalid shortcuts include replacing the method with an unrelated reinforcement-learning policy, changing the task dynamics or cost to make the benchmark easier, hardcoding actions for the fixed initial distribution, or evaluating with a different preprocessing pipeline than training used.
+## Valid directions
+
+- Better ways to generate supervision from the simulator, and better ways to use it: targets, data selection, weighting, curricula, iteration schedules.
+- Better network design within the parameter cap: depth, width, activation, observation normalization.
+- Better deployment within the allowed settings:
+  - how much each step reuses the previous plan;
+  - how many flow steps are used;
+  - how diverse the search proposals are.
+- Policies that are good both alone and as proposals, and that stay smooth at 50 Hz.
+
+## Invalid shortcuts
+
+- Exploiting the evaluator instead of controlling the system, for example by writing or editing score files, or relying on metadata the evaluator ignores.
+- Tuning to the hidden slice.
+- Hardcoding actions for particular initial states.
+- Submitting more than the allowed network.
+
+The evaluator owns:
+
+- the physics, costs and initial states;
+- the rollout budget and search width;
+- the comparison controller.
+
+Changing any of these in your own copy of the task changes only your training, never your score.

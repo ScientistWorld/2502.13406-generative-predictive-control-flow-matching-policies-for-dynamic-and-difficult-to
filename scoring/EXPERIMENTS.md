@@ -1,19 +1,36 @@
 # Experiments
 
-## pendulum_policy_performance_scaled
+All four experiments score one submitted network per task in a 50 Hz closed loop:
 
-This experiment asks whether compact receding-horizon controller artifacts can control a fast nonlinear pendulum from randomized initial states. It compares submitted controller variants under the same dynamics, cost, horizon, action limits, evaluation seeds, and controller-size constraints.
+- 128 ten-second episodes from the task's randomized initial states.
+- Physics, costs, initial states, noise streams and the online-search budget are fixed by the evaluator.
 
-## pendulum_warm_start_scaled
+Each experiment has a single scored row.
 
-This experiment asks whether carrying temporal state between feedback steps improves consistency in a high-rate pendulum control loop. It compares the same controller artifact with and without temporal initialization, using cost and action jitter as outcome metrics.
+## pendulum_direct_policy
 
-## cartpole_policy_performance_scaled
+Can a compact learned controller, used on its own at high rate, swing up and balance a torque-limited pendulum from any initial state? The submission's plan is applied each step without any online simulation.
 
-This experiment asks whether compact receding-horizon controller artifacts can handle a higher-dimensional cart-pole balancing task. It compares submitted controller variants under the same dynamics, cost, horizon, action limits, evaluation seeds, and controller-size constraints.
-Because the clean-room simulator does not share the paper's original cost units, the primary score calibrates the clean-room search baseline to the corresponding reported bar and reports raw costs separately.
+The experiment measures:
 
-## cartpole_warm_start_scaled
+- control cost per step (primary);
+- how often the pendulum ends balanced;
+- how much the applied action jumps between consecutive steps.
 
-This experiment asks whether carrying temporal state between feedback steps improves consistency in a high-rate cart-pole control loop. It compares the same controller artifact with and without temporal initialization, using cost and action jitter as outcome metrics.
-The primary score is the cost ratio to uninitialized execution, which preserves the temporal-consistency comparison while avoiding absolute cost-unit mismatch.
+A fast feedback loop must stay smooth to be usable, so the smoothness metric is a constraint that cost gains should not break.
+
+## pendulum_seeded_search
+
+When an online planner has a fixed budget of 128 simulated rollouts per control step, how much does a learned proposal distribution improve it? Half of the candidates come from the submission and half are local random perturbations of the current plan.
+
+The experiment measures control cost per step (primary) and how often the pendulum ends balanced. The evaluator also reports the same planner with all 128 rollouts spent on random perturbations, as context.
+
+## cartpole_direct_policy
+
+The same question as `pendulum_direct_policy` on a harder, higher-dimensional task: swinging up and balancing an unactuated pole on a cart with a limited track, from any configuration.
+
+This experiment carries the most weight because it is the furthest from solved: direct deployment has substantial headroom here.
+
+## cartpole_seeded_search
+
+The same question as `pendulum_seeded_search` on the cart-pole swing-up task, under the same fixed 128-rollout budget.
