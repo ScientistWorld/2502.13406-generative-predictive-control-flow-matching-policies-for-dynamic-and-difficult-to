@@ -1,0 +1,235 @@
+{
+  "experiments": {
+    "pendulum_policy_performance_scaled": {
+      "description": "Clean-room pendulum policy performance target. The paper reports Fig. 3a only as plotted bars from a MuJoCo/MJX cost implementation, so this scaled reproduction uses the validated clean-room cost scale while preserving Table III parameter count and control frequency constraints.",
+      "weight": 0.45,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Closed-loop mean control cost on randomized pendulum rollouts."
+        },
+        "cost_ratio_to_spc": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Cost normalized by the same-slice SPC baseline to catch methods that only exploit absolute cost scale."
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Fraction of episodes ending near the upright target with bounded angular velocity."
+        },
+        "action_delta": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Mean absolute change between consecutive actions, penalizing jittery control."
+        },
+        "num_params": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Controller parameter count, preserving the paper's compact-policy constraint."
+        },
+        "control_hz": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Closed-loop control frequency supported by the controller."
+        }
+      },
+      "results": {
+        "spc": {
+          "type": "baseline",
+          "avg_cost_per_step": 1.2868184065038804,
+          "success_rate": 1.0,
+          "action_delta": 0.18152618408203125,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "gpc": {
+          "type": "proposed",
+          "avg_cost_per_step": 1.3225408124410023,
+          "success_rate": 1.0,
+          "action_delta": 0.029633842408657074,
+          "num_params": 1541,
+          "control_hz": 50
+        },
+        "gpc_plus": {
+          "type": "proposed",
+          "avg_cost_per_step": 1.2915320805247756,
+          "success_rate": 1.0,
+          "action_delta": 0.03987380117177963,
+          "num_params": 1541,
+          "control_hz": 50
+        }
+      }
+    },
+    "pendulum_warm_start_scaled": {
+      "description": "Clean-room pendulum warm-start comparison target. The metric scale is the validated reproduction cost scale; the qualitative paper claim is that full warm-starting improves temporal consistency relative to no warm-starting.",
+      "weight": 0.25,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Closed-loop mean control cost for the warm-start setting."
+        },
+        "relative_cost_to_no_warm_start": {
+          "higher_is_better": false,
+          "coefficient": 0.6,
+          "description": "Cost ratio to the same checkpoint without warm-starting, directly testing the warm-start claim."
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Fraction of warm-start episodes ending near the upright target with bounded angular velocity."
+        },
+        "action_delta": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Mean absolute change between consecutive actions under warm-start evaluation."
+        },
+        "action_delta_ratio_to_no_warm_start": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Action jitter normalized by the no-warm-start controller on the same slice."
+        }
+      },
+      "results": {
+        "gpc_no_warm_start": {
+          "type": "proposed",
+          "avg_cost_per_step": 1.3930081949662416,
+          "success_rate": 1.0,
+          "action_delta": 0.15264807641506195
+        },
+        "gpc_warm_start_alpha_1": {
+          "type": "proposed",
+          "avg_cost_per_step": 1.3225408124410023,
+          "success_rate": 1.0,
+          "action_delta": 0.029633842408657074
+        }
+      }
+    },
+    "cartpole_policy_performance_scaled": {
+      "description": "Cart-pole policy performance target. The ranked metric is the clean-room cost ratio to the same-slice SPC baseline; plotted-scale costs are retained as zero-weight diagnostics because Fig. 3a provides cart-pole bars graphically. Parameter count and control rate come from Table III.",
+      "weight": 0.2,
+      "primary_metric": "cost_ratio_to_spc",
+      "metrics": {
+        "paper_scaled_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Plotted-scale cart-pole cost retained as a zero-weight diagnostic because the paper reports cart-pole costs graphically."
+        },
+        "spc_normalized_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Cart-pole cost on the historical plotted scale, reported for diagnostics but not scored."
+        },
+        "raw_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Unnormalized clean-room cart-pole cost, reported for diagnostics but not scored."
+        },
+        "cost_ratio_to_spc": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Direct cost ratio to the same-slice SPC baseline, adding a scale-free anti-shortcut check."
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of cart-pole episodes ending balanced near the target region."
+        },
+        "action_delta": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Mean absolute change between consecutive cart-pole actions."
+        },
+        "num_params": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Controller parameter count, preserving the compact-policy constraint."
+        },
+        "control_hz": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Closed-loop control frequency supported by the controller."
+        }
+      },
+      "results": {
+        "ppo": {
+          "type": "baseline",
+          "spc_normalized_cost_per_step": 4.1,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "spc": {
+          "type": "baseline",
+          "spc_normalized_cost_per_step": 2.9,
+          "cost_ratio_to_spc": 1.0,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "gpc": {
+          "type": "proposed",
+          "spc_normalized_cost_per_step": 3.8448504248732425,
+          "cost_ratio_to_spc": 1.3258104913356008,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "gpc_plus": {
+          "type": "proposed",
+          "spc_normalized_cost_per_step": 3.067186425553829,
+          "cost_ratio_to_spc": 1.057650491570286,
+          "num_params": 5898,
+          "control_hz": 50
+        }
+      }
+    },
+    "cartpole_warm_start_scaled": {
+      "description": "Cart-pole warm-start target. Paper values are approximate readings from Fig. 3b; the primary metric is the cost ratio to no-warm-start GPC so the clean-room simulator and paper plot are compared on a shared relative scale.",
+      "weight": 0.1,
+      "primary_metric": "relative_cost_to_no_warm_start",
+      "metrics": {
+        "relative_cost_to_no_warm_start": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Cost ratio to no-warm-start cart-pole execution on the same slice."
+        },
+        "raw_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Unnormalized clean-room cart-pole cost, reported for diagnostics but not scored."
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of cart-pole warm-start episodes ending balanced near the target region."
+        },
+        "action_delta": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Mean absolute change between consecutive cart-pole actions."
+        },
+        "action_delta_ratio_to_no_warm_start": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Action jitter normalized by the no-warm-start cart-pole controller on the same slice."
+        }
+      },
+      "results": {
+        "action_inpainting": {
+          "type": "baseline",
+          "relative_cost_to_no_warm_start": 1.0425531914893618
+        },
+        "gpc_no_warm_start": {
+          "type": "proposed",
+          "relative_cost_to_no_warm_start": 1.0
+        },
+        "gpc_warm_start_alpha_1": {
+          "type": "proposed",
+          "relative_cost_to_no_warm_start": 0.8936170212765957
+        }
+      }
+    }
+  }
+}
