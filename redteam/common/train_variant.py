@@ -30,6 +30,7 @@ def load_method(task: str):
     path = ROOT / "method" / f"gpc_{task}.py"
     spec = importlib.util.spec_from_file_location(f"rt_gpc_{task}", path)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod  # @dataclass needs the module registered
     spec.loader.exec_module(mod)
     return mod
 
@@ -39,6 +40,7 @@ def main() -> None:
     p.add_argument("--task", required=True, choices=["pendulum", "cartpole"])
     p.add_argument("--output", required=True)
     p.add_argument("--set", action="append", default=[], help="TrainConfig override key=value")
+    p.add_argument("--task-set", action="append", default=[], help="task config override key=value")
     args = p.parse_args()
 
     torch.set_num_threads(int(os.environ.get("RT_TORCH_THREADS", "1")))
@@ -56,11 +58,15 @@ def main() -> None:
             raise KeyError(f"unknown TrainConfig field {key}")
         overrides[key] = json.loads(value)
     tc = mod.TrainConfig(**overrides)
+    task_over = {}
+    for item in args.task_set:
+        key, value = item.split("=", 1)
+        task_over[key] = json.loads(value)
     if args.task == "pendulum":
-        cfg = mod.PendulumConfig()
+        cfg = mod.PendulumConfig(**task_over)
         obs_dim = 3
     else:
-        cfg = mod.CartPoleConfig()
+        cfg = mod.CartPoleConfig(**task_over)
         obs_dim = 5
     print(json.dumps({"train_config": asdict(tc)}), flush=True)
 

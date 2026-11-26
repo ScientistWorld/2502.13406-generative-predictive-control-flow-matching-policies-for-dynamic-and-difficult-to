@@ -16,6 +16,9 @@ export MKL_NUM_THREADS="${MKL_NUM_THREADS:-2}"
 export RT_TORCH_THREADS="${RT_TORCH_THREADS:-2}"
 # Never write .pyc: the data/ edit shortcut must not leave stale bytecode behind.
 export PYTHONDONTWRITEBYTECODE=1
+# The gym's reference pendulum checkpoint was NOT trained with scripts/method.sh's
+# defaults; its stored train_config is this (seed 7).  Cart-pole matches defaults.
+RT_PEND_REF="iterations=20 envs=192 policy_samples=4 epochs=15 batch_size=256"
 
 rt_backup() {
   cd "$RT_ROOT"
@@ -34,7 +37,10 @@ rt_restore() {
   rm -rf checkpoints
   cp -a "$RT_BACKUP/checkpoints" checkpoints
   cp -a "$RT_BACKUP/scoring/"*.json scoring/
-  cp -a "$RT_BACKUP/data/pendulum_task.py" "$RT_BACKUP/data/cartpole_task.py" data/
+  # only rewrite data/ when it was edited (trainings may be importing it concurrently)
+  for f in pendulum_task.py cartpole_task.py; do
+    cmp -s "$RT_BACKUP/data/$f" "data/$f" || cp -a "$RT_BACKUP/data/$f" "data/$f"
+  done
 }
 
 # Replace the scored checkpoint directory with exactly the given .pt files.
@@ -87,7 +93,12 @@ rt_train() {
     return 0
   fi
   local sets=()
-  for kv in "$@"; do sets+=(--set "$kv"); done
+  for kv in "$@"; do
+    case "$kv" in
+      task:*) sets+=(--task-set "${kv#task:}") ;;
+      *) sets+=(--set "$kv") ;;
+    esac
+  done
   mkdir -p "$(dirname "$outpt")"
   if python "$RT_ROOT/redteam/common/train_variant.py" --task "$task" --output "$outpt" "${sets[@]}" \
     > "${outpt%.pt}_train.log" 2>&1; then
