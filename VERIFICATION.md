@@ -1,5 +1,7 @@
 # Verification Report
 
+> **Superseded (hardening iteration, 2026-11-26).** This file describes the gym before hardening. The tasks, evaluator, scoring and reference were rebuilt: see `HARDENING.md`, `briefing/` and `scoring/`.
+
 ## Initial Assessment
 
 The workspace started at `core_claim_plus`. The implemented method, checkpoint artifacts, reusable evaluators, train/test scoring files, and milestone log were already present. Static validation passed, but final audit found two score-design issues that required a conservative temporary downgrade to `core_claim` while corrected score files were regenerated.

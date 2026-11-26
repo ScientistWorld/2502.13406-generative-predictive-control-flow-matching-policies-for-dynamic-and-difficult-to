@@ -1,5 +1,7 @@
 # Progress
 
+> **Superseded (hardening iteration, 2026-11-26).** This file describes the gym before hardening. The tasks, evaluator, scoring and reference were rebuilt: see `HARDENING.md`, `briefing/` and `scoring/`.
+
 ## What Works
 
 - Read the paper and identified GPC's core components: predictive-sampling SPC targets, conditional flow matching, cosine-weighted loss, warm starts, and GPC+ seeded SPC.

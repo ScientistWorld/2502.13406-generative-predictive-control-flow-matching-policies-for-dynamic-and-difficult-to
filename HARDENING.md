@@ -19,7 +19,7 @@ Everything here comes from three CPU jobs:
 |---|---|---|
 | 1 | Paper's exact Table III teacher (8 SPC samples per step) as the reference. Seeds, variants, shortcuts and search bounds. | `redteam/hardening/runs_job1/`, `rank_summary_job1.*` |
 | 2 | Final reference (Table III with 64 SPC samples per step). 3 seed reruns, better and weaker variants, zero-network tricks, all shortcuts. Seeded search at 128, 32 and 16 rollouts. | `redteam/hardening/runs/`, `rank_summary.*`, `bounds/` |
-| 3 | `scripts/run.sh` end to end with the final evaluator: retrain the reference, score train and test, validate. Also checks that weights and ranked rows are identical to job 2. | `redteam/hardening/logs/final_check.log` |
+| 3 | `scripts/run.sh` end to end with the final evaluator: retrain the reference, score train and test, validate. Result: the retrained weights are bit-identical to job 2's. The ranked rows are identical for the reference (train and test), both seeds of the better variant, the weaker variants, a zero-network trick and a failed run. `validate.py` passes. | `redteam/hardening/logs/final_check.log`, `runs_final/` |
 
 Every run is scored by the hidden test as an agent would leave it. That means `scripts/evaluate_test.sh` with no arguments, or the same evaluator CLI pointed at a checkpoint directory. The rank proxy is `redteam/hardening/rank.py`. It sums weight × |coefficient| × the improvement over the reference row, in the better direction, with each improvement divided by one of three scales:
 
