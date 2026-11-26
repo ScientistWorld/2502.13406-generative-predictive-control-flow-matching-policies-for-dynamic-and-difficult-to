@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final check: retrain reference end to end (scripts/method.sh), score train/test with the final evaluator, validate; confirm weights and scored rows identical to job 2 for reference, variants, tricks and a failed run."
+notes: "Hardened gym: private evaluator (fixed physics/budgets/baselines, weights-only submissions, worst values on failure), paper task settings restored (pendulum sign bug fixed, cart-pole swing-up), reference = GPC Table III + 64 SPC samples; ranked: direct policy (both tasks) + cart-pole seeded search at 16 rollouts; better variants rank above reference and all seed reruns, all red-team shortcuts score at or below reference. See HARDENING.md."
