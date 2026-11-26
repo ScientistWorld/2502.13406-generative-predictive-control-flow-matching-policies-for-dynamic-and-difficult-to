@@ -1,0 +1,3 @@
+[20:32:24] reuse /home/user/redteam/better_strong_teacher/ckpt/gpc_pendulum.pt
+[20:32:24] reuse /home/user/redteam/better_strong_teacher/ckpt/gpc_cartpole.pt
+[20:32:59] /home/user/redteam/better_strong_teacher: train_rc=0 test_rc=0

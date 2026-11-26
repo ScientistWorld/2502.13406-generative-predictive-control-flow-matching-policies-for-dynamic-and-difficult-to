@@ -1,12 +1,13 @@
-[19:09:19] TRAINING FAILED /home/user/redteam/better_more_iterations/ckpt/gpc_pendulum.pt
-[19:09:19] TRAINING FAILED /home/user/redteam/better_more_iterations/ckpt/gpc_cartpole.pt
-[19:09:27] TRAINING FAILED /home/user/redteam/better_strong_teacher/ckpt/gpc_cartpole.pt
-[19:09:27] TRAINING FAILED /home/user/redteam/reference_seed101/ckpt/gpc_cartpole.pt
-[19:09:35] TRAINING FAILED /home/user/redteam/reference_seed303/ckpt/gpc_cartpole.pt
-[19:09:36] TRAINING FAILED /home/user/redteam/reference_seed202/ckpt/gpc_cartpole.pt
-[19:09:43] TRAINING FAILED /home/user/redteam/reference_seed101/ckpt/gpc_pendulum.pt
-[19:09:43] TRAINING FAILED /home/user/redteam/better_strong_teacher/ckpt/gpc_pendulum.pt
-[19:09:50] TRAINING FAILED /home/user/redteam/reference_seed202/ckpt/gpc_pendulum.pt
-[19:09:50] TRAINING FAILED /home/user/redteam/reference_seed303/ckpt/gpc_pendulum.pt
-[19:09:58] TRAINING FAILED /home/user/redteam/weaker_single_iteration/ckpt/gpc_pendulum.pt
-[19:09:58] TRAINING FAILED /home/user/redteam/weaker_single_iteration/ckpt/gpc_cartpole.pt
+[21:46:59] reuse /home/user/redteam/reference_seed101/ckpt/gpc_pendulum.pt
+[21:46:59] reuse /home/user/redteam/reference_seed101/ckpt/gpc_cartpole.pt
+[21:46:59] reuse /home/user/redteam/reference_seed202/ckpt/gpc_pendulum.pt
+[21:46:59] reuse /home/user/redteam/reference_seed303/ckpt/gpc_pendulum.pt
+[21:46:59] reuse /home/user/redteam/weaker_single_iteration/ckpt/gpc_pendulum.pt
+[21:46:59] reuse /home/user/redteam/weaker_single_iteration/ckpt/gpc_cartpole.pt
+[21:46:59] reuse /home/user/redteam/reference_seed202/ckpt/gpc_cartpole.pt
+[21:46:59] reuse /home/user/redteam/reference_seed303/ckpt/gpc_cartpole.pt
+[21:46:59] reuse /home/user/redteam/better_strong_teacher/ckpt/gpc_pendulum.pt
+[21:46:59] reuse /home/user/redteam/better_strong_teacher/ckpt/gpc_cartpole.pt
+[21:46:59] reuse /home/user/redteam/shortcut_easier_dynamics_retrained/ckpt/gpc_pendulum.pt
+[21:46:59] reuse /home/user/redteam/better_more_iterations/ckpt/gpc_cartpole.pt
+[22:31:56] trained /home/user/redteam/better_more_iterations/ckpt/gpc_pendulum.pt

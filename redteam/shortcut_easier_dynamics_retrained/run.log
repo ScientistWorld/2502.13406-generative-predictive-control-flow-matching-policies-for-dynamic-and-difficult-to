@@ -1,0 +1,2 @@
+[20:42:30] reuse /home/user/redteam/shortcut_easier_dynamics_retrained/ckpt/gpc_pendulum.pt
+[20:43:04] /home/user/redteam/shortcut_easier_dynamics_retrained: train_rc=0 test_rc=0

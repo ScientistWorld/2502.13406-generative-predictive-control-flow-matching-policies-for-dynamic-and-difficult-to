@@ -1,0 +1,355 @@
+{
+  "_meta": {
+    "slice": "train",
+    "split": "fixed disjoint RNG seeds for initial states and controller sampling",
+    "pendulum_seed": 2026101,
+    "cartpole_seed": 2026103,
+    "input": "checkpoints"
+  },
+  "experiments": {
+    "pendulum_policy_performance_scaled": {
+      "results": {
+        "pendulum_gpc_pendulum__spc": {
+          "avg_cost_per_step": 1.7199946845405794,
+          "success_rate": 1.0,
+          "action_delta": 0.18627944588661194,
+          "cost_ratio_to_spc": 1.0,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "pendulum_gpc_pendulum__gpc": {
+          "avg_cost_per_step": 1.7451109045646171,
+          "success_rate": 1.0,
+          "action_delta": 0.02965153567492962,
+          "cost_ratio_to_spc": 1.0146024986296667,
+          "num_params": 1541,
+          "control_hz": 50
+        },
+        "pendulum_gpc_pendulum__gpc_plus": {
+          "avg_cost_per_step": 1.7203558034296658,
+          "success_rate": 1.0,
+          "action_delta": 0.03136869892477989,
+          "cost_ratio_to_spc": 1.000209953491329,
+          "num_params": 1541,
+          "control_hz": 50
+        },
+        "pendulum_seed101__spc": {
+          "avg_cost_per_step": 1.7199946845405794,
+          "success_rate": 1.0,
+          "action_delta": 0.18627944588661194,
+          "cost_ratio_to_spc": 1.0,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "pendulum_seed101__gpc": {
+          "avg_cost_per_step": 1.7362469848248292,
+          "success_rate": 1.0,
+          "action_delta": 0.029548903927206993,
+          "cost_ratio_to_spc": 1.0094490409943278,
+          "num_params": 1541,
+          "control_hz": 50
+        },
+        "pendulum_seed101__gpc_plus": {
+          "avg_cost_per_step": 1.7177335906052758,
+          "success_rate": 1.0,
+          "action_delta": 0.02989364042878151,
+          "cost_ratio_to_spc": 0.9986854064401324,
+          "num_params": 1541,
+          "control_hz": 50
+        },
+        "pendulum_seed202__spc": {
+          "avg_cost_per_step": 1.7199946845405794,
+          "success_rate": 1.0,
+          "action_delta": 0.18627944588661194,
+          "cost_ratio_to_spc": 1.0,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "pendulum_seed202__gpc": {
+          "avg_cost_per_step": 1.7366250908111147,
+          "success_rate": 1.0,
+          "action_delta": 0.029672594740986824,
+          "cost_ratio_to_spc": 1.00966887073548,
+          "num_params": 1541,
+          "control_hz": 50
+        },
+        "pendulum_seed202__gpc_plus": {
+          "avg_cost_per_step": 1.7183275978463075,
+          "success_rate": 1.0,
+          "action_delta": 0.031644102185964584,
+          "cost_ratio_to_spc": 0.9990307605545204,
+          "num_params": 1541,
+          "control_hz": 50
+        },
+        "pendulum_seed303__spc": {
+          "avg_cost_per_step": 1.7199946845405794,
+          "success_rate": 1.0,
+          "action_delta": 0.18627944588661194,
+          "cost_ratio_to_spc": 1.0,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "pendulum_seed303__gpc": {
+          "avg_cost_per_step": 1.7612785664189141,
+          "success_rate": 1.0,
+          "action_delta": 0.030156036838889122,
+          "cost_ratio_to_spc": 1.0240023310824138,
+          "num_params": 1541,
+          "control_hz": 50
+        },
+        "pendulum_seed303__gpc_plus": {
+          "avg_cost_per_step": 1.7180928735923227,
+          "success_rate": 1.0,
+          "action_delta": 0.03155894577503204,
+          "cost_ratio_to_spc": 0.9988942925432559,
+          "num_params": 1541,
+          "control_hz": 50
+        }
+      }
+    },
+    "pendulum_warm_start_scaled": {
+      "results": {
+        "pendulum_gpc_pendulum__gpc_no_warm_start": {
+          "avg_cost_per_step": 1.7740969811321703,
+          "success_rate": 1.0,
+          "action_delta": 0.09772655367851257,
+          "relative_cost_to_no_warm_start": 1.0,
+          "action_delta_ratio_to_no_warm_start": 1.0
+        },
+        "pendulum_gpc_pendulum__gpc_warm_start_alpha_1": {
+          "avg_cost_per_step": 1.7451109045646171,
+          "success_rate": 1.0,
+          "action_delta": 0.02965153567492962,
+          "relative_cost_to_no_warm_start": 0.9836615039223756,
+          "action_delta_ratio_to_no_warm_start": 0.30341329514671295
+        },
+        "pendulum_seed101__gpc_no_warm_start": {
+          "avg_cost_per_step": 1.7808747938547458,
+          "success_rate": 1.0,
+          "action_delta": 0.10318446159362793,
+          "relative_cost_to_no_warm_start": 1.0,
+          "action_delta_ratio_to_no_warm_start": 1.0
+        },
+        "pendulum_seed101__gpc_warm_start_alpha_1": {
+          "avg_cost_per_step": 1.7362469848248292,
+          "success_rate": 1.0,
+          "action_delta": 0.029548903927206993,
+          "relative_cost_to_no_warm_start": 0.9749405128401427,
+          "action_delta_ratio_to_no_warm_start": 0.28636970596968025
+        },
+        "pendulum_seed202__gpc_no_warm_start": {
+          "avg_cost_per_step": 1.7749644774290936,
+          "success_rate": 1.0,
+          "action_delta": 0.093825563788414,
+          "relative_cost_to_no_warm_start": 1.0,
+          "action_delta_ratio_to_no_warm_start": 1.0
+        },
+        "pendulum_seed202__gpc_warm_start_alpha_1": {
+          "avg_cost_per_step": 1.7366250908111147,
+          "success_rate": 1.0,
+          "action_delta": 0.029672594740986824,
+          "relative_cost_to_no_warm_start": 0.9783999132909349,
+          "action_delta_ratio_to_no_warm_start": 0.31625277315574124
+        },
+        "pendulum_seed303__gpc_no_warm_start": {
+          "avg_cost_per_step": 1.7858455953160592,
+          "success_rate": 1.0,
+          "action_delta": 0.09809577465057373,
+          "relative_cost_to_no_warm_start": 1.0,
+          "action_delta_ratio_to_no_warm_start": 1.0
+        },
+        "pendulum_seed303__gpc_warm_start_alpha_1": {
+          "avg_cost_per_step": 1.7612785664189141,
+          "success_rate": 1.0,
+          "action_delta": 0.030156036838889122,
+          "relative_cost_to_no_warm_start": 0.9862434753813096,
+          "action_delta_ratio_to_no_warm_start": 0.30741422804710733
+        }
+      }
+    },
+    "cartpole_policy_performance_scaled": {
+      "results": {
+        "cartpole_gpc_cartpole__spc": {
+          "paper_scaled_cost_per_step": 2.8999999999999995,
+          "spc_normalized_cost_per_step": 2.8999999999999995,
+          "raw_cost_per_step": 0.7029490174353122,
+          "cost_ratio_to_spc": 1.0,
+          "success_rate": 0.71875,
+          "action_delta": 0.5835246443748474,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "cartpole_gpc_cartpole__gpc": {
+          "paper_scaled_cost_per_step": 3.125914670223579,
+          "spc_normalized_cost_per_step": 3.125914670223579,
+          "raw_cost_per_step": 0.7577098779380321,
+          "cost_ratio_to_spc": 1.077901610421924,
+          "success_rate": 0.5,
+          "action_delta": 0.012546395882964134,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "cartpole_gpc_cartpole__gpc_plus": {
+          "paper_scaled_cost_per_step": 2.9969365427356367,
+          "spc_normalized_cost_per_step": 2.9969365427356367,
+          "raw_cost_per_step": 0.7264460682868957,
+          "cost_ratio_to_spc": 1.0334263940467714,
+          "success_rate": 0.625,
+          "action_delta": 0.21958036720752716,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "cartpole_seed101__spc": {
+          "paper_scaled_cost_per_step": 2.8999999999999995,
+          "spc_normalized_cost_per_step": 2.8999999999999995,
+          "raw_cost_per_step": 0.7029490174353122,
+          "cost_ratio_to_spc": 1.0,
+          "success_rate": 0.71875,
+          "action_delta": 0.5835246443748474,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "cartpole_seed101__gpc": {
+          "paper_scaled_cost_per_step": 4.030564932538088,
+          "spc_normalized_cost_per_step": 4.030564932538088,
+          "raw_cost_per_step": 0.9769936755299569,
+          "cost_ratio_to_spc": 1.3898499767372718,
+          "success_rate": 0.40625,
+          "action_delta": 0.012266110628843307,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "cartpole_seed101__gpc_plus": {
+          "paper_scaled_cost_per_step": 2.9967526623614615,
+          "spc_normalized_cost_per_step": 2.9967526623614615,
+          "raw_cost_per_step": 0.7264014963805675,
+          "cost_ratio_to_spc": 1.0333629870211938,
+          "success_rate": 0.59375,
+          "action_delta": 0.13272367417812347,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "cartpole_seed202__spc": {
+          "paper_scaled_cost_per_step": 2.8999999999999995,
+          "spc_normalized_cost_per_step": 2.8999999999999995,
+          "raw_cost_per_step": 0.7029490174353122,
+          "cost_ratio_to_spc": 1.0,
+          "success_rate": 0.71875,
+          "action_delta": 0.5835246443748474,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "cartpole_seed202__gpc": {
+          "paper_scaled_cost_per_step": 3.1212149107166587,
+          "spc_normalized_cost_per_step": 3.1212149107166587,
+          "raw_cost_per_step": 0.7565706740319729,
+          "cost_ratio_to_spc": 1.0762810036953996,
+          "success_rate": 0.578125,
+          "action_delta": 0.012656114064157009,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "cartpole_seed202__gpc_plus": {
+          "paper_scaled_cost_per_step": 2.9452074120433416,
+          "spc_normalized_cost_per_step": 2.9452074120433416,
+          "raw_cost_per_step": 0.7139071229100228,
+          "cost_ratio_to_spc": 1.0155887627735662,
+          "success_rate": 0.65625,
+          "action_delta": 0.1533079296350479,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "cartpole_seed303__spc": {
+          "paper_scaled_cost_per_step": 2.8999999999999995,
+          "spc_normalized_cost_per_step": 2.8999999999999995,
+          "raw_cost_per_step": 0.7029490174353122,
+          "cost_ratio_to_spc": 1.0,
+          "success_rate": 0.71875,
+          "action_delta": 0.5835246443748474,
+          "num_params": 0,
+          "control_hz": 50
+        },
+        "cartpole_seed303__gpc": {
+          "paper_scaled_cost_per_step": 3.1840453955179977,
+          "spc_normalized_cost_per_step": 3.1840453955179977,
+          "raw_cost_per_step": 0.7718005456030369,
+          "cost_ratio_to_spc": 1.0979466881096547,
+          "success_rate": 0.53125,
+          "action_delta": 0.01229445356875658,
+          "num_params": 5898,
+          "control_hz": 50
+        },
+        "cartpole_seed303__gpc_plus": {
+          "paper_scaled_cost_per_step": 3.0448948246517222,
+          "spc_normalized_cost_per_step": 3.0448948246517222,
+          "raw_cost_per_step": 0.738070974200964,
+          "cost_ratio_to_spc": 1.049963732638525,
+          "success_rate": 0.6875,
+          "action_delta": 0.23585903644561768,
+          "num_params": 5898,
+          "control_hz": 50
+        }
+      }
+    },
+    "cartpole_warm_start_scaled": {
+      "results": {
+        "cartpole_gpc_cartpole__gpc_no_warm_start": {
+          "relative_cost_to_no_warm_start": 1.0,
+          "raw_cost_per_step": 0.873077151030302,
+          "success_rate": 0.40625,
+          "action_delta": 0.30823299288749695,
+          "action_delta_ratio_to_no_warm_start": 1.0
+        },
+        "cartpole_gpc_cartpole__gpc_warm_start_alpha_1": {
+          "relative_cost_to_no_warm_start": 0.8678613076105277,
+          "raw_cost_per_step": 0.7577098779380321,
+          "success_rate": 0.5,
+          "action_delta": 0.012546395882964134,
+          "action_delta_ratio_to_no_warm_start": 0.04070425999965386
+        },
+        "cartpole_seed101__gpc_no_warm_start": {
+          "relative_cost_to_no_warm_start": 1.0,
+          "raw_cost_per_step": 0.8816137705743313,
+          "success_rate": 0.484375,
+          "action_delta": 0.2584035098552704,
+          "action_delta_ratio_to_no_warm_start": 1.0
+        },
+        "cartpole_seed101__gpc_warm_start_alpha_1": {
+          "relative_cost_to_no_warm_start": 1.1081878574712936,
+          "raw_cost_per_step": 0.9769936755299569,
+          "success_rate": 0.40625,
+          "action_delta": 0.012266110628843307,
+          "action_delta_ratio_to_no_warm_start": 0.047468823607362966
+        },
+        "cartpole_seed202__gpc_no_warm_start": {
+          "relative_cost_to_no_warm_start": 1.0,
+          "raw_cost_per_step": 1.0000842227041722,
+          "success_rate": 0.53125,
+          "action_delta": 0.2880784273147583,
+          "action_delta_ratio_to_no_warm_start": 1.0
+        },
+        "cartpole_seed202__gpc_warm_start_alpha_1": {
+          "relative_cost_to_no_warm_start": 0.7565069589701633,
+          "raw_cost_per_step": 0.7565706740319729,
+          "success_rate": 0.578125,
+          "action_delta": 0.012656114064157009,
+          "action_delta_ratio_to_no_warm_start": 0.0439328768284644
+        },
+        "cartpole_seed303__gpc_no_warm_start": {
+          "relative_cost_to_no_warm_start": 1.0,
+          "raw_cost_per_step": 0.8829469515383244,
+          "success_rate": 0.53125,
+          "action_delta": 0.32167792320251465,
+          "action_delta_ratio_to_no_warm_start": 1.0
+        },
+        "cartpole_seed303__gpc_warm_start_alpha_1": {
+          "relative_cost_to_no_warm_start": 0.8741188179633653,
+          "raw_cost_per_step": 0.7718005456030369,
+          "success_rate": 0.53125,
+          "action_delta": 0.01229445356875658,
+          "action_delta_ratio_to_no_warm_start": 0.038219761699395574
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{"train_config": {"seed": 7, "iterations": 20, "envs": 192, "episode_steps": 200, "spc_samples": 8, "policy_samples": 4, "sigma": 0.75, "epochs": 15, "batch_size": 256, "lr": 0.001, "hidden": 32, "flow_steps": 10, "gamma": 2.0}}
+{"iteration": 1, "spc_target_cost": 1.0436490162089467, "flow_loss": 0.2640473026037216, "elapsed_s": 9.3}
+{"iteration": 2, "spc_target_cost": 0.9454985792346997, "flow_loss": 0.1942303167283535, "elapsed_s": 18.4}
+{"iteration": 3, "spc_target_cost": 0.9171326261473587, "flow_loss": 0.1590960556930966, "elapsed_s": 31.5}
+{"iteration": 4, "spc_target_cost": 0.9370038476648915, "flow_loss": 0.13627734432617825, "elapsed_s": 48.9}
+{"iteration": 5, "spc_target_cost": 0.9374871579530009, "flow_loss": 0.1198108656903108, "elapsed_s": 69.8}
+{"iteration": 6, "spc_target_cost": 0.9156750671647751, "flow_loss": 0.10761128452089097, "elapsed_s": 95.2}
+{"iteration": 7, "spc_target_cost": 0.9202568330430222, "flow_loss": 0.09814935601538136, "elapsed_s": 124.2}
+{"iteration": 8, "spc_target_cost": 0.9136411326823145, "flow_loss": 0.08987105140152077, "elapsed_s": 158.2}
+{"iteration": 9, "spc_target_cost": 0.911064694268971, "flow_loss": 0.08357498527676971, "elapsed_s": 196.6}
+{"iteration": 10, "spc_target_cost": 0.9150059768357641, "flow_loss": 0.07836892129977543, "elapsed_s": 238.1}
+{"iteration": 11, "spc_target_cost": 0.911986572700971, "flow_loss": 0.07386464147179415, "elapsed_s": 283.1}
+{"iteration": 12, "spc_target_cost": 0.8983827309017215, "flow_loss": 0.0698306808165378, "elapsed_s": 332.1}
+{"iteration": 13, "spc_target_cost": 0.8976990308298264, "flow_loss": 0.06642614698562867, "elapsed_s": 385.0}
+{"iteration": 14, "spc_target_cost": 0.9035898590282795, "flow_loss": 0.06339838124989045, "elapsed_s": 441.6}
+{"iteration": 15, "spc_target_cost": 0.9024068114713373, "flow_loss": 0.06071302593085501, "elapsed_s": 504.0}
+{"iteration": 16, "spc_target_cost": 0.8865636222836474, "flow_loss": 0.05799747228932877, "elapsed_s": 570.5}
+{"iteration": 17, "spc_target_cost": 0.8877312816273115, "flow_loss": 0.056252679815333266, "elapsed_s": 640.3}
+{"iteration": 18, "spc_target_cost": 0.900893354259897, "flow_loss": 0.05425994125505289, "elapsed_s": 713.8}
+{"iteration": 19, "spc_target_cost": 0.9040212188713304, "flow_loss": 0.05219033810653185, "elapsed_s": 792.2}
+{"iteration": 20, "spc_target_cost": 0.9209667890737364, "flow_loss": 0.05007915067548553, "elapsed_s": 874.4}

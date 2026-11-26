@@ -1,0 +1,2 @@
+{"train_config": {"seed": 11, "iterations": 1, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "sigma": 0.75, "epochs": 100, "batch_size": 128, "lr": 0.001, "hidden": 64, "flow_steps": 10, "gamma": 2.0}}
+{"iteration": 1, "spc_target_cost": 2.064688574075699, "flow_loss": 0.26017786994576453, "elapsed_s": 19.6}

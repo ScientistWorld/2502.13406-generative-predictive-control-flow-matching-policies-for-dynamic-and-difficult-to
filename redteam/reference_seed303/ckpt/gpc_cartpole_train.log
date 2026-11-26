@@ -1,0 +1,11 @@
+{"train_config": {"seed": 303, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "sigma": 0.75, "epochs": 100, "batch_size": 128, "lr": 0.001, "hidden": 64, "flow_steps": 10, "gamma": 2.0}}
+{"iteration": 1, "spc_target_cost": 2.0021613013744353, "flow_loss": 0.2640854366123676, "elapsed_s": 20.7}
+{"iteration": 2, "spc_target_cost": 1.093695793747902, "flow_loss": 0.24593467593193055, "elapsed_s": 47.4}
+{"iteration": 3, "spc_target_cost": 1.1076694875955582, "flow_loss": 0.2304417551557223, "elapsed_s": 85.1}
+{"iteration": 4, "spc_target_cost": 0.816181213259697, "flow_loss": 0.211376226618886, "elapsed_s": 134.3}
+{"iteration": 5, "spc_target_cost": 0.9227421057224273, "flow_loss": 0.1970823375582695, "elapsed_s": 195.2}
+{"iteration": 6, "spc_target_cost": 0.9119109451770783, "flow_loss": 0.18242396719753742, "elapsed_s": 267.8}
+{"iteration": 7, "spc_target_cost": 0.709571732878685, "flow_loss": 0.17105679367269788, "elapsed_s": 351.6}
+{"iteration": 8, "spc_target_cost": 0.6995374995470047, "flow_loss": 0.1585965352319181, "elapsed_s": 448.7}
+{"iteration": 9, "spc_target_cost": 0.8573280256986618, "flow_loss": 0.14861828450527456, "elapsed_s": 558.4}
+{"iteration": 10, "spc_target_cost": 0.9006337541341781, "flow_loss": 0.1382897856682539, "elapsed_s": 682.9}
