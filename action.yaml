@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2: retrain reference (Table III + 64 SPC samples) and 3 seeds, score variants, zero-network proposal tricks and shortcuts on the hidden test with seeded search at 128/32/16 rollouts; rank proxy; final reference rescoring and validate."
+notes: "Final check: retrain reference end to end (scripts/method.sh), score train/test with the final evaluator, validate; confirm weights and scored rows identical to job 2 for reference, variants, tricks and a failed run."
