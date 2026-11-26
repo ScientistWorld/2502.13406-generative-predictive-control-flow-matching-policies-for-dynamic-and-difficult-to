@@ -1,13 +1,13 @@
 # Experiments
 
-All four experiments score one submitted network per task in a 50 Hz closed loop:
+All experiments score one submitted network per task in a 50 Hz closed loop:
 
 - 128 ten-second episodes from the task's randomized initial states.
-- Physics, costs, initial states, noise streams and the online-search budget are fixed by the evaluator.
+- Physics, costs, initial states, noise streams and rollout budgets are fixed by the evaluator.
 
-Each experiment has a single scored row.
+Each experiment has a single ranked row.
 
-## pendulum_direct_policy
+## pendulum_direct_policy (weight 0.20)
 
 Can a compact learned controller, used on its own at high rate, swing up and balance a torque-limited pendulum from any initial state? The submission's plan is applied each step without any online simulation.
 
@@ -19,18 +19,21 @@ The experiment measures:
 
 A fast feedback loop must stay smooth to be usable, so the smoothness metric is a constraint that cost gains should not break.
 
-## pendulum_seeded_search
+## cartpole_direct_policy (weight 0.45)
 
-When an online planner has a fixed budget of 128 simulated rollouts per control step, how much does a learned proposal distribution improve it? Half of the candidates come from the submission and half are local random perturbations of the current plan.
+The same question on a harder, higher-dimensional task: swinging up and balancing an unactuated pole on a cart with a limited track, from any configuration.
 
-The experiment measures control cost per step (primary) and how often the pendulum ends balanced. The evaluator also reports the same planner with all 128 rollouts spent on random perturbations, as context.
+## cartpole_seeded_search_16 (weight 0.35)
 
-## cartpole_direct_policy
+When an online planner may simulate only 16 candidate plans per control step, how much does a learned proposal distribution improve it? Half of the candidates come from the submission. The rest are the current plan and small random perturbations of it.
 
-The same question as `pendulum_direct_policy` on a harder, higher-dimensional task: swinging up and balancing an unactuated pole on a cart with a limited track, from any configuration.
+The experiment measures control cost per step (primary) and how often the pole ends balanced. The same planner with all 16 rollouts spent on random perturbations is reported as context.
 
-This experiment carries the most weight because it is the furthest from solved: direct deployment has substantial headroom here.
+## Reported but not ranked (`_diagnostics`)
 
-## cartpole_seeded_search
+The same planner with larger budgets is reported but not ranked:
 
-The same question as `pendulum_seeded_search` on the cart-pole swing-up task, under the same fixed 128-rollout budget.
+- cart-pole with 128 and 32 rollouts;
+- pendulum with 128, 32 and 16 rollouts.
+
+In those settings, candidates that are pure random noise already do as well as learned proposals, so the score cannot tell a better policy from a trivial one.

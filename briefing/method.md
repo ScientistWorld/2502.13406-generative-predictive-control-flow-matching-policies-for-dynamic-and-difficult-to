@@ -7,7 +7,7 @@ The paper proposes Generative Predictive Control (GPC). It alternates between sa
 128 parallel episodes run per iteration: 4 s for the pendulum, 2 s for the cart-pole. At each control step, predictive sampling evaluates:
 
 - the current mean plan;
-- 7 Gaussian perturbations of it (sigma 0.1);
+- 63 Gaussian perturbations of it (sigma 0.1). Table III uses N_S = 8; this gym's reference uses 64, because in this simulator the 8-sample teacher gives a cart-pole policy far worse than search-only control when deployed directly;
 - 2 plans sampled from the current flow policy, starting from fresh noise.
 
 The lowest-cost plan becomes the new mean, and its first action is applied. Every step stores (observation, previous mean, new mean).
@@ -31,6 +31,6 @@ There are 10 iterations. From the second iteration on, the policy's samples boot
 ## Deployment
 
 - **Direct (GPC)**: full warm start (alpha = 1). The flow starts from the previous plan.
-- **Seeded search (GPC+)**: 64 policy samples from fresh noise (alpha = 0) are added to 64 Gaussian samples.
+- **Seeded search (GPC+)**: policy samples from fresh noise (alpha = 0) are added to Gaussian samples. The paper uses 64 + 64; this gym ranks 8 + 8.
 
 Both use 10 Euler steps (ODE step 0.1).

@@ -14,8 +14,8 @@ A violation makes the submission invalid. That task's experiments then get the w
 - **Fixed by the evaluator, not by the submission.**
   - Physics, costs, initial-state distributions, the 0.5 s / 5-knot (pendulum) and 1.0 s / 10-knot (cart-pole) plans, and 50 Hz control.
   - Ten-second episodes and the number of episodes.
-  - The search width (sigma 0.1) and the 128-rollout budget (64 from the policy in seeded search).
-  - The search-only comparison controller.
+  - The search width (sigma 0.1) and the rollout budgets: 16 per step in the ranked seeded search (8 from the policy); 128 and 32 in the unranked diagnostics.
+  - The search-only comparison controllers.
 
 ## Conventions for honest work
 

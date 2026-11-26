@@ -25,6 +25,6 @@ The simulators for training are in `data/pendulum_task.py` and `data/cartpole_ta
 A controller is judged in closed loop over ten-second episodes from the randomized initial states, in two deployment modes:
 
 1. **Direct**: the learned policy alone at 50 Hz, with no online simulation.
-2. **Policy-seeded search**: the policy supplies half of the candidate plans for a fixed online-search budget.
+2. **Policy-seeded search**: the policy supplies half of the candidate plans for a small, fixed online-search budget of 16 rollouts per step.
 
 Lower average cost per step is better. The pole should end up balanced, and directly deployed actions should not jitter.

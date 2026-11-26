@@ -53,6 +53,11 @@ ACTIVATIONS = {
 }
 SLOTS = {"pendulum": "pendulum_policy.pt", "cartpole": "cartpole_policy.pt"}
 ROWS = {"direct": "direct_policy", "seeded": "policy_seeded_search"}
+# Ranked experiments.  The other policy-seeded-search operating points (all
+# pendulum budgets, cart-pole 128 and 32 rollouts) are reported unranked under
+# "_diagnostics": there, proposals that are pure random noise already match
+# learned proposals, so they cannot tell a better policy from a trivial one.
+SCORED_EXPERIMENTS = ("pendulum_direct_policy", "cartpole_direct_policy", "cartpole_seeded_search_16")
 
 
 def wrap_angle(angle):
@@ -497,9 +502,12 @@ def evaluate_slice(input_dir, slice_cfg: dict, episodes=None, steps=EPISODE_STEP
         },
         "experiments": {},
     }
+    scores["_diagnostics"] = {}
     for name in ("pendulum", "cartpole"):
         exps, status = evaluate_task(TASKS[name], input_dir, slice_cfg, episodes, steps)
-        scores["experiments"].update(exps)
+        for exp, data in exps.items():
+            target = scores["experiments"] if exp in SCORED_EXPERIMENTS else scores["_diagnostics"]
+            target[exp] = data
         scores["_meta"]["status"][name] = status
     return scores
 
@@ -511,6 +519,8 @@ def all_failed_scores(slice_cfg: dict, reason: str) -> dict:
         exps = [(f"{name}_direct_policy", ROWS["direct"])]
         exps += [(f"{name}_seeded_search_{budget}", ROWS["seeded"]) for budget, _ in SEEDED_BUDGETS]
         for exp, row_name in exps:
+            if exp not in SCORED_EXPERIMENTS:
+                continue
             row = failure_row(task)
             row["num_params"] = float(task.param_cap)
             scores["experiments"][exp] = {"results": {row_name: row}}

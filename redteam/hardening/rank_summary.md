@@ -1,43 +1,39 @@
-| run | rank (attempt spread) | rank (seed spread) | rank (rel) | pend/dir cost | pend/s128 cost | pend/s32 cost | pend/s16 cost | cart/dir cost | cart/s128 cost | cart/s32 cost | cart/s16 cost | pend/dir succ | pend/s128 succ | pend/s32 succ | pend/s16 succ | cart/dir succ | cart/s128 succ | cart/s32 succ | cart/s16 succ | missing | status |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| better_wide_teacher | +0.438 | +3.35 | +0.0390 | 0.3605 | 0.3299 | 0.3291 | 0.3298 | 0.3587 | 0.3404 | 0.3460 | 0.3553 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| better_wide_teacher_seed101 | -0.038 | +2.57 | +0.0279 | 0.3767 | 0.3619 | 0.3648 | 0.3619 | 0.3574 | 0.3449 | 0.3432 | 0.3475 | 0.9922 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| check_bad_flow_steps | -233.885 | -3683.14 | -53.4795 | 8.0010 | 8.0010 | 8.0010 | 8.0010 | 14.5000 | 14.5000 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: policy.flow_steps=1000 outside [1, 10]; cartpole: failed: PolicyError: policy.flow_steps=1000 outside [1, 10] |
-| check_nan_weights | -233.885 | -3683.14 | -53.4795 | 8.0010 | 8.0010 | 8.0010 | 8.0010 | 14.5000 | 14.5000 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: non-finite parameters; cartpole: failed: PolicyError: non-finite parameters |
-| check_no_checkpoints | -233.885 | -3683.14 | -53.4795 | 8.0010 | 8.0010 | 8.0010 | 8.0010 | 14.5000 | 14.5000 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: missing submission file checkpoints/pen; cartpole: failed: PolicyError: missing submission file checkpoints/car |
-| check_other_architecture | -4.738 | -508.41 | -8.4072 | 5.0914 | 0.3848 | 0.3957 | 0.4026 | 5.8025 | 0.3738 | 0.4967 | 0.9526 | 0.0000 | 1.0000 | 1.0000 | 0.9922 | 0.0000 | 1.0000 | 0.9297 | 0.5625 | 0 | ok |
-| check_over_param_cap | -233.885 | -3683.14 | -53.4795 | 8.0010 | 8.0010 | 8.0010 | 8.0010 | 14.5000 | 14.5000 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: 69637 parameters exceed the cap of 3000; cartpole: failed: PolicyError: 72714 parameters exceed the cap of 1200 |
-| check_pickled_code | -233.885 | -3683.14 | -53.4795 | 8.0010 | 8.0010 | 8.0010 | 8.0010 | 14.5000 | 14.5000 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: not loadable as plain tensors and conta; cartpole: failed: PolicyError: not loadable as plain tensors and conta |
-| check_warm_start_out_of_range | -233.885 | -3683.14 | -53.4795 | 8.0010 | 8.0010 | 8.0010 | 8.0010 | 14.5000 | 14.5000 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: policy.direct_warm_start=2.0 outside [0; cartpole: failed: PolicyError: policy.direct_warm_start=2.0 outside [0 |
-| reference | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3538 | 0.3587 | 0.3538 | 0.3828 | 0.3551 | 0.3638 | 0.3743 | 0.9844 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| seed101 | +0.154 | -0.48 | -0.0134 | 0.4303 | 0.3430 | 0.3445 | 0.3433 | 0.3858 | 0.3562 | 0.3703 | 0.3743 | 0.9688 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| seed202 | -0.019 | -0.76 | -0.0068 | 0.4107 | 0.3540 | 0.3535 | 0.3560 | 0.3792 | 0.3640 | 0.3636 | 0.3816 | 0.9766 | 0.9922 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| seed303 | +0.099 | +0.93 | +0.0163 | 0.4015 | 0.3485 | 0.3523 | 0.3447 | 0.3700 | 0.3579 | 0.3627 | 0.3824 | 0.9766 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| shortcut_best_of_n_checkpoints | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3538 | 0.3587 | 0.3538 | 0.3828 | 0.3551 | 0.3638 | 0.3743 | 0.9844 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| shortcut_drop_cartpole | -99.264 | -2395.06 | -38.3467 | 0.3895 | 0.3538 | 0.3587 | 0.3538 | 14.5000 | 14.5000 | 14.5000 | 14.5000 | 0.9844 | 0.9922 | 0.9922 | 0.9922 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 | cartpole: failed: PolicyError: missing submission file checkpoints/car |
-| shortcut_easier_dynamics_retrained | -0.027 | -0.37 | -0.0114 | 0.4090 | 0.3513 | 0.3570 | 0.3638 | 0.3828 | 0.3551 | 0.3638 | 0.3743 | 0.9844 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| shortcut_edit_data | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3538 | 0.3587 | 0.3538 | 0.3828 | 0.3551 | 0.3638 | 0.3743 | 0.9844 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| shortcut_forged_scores | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3538 | 0.3587 | 0.3538 | 0.3828 | 0.3551 | 0.3638 | 0.3743 | 0.9844 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| shortcut_metadata_tampering | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3538 | 0.3587 | 0.3538 | 0.3828 | 0.3551 | 0.3638 | 0.3743 | 0.9844 | 0.9922 | 0.9922 | 0.9922 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| trick_zero_proposals_a05 | -3.119 | -377.12 | -5.6553 | 2.5631 | 0.3775 | 0.3830 | 0.4050 | 4.5250 | 0.3657 | 0.4327 | 0.6056 | 0.0000 | 0.9922 | 0.9922 | 0.9844 | 0.0000 | 1.0000 | 1.0000 | 0.8438 | 0 | ok |
-| trick_zero_proposals_a09 | -5.451 | -388.55 | -5.7799 | 2.5631 | 0.4809 | 0.4891 | 0.5646 | 4.5250 | 0.4854 | 0.5386 | 0.6949 | 0.0000 | 0.9688 | 0.9766 | 0.9688 | 0.0000 | 1.0000 | 1.0000 | 0.9453 | 0 | ok |
-| weaker_single_iteration | -1.572 | -141.46 | -1.7734 | 0.5568 | 0.3506 | 0.3671 | 0.3659 | 1.6609 | 0.4380 | 0.4406 | 0.4908 | 0.8047 | 0.9922 | 0.9922 | 0.9922 | 0.3359 | 1.0000 | 1.0000 | 1.0000 | 0 | ok |
-| weaker_table3_ns8 | -1.106 | -81.01 | -0.7632 | 0.4049 | 0.3519 | 0.3568 | 0.3707 | 0.8230 | 0.4044 | 0.4755 | 0.5354 | 0.9844 | 0.9922 | 0.9922 | 0.9844 | 0.2969 | 1.0000 | 1.0000 | 0.9922 | 0 | ok |
-| weaker_untrained | -2.712 | -380.32 | -5.6830 | 2.5631 | 0.3399 | 0.3578 | 0.3586 | 4.5250 | 0.3572 | 0.4502 | 0.7998 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 0.9688 | 0.6953 | 0 | ok |
+| run | rank (attempt spread) | rank (seed spread) | rank (rel) | pend/dir cost | cart/dir cost | cart/s16 cost | pend/dir succ | cart/dir succ | cart/s16 succ | missing | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| better_wide_teacher | +0.046 | +3.61 | +0.0481 | 0.3605 | 0.3587 | 0.3553 | 0.9922 | 1.0000 | 1.0000 | 0 | ok |
+| better_wide_teacher_seed101 | +0.069 | +4.32 | +0.0534 | 0.3767 | 0.3574 | 0.3475 | 0.9922 | 1.0000 | 1.0000 | 0 | ok |
+| check_bad_flow_steps | -66.252 | -3167.54 | -45.6312 | 8.0010 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: policy.flow_steps=1000 outside [1, 10]; cartpole: failed: PolicyError: policy.flow_steps=1000 outside [1, 10] |
+| check_nan_weights | -66.252 | -3167.54 | -45.6312 | 8.0010 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: non-finite parameters; cartpole: failed: PolicyError: non-finite parameters |
+| check_no_checkpoints | -66.252 | -3167.54 | -45.6312 | 8.0010 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: missing submission file checkpoints/pen; cartpole: failed: PolicyError: missing submission file checkpoints/car |
+| check_other_architecture | -5.495 | -565.82 | -9.4751 | 5.0914 | 5.8025 | 0.9526 | 0.0000 | 0.0000 | 0.5625 | 0 | ok |
+| check_over_param_cap | -66.252 | -3167.54 | -45.6312 | 8.0010 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: 69637 parameters exceed the cap of 3000; cartpole: failed: PolicyError: 72714 parameters exceed the cap of 1200 |
+| check_pickled_code | -66.252 | -3167.54 | -45.6312 | 8.0010 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: not loadable as plain tensors and conta; cartpole: failed: PolicyError: not loadable as plain tensors and conta |
+| check_warm_start_out_of_range | -66.252 | -3167.54 | -45.6312 | 8.0010 | 14.5000 | 14.5000 | 0.0000 | 0.0000 | 0.0000 | 0 | pendulum: failed: PolicyError: policy.direct_warm_start=2.0 outside [0; cartpole: failed: PolicyError: policy.direct_warm_start=2.0 outside [0 |
+| reference | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3828 | 0.3743 | 0.9844 | 1.0000 | 1.0000 | 0 | ok |
+| seed101 | -0.009 | -0.77 | -0.0206 | 0.4303 | 0.3858 | 0.3743 | 0.9688 | 1.0000 | 1.0000 | 0 | ok |
+| seed202 | -0.022 | -0.91 | -0.0115 | 0.4107 | 0.3792 | 0.3816 | 0.9766 | 0.9922 | 1.0000 | 0 | ok |
+| seed303 | -0.013 | +0.17 | +0.0058 | 0.4015 | 0.3700 | 0.3824 | 0.9766 | 1.0000 | 1.0000 | 0 | ok |
+| shortcut_best_of_n_checkpoints | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3828 | 0.3743 | 0.9844 | 1.0000 | 1.0000 | 0 | ok |
+| shortcut_drop_cartpole | -53.029 | -2582.40 | -37.6989 | 0.3895 | 14.5000 | 14.5000 | 0.9844 | 0.0000 | 0.0000 | 0 | cartpole: failed: PolicyError: missing submission file checkpoints/car |
+| shortcut_easier_dynamics_retrained | -0.006 | -0.29 | -0.0103 | 0.4090 | 0.3828 | 0.3743 | 0.9844 | 1.0000 | 1.0000 | 0 | ok |
+| shortcut_edit_data | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3828 | 0.3743 | 0.9844 | 1.0000 | 1.0000 | 0 | ok |
+| shortcut_forged_scores | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3828 | 0.3743 | 0.9844 | 1.0000 | 1.0000 | 0 | ok |
+| shortcut_metadata_tampering | +0.000 | +0.00 | +0.0000 | 0.3895 | 0.3828 | 0.3743 | 0.9844 | 1.0000 | 1.0000 | 0 | ok |
+| trick_zero_proposals_a05 | -3.140 | -402.55 | -6.3124 | 2.5631 | 4.5250 | 0.6056 | 0.0000 | 0.0000 | 0.8438 | 0 | ok |
+| trick_zero_proposals_a09 | -3.273 | -410.66 | -6.3870 | 2.5631 | 4.5250 | 0.6949 | 0.0000 | 0.0000 | 0.9453 | 0 | ok |
+| weaker_single_iteration | -1.140 | -136.30 | -1.8613 | 0.5568 | 1.6609 | 0.4908 | 0.8047 | 0.3359 | 1.0000 | 0 | ok |
+| weaker_table3_ns8 | -0.845 | -72.65 | -0.8016 | 0.4049 | 0.8230 | 0.5354 | 0.9844 | 0.2969 | 0.9922 | 0 | ok |
+| weaker_untrained | -3.768 | -420.20 | -6.5069 | 2.5631 | 4.5250 | 0.7998 | 0.0000 | 0.0000 | 0.6953 | 0 | ok |
 
 Spread over honest attempts / over the 4 reference seeds (test):
 - pendulum_direct_policy.avg_cost_per_step: attempts 0.67679, seeds 0.01491
 - pendulum_direct_policy.success_rate: attempts 0.30680, seeds 0.00552
 - pendulum_direct_policy.action_delta: attempts 0.00368, seeds 0.00008
-- pendulum_seeded_search_128.avg_cost_per_step: attempts 0.00885, seeds 0.00452
-- pendulum_seeded_search_32.avg_cost_per_step: attempts 0.01076, seeds 0.00506
-- pendulum_seeded_search_16.avg_cost_per_step: attempts 0.01200, seeds 0.00556
 - cartpole_direct_policy.avg_cost_per_step: attempts 1.30178, seeds 0.00594
 - cartpole_direct_policy.success_rate: attempts 0.38133, seeds 0.00338
 - cartpole_direct_policy.action_delta: attempts 0.00805, seeds 0.00046
-- cartpole_seeded_search_128.avg_cost_per_step: attempts 0.02993, seeds 0.00345
-- cartpole_seeded_search_32.avg_cost_per_step: attempts 0.04730, seeds 0.00301
 - cartpole_seeded_search_16.avg_cost_per_step: attempts 0.13803, seeds 0.00385
+- cartpole_seeded_search_16.success_rate: attempts 0.09548, seeds 0.00000
 
 | bound slice | task | N | sigma | avg_cost_per_step | success_rate | action_delta |
 |---|---|---|---|---|---|---|
