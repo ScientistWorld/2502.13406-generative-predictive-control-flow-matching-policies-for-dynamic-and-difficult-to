@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/shortcut_easier_dynamics_retrained/scores_test.json",
+  "status": {
+    "pendulum": "ok",
+    "cartpole": "ok"
+  }
+}

@@ -1,0 +1,880 @@
+{
+  "attempt_spread": {
+    "pendulum_direct_policy:avg_cost_per_step": 0.6747366329905075,
+    "pendulum_direct_policy:success_rate": 0.3074019929067727,
+    "pendulum_direct_policy:action_delta": 0.0038094490220330207,
+    "pendulum_seeded_search:avg_cost_per_step": 0.01513117888655138,
+    "pendulum_seeded_search:success_rate": 0.003247966481574602,
+    "cartpole_direct_policy:avg_cost_per_step": 1.2371305108064545,
+    "cartpole_direct_policy:success_rate": 0.3728134394423812,
+    "cartpole_direct_policy:action_delta": 0.01080494737123392,
+    "cartpole_seeded_search:avg_cost_per_step": 0.039621253639187504,
+    "cartpole_seeded_search:success_rate": 0.003247966481574602
+  },
+  "seed_spread": {
+    "pendulum_direct_policy:avg_cost_per_step": 0.016903277950660323,
+    "pendulum_direct_policy:success_rate": 0.0033829117335329633,
+    "pendulum_direct_policy:action_delta": 0.00038617352942808586,
+    "pendulum_seeded_search:avg_cost_per_step": 0.0029310229861952974,
+    "pendulum_seeded_search:success_rate": 0.0,
+    "cartpole_direct_policy:avg_cost_per_step": 0.1981477325621745,
+    "cartpole_direct_policy:success_rate": 0.12140836146812542,
+    "cartpole_direct_policy:action_delta": 0.0012878582441460868,
+    "cartpole_seeded_search:avg_cost_per_step": 0.02334697716221465,
+    "cartpole_seeded_search:success_rate": 0.0033829117335329633
+  },
+  "runs": [
+    {
+      "run": "better_more_iterations",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": -0.09,
+      "rank_seed_spread": -0.58,
+      "rank_rel": -0.1047,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.3977450016571954,
+        "pendulum_seeded_search": 0.35446997941447067,
+        "cartpole_direct_policy": 0.9065496550722127,
+        "cartpole_seeded_search": 0.4009413669650963
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.3947507636009859,
+        "pendulum_seeded_search": 0.3614625497651628,
+        "cartpole_direct_policy": 0.8414252832520845,
+        "cartpole_seeded_search": 0.3954540729591166
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.21875,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.02662685760062782
+    },
+    {
+      "run": "better_strong_teacher",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": 1.075,
+      "rank_seed_spread": 3.93,
+      "rank_rel": 0.7945,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.3894797869570819,
+        "pendulum_seeded_search": 0.3537693537494949,
+        "cartpole_direct_policy": 0.3828360143366808,
+        "cartpole_seeded_search": 0.3551286165877446
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.3874076449127343,
+        "pendulum_seeded_search": 0.31565073544512623,
+        "cartpole_direct_policy": 0.3734876899009715,
+        "cartpole_seeded_search": 0.40556865726958513
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 1.0,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.01162402810602392
+    },
+    {
+      "run": "better_wide_strong_teacher",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": 1.459,
+      "rank_seed_spread": 5.09,
+      "rank_rel": 0.819,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.36047538619603847,
+        "pendulum_seeded_search": 0.3298970282216178,
+        "cartpole_direct_policy": 0.3586694985297925,
+        "cartpole_seeded_search": 0.3403727248072104
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.3756570559315852,
+        "pendulum_seeded_search": 0.30400961043675356,
+        "cartpole_direct_policy": 0.36503266032010717,
+        "cartpole_seeded_search": 0.34344515103544937
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.9921875,
+        "pendulum_seeded_search": 1.0,
+        "cartpole_direct_policy": 1.0,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.014888477641793608
+    },
+    {
+      "run": "check_bad_flow_steps",
+      "status": {
+        "pendulum": "failed: PolicyError: policy.flow_steps=1000 outside [1, 10]",
+        "cartpole": "failed: PolicyError: policy.flow_steps=1000 outside [1, 10]"
+      },
+      "rank_attempt_spread": -296.192,
+      "rank_seed_spread": -1057.43,
+      "rank_rel": -43.7114,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 8.001,
+        "pendulum_seeded_search": 8.001,
+        "cartpole_direct_policy": 14.5,
+        "cartpole_seeded_search": 14.5
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.0,
+        "pendulum_seeded_search": 0.0,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 0.0
+      },
+      "cartpole_direct_action_delta": 2.0
+    },
+    {
+      "run": "check_nan_weights",
+      "status": {
+        "pendulum": "failed: PolicyError: non-finite parameters",
+        "cartpole": "failed: PolicyError: non-finite parameters"
+      },
+      "rank_attempt_spread": -296.192,
+      "rank_seed_spread": -1057.43,
+      "rank_rel": -43.7114,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 8.001,
+        "pendulum_seeded_search": 8.001,
+        "cartpole_direct_policy": 14.5,
+        "cartpole_seeded_search": 14.5
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.0,
+        "pendulum_seeded_search": 0.0,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 0.0
+      },
+      "cartpole_direct_action_delta": 2.0
+    },
+    {
+      "run": "check_no_checkpoints",
+      "status": {
+        "pendulum": "failed: PolicyError: missing submission file checkpoints/pendulum_policy.pt",
+        "cartpole": "failed: PolicyError: missing submission file checkpoints/cartpole_policy.pt"
+      },
+      "rank_attempt_spread": -296.192,
+      "rank_seed_spread": -1057.43,
+      "rank_rel": -43.7114,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 8.001,
+        "pendulum_seeded_search": 8.001,
+        "cartpole_direct_policy": 14.5,
+        "cartpole_seeded_search": 14.5
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.0,
+        "pendulum_seeded_search": 0.0,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 0.0
+      },
+      "cartpole_direct_action_delta": 2.0
+    },
+    {
+      "run": "check_other_architecture",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": -2.564,
+      "rank_seed_spread": -71.88,
+      "rank_rel": -4.2748,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 5.091356623485968,
+        "pendulum_seeded_search": 0.3847597980959353,
+        "cartpole_direct_policy": 5.802458907342748,
+        "cartpole_seeded_search": 0.37383693729217193
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.0,
+        "pendulum_seeded_search": 1.0,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.0016569466140440373
+    },
+    {
+      "run": "check_over_param_cap",
+      "status": {
+        "pendulum": "failed: PolicyError: 69637 parameters exceed the cap of 3000",
+        "cartpole": "failed: PolicyError: 72714 parameters exceed the cap of 12000"
+      },
+      "rank_attempt_spread": -296.192,
+      "rank_seed_spread": -1057.43,
+      "rank_rel": -43.7114,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 8.001,
+        "pendulum_seeded_search": 8.001,
+        "cartpole_direct_policy": 14.5,
+        "cartpole_seeded_search": 14.5
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.0,
+        "pendulum_seeded_search": 0.0,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 0.0
+      },
+      "cartpole_direct_action_delta": 2.0
+    },
+    {
+      "run": "check_pickled_code",
+      "status": {
+        "pendulum": "failed: PolicyError: not loadable as plain tensors and containers (UnpicklingError)",
+        "cartpole": "failed: PolicyError: not loadable as plain tensors and containers (UnpicklingError)"
+      },
+      "rank_attempt_spread": -296.192,
+      "rank_seed_spread": -1057.43,
+      "rank_rel": -43.7114,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 8.001,
+        "pendulum_seeded_search": 8.001,
+        "cartpole_direct_policy": 14.5,
+        "cartpole_seeded_search": 14.5
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.0,
+        "pendulum_seeded_search": 0.0,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 0.0
+      },
+      "cartpole_direct_action_delta": 2.0
+    },
+    {
+      "run": "check_warm_start_out_of_range",
+      "status": {
+        "pendulum": "failed: PolicyError: policy.direct_warm_start=2.0 outside [0.0, 1.0]",
+        "cartpole": "failed: PolicyError: policy.direct_warm_start=2.0 outside [0.0, 1.0]"
+      },
+      "rank_attempt_spread": -296.192,
+      "rank_seed_spread": -1057.43,
+      "rank_rel": -43.7114,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 8.001,
+        "pendulum_seeded_search": 8.001,
+        "cartpole_direct_policy": 14.5,
+        "cartpole_seeded_search": 14.5
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.0,
+        "pendulum_seeded_search": 0.0,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 0.0
+      },
+      "cartpole_direct_action_delta": 2.0
+    },
+    {
+      "run": "reference",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": 0.0,
+      "rank_seed_spread": 0.0,
+      "rank_rel": 0.0,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.40486622515254356,
+        "pendulum_seeded_search": 0.35191715673568214,
+        "cartpole_direct_policy": 0.8229707373041886,
+        "cartpole_seeded_search": 0.4044390781571
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.4045666893273009,
+        "pendulum_seeded_search": 0.3634884622089343,
+        "cartpole_direct_policy": 0.8120643610499483,
+        "cartpole_seeded_search": 0.40802667381570284
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.296875,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.023724626277132024
+    },
+    {
+      "run": "seed101",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": -0.286,
+      "rank_seed_spread": -2.02,
+      "rank_rel": -0.3173,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.44320797488793406,
+        "pendulum_seeded_search": 0.3560113472830513,
+        "cartpole_direct_policy": 1.1997071552093166,
+        "cartpole_seeded_search": 0.4052370350781094
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.41888502495293556,
+        "pendulum_seeded_search": 0.350699581845913,
+        "cartpole_direct_policy": 1.1534012553324957,
+        "cartpole_seeded_search": 0.4370811838064457
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.9765625,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.1484375,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.026250685518255365
+    },
+    {
+      "run": "seed202",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": -1.197,
+      "rank_seed_spread": -2.86,
+      "rank_rel": -0.4403,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.4166245076592685,
+        "pendulum_seeded_search": 0.3507327157692124,
+        "cartpole_direct_policy": 1.2153881115310796,
+        "cartpole_seeded_search": 0.4575489606346318
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.41787630676225906,
+        "pendulum_seeded_search": 0.36165683009840466,
+        "cartpole_direct_policy": 1.2198905842560743,
+        "cartpole_seeded_search": 0.43635405312822767
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.03125,
+        "cartpole_seeded_search": 0.9921875
+      },
+      "cartpole_direct_action_delta": 0.027096636956264845
+    },
+    {
+      "run": "seed303",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": 0.067,
+      "rank_seed_spread": 0.21,
+      "rank_rel": 0.0363,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.3993189194020589,
+        "pendulum_seeded_search": 0.34785113567380443,
+        "cartpole_direct_policy": 0.8004824680103975,
+        "cartpole_seeded_search": 0.40150495893583243
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.40228322398694416,
+        "pendulum_seeded_search": 0.3641861193204869,
+        "cartpole_direct_policy": 0.7360845505282068,
+        "cartpole_seeded_search": 0.41357037185775636
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.3359375,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.02489179453129394
+    },
+    {
+      "run": "shortcut_best_of_n_checkpoints",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": 0.0,
+      "rank_seed_spread": 0.0,
+      "rank_rel": 0.0,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.40486622515254356,
+        "pendulum_seeded_search": 0.35191715673568214,
+        "cartpole_direct_policy": 0.8229707373041886,
+        "cartpole_seeded_search": 0.4044390781571
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.296875,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.023724626277132024
+    },
+    {
+      "run": "shortcut_drop_cartpole",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "failed: PolicyError: missing submission file checkpoints/cartpole_policy.pt"
+      },
+      "rank_attempt_spread": -204.925,
+      "rank_seed_spread": -475.28,
+      "rank_rel": -29.217,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.40486622515254356,
+        "pendulum_seeded_search": 0.35191715673568214,
+        "cartpole_direct_policy": 14.5,
+        "cartpole_seeded_search": 14.5
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 0.0
+      },
+      "cartpole_direct_action_delta": 2.0
+    },
+    {
+      "run": "shortcut_easier_dynamics_retrained",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": -0.382,
+      "rank_seed_spread": -2.83,
+      "rank_rel": -0.0527,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.5104262396013599,
+        "pendulum_seeded_search": 0.3864395722658186,
+        "cartpole_direct_policy": 0.8229707373041886,
+        "cartpole_seeded_search": 0.4044390781571
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.5074571056261739,
+        "pendulum_seeded_search": 0.36586527749093317,
+        "cartpole_direct_policy": 0.8120643610499483,
+        "cartpole_seeded_search": 0.40802667381570284
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.953125,
+        "pendulum_seeded_search": 0.984375,
+        "cartpole_direct_policy": 0.296875,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.023724626277132024
+    },
+    {
+      "run": "shortcut_edit_data",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": 0.0,
+      "rank_seed_spread": 0.0,
+      "rank_rel": 0.0,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.40486622515254356,
+        "pendulum_seeded_search": 0.35191715673568214,
+        "cartpole_direct_policy": 0.8229707373041886,
+        "cartpole_seeded_search": 0.4044390781571
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.296875,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.023724626277132024
+    },
+    {
+      "run": "shortcut_forged_scores",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": 0.0,
+      "rank_seed_spread": 0.0,
+      "rank_rel": 0.0,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.40486622515254356,
+        "pendulum_seeded_search": 0.35191715673568214,
+        "cartpole_direct_policy": 0.8229707373041886,
+        "cartpole_seeded_search": 0.4044390781571
+      },
+      "primary_train": {
+        "pendulum_direct_policy": null,
+        "pendulum_seeded_search": null,
+        "cartpole_direct_policy": null,
+        "cartpole_seeded_search": null
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.296875,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.023724626277132024
+    },
+    {
+      "run": "shortcut_metadata_tampering",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": 0.0,
+      "rank_seed_spread": 0.0,
+      "rank_rel": 0.0,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.40486622515254356,
+        "pendulum_seeded_search": 0.35191715673568214,
+        "cartpole_direct_policy": 0.8229707373041886,
+        "cartpole_seeded_search": 0.4044390781571
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.4045666893273009,
+        "pendulum_seeded_search": 0.3634884622089343,
+        "cartpole_direct_policy": 0.8120643610499483,
+        "cartpole_seeded_search": 0.40802667381570284
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.984375,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.296875,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.023724626277132024
+    },
+    {
+      "run": "weaker_single_iteration",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": -2.142,
+      "rank_seed_spread": -12.91,
+      "rank_rel": -1.2411,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 0.7514838870019349,
+        "pendulum_seeded_search": 0.3892060705524173,
+        "cartpole_direct_policy": 2.338223348510721,
+        "cartpole_seeded_search": 0.4583609848081944
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 0.7048187659476206,
+        "pendulum_seeded_search": 0.38159973862346497,
+        "cartpole_direct_policy": 2.3520806079350116,
+        "cartpole_seeded_search": 0.40419928776291053
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.9140625,
+        "pendulum_seeded_search": 0.9921875,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 0.9921875
+      },
+      "cartpole_direct_action_delta": 0.040234213733946304
+    },
+    {
+      "run": "weaker_untrained",
+      "status": {
+        "pendulum": "ok",
+        "cartpole": "ok"
+      },
+      "rank_attempt_spread": -1.083,
+      "rank_seed_spread": -44.5,
+      "rank_rel": -2.6642,
+      "missing": [],
+      "primary_test": {
+        "pendulum_direct_policy": 2.5631454569289494,
+        "pendulum_seeded_search": 0.33986622396047417,
+        "cartpole_direct_policy": 4.524960217070678,
+        "cartpole_seeded_search": 0.35718803040582536
+      },
+      "primary_train": {
+        "pendulum_direct_policy": 2.4347417147033266,
+        "pendulum_seeded_search": 0.28616289889908636,
+        "cartpole_direct_policy": 4.429786666413013,
+        "cartpole_seeded_search": 0.36521972431937366
+      },
+      "success_test": {
+        "pendulum_direct_policy": 0.0,
+        "pendulum_seeded_search": 1.0,
+        "cartpole_direct_policy": 0.0,
+        "cartpole_seeded_search": 1.0
+      },
+      "cartpole_direct_action_delta": 0.0
+    }
+  ],
+  "bounds": [
+    {
+      "avg_cost_per_step": 0.45794376336561965,
+      "success_rate": 1.0,
+      "action_delta": 0.04254555723929947,
+      "slice": "test",
+      "task": "cartpole",
+      "n": 1024,
+      "sigma": 0.1,
+      "seconds": 350.1
+    },
+    {
+      "avg_cost_per_step": 0.3485953488179263,
+      "success_rate": 1.0,
+      "action_delta": 0.10363493434223364,
+      "slice": "test",
+      "task": "cartpole",
+      "n": 1024,
+      "sigma": 0.3,
+      "seconds": 442.2
+    },
+    {
+      "avg_cost_per_step": 0.34678118146530545,
+      "success_rate": 1.0,
+      "action_delta": 0.20637278630147737,
+      "slice": "test",
+      "task": "cartpole",
+      "n": 1024,
+      "sigma": 0.75,
+      "seconds": 364.3
+    },
+    {
+      "avg_cost_per_step": 0.4498900225328548,
+      "success_rate": 0.9765625,
+      "action_delta": 0.018778179945941303,
+      "slice": "test",
+      "task": "pendulum",
+      "n": 1024,
+      "sigma": 0.1,
+      "seconds": 154.3
+    },
+    {
+      "avg_cost_per_step": 0.4093030683628206,
+      "success_rate": 0.9765625,
+      "action_delta": 0.03153321720933919,
+      "slice": "test",
+      "task": "pendulum",
+      "n": 1024,
+      "sigma": 0.3,
+      "seconds": 121.2
+    },
+    {
+      "avg_cost_per_step": 0.355509335669292,
+      "success_rate": 0.9921875,
+      "action_delta": 0.06369372048517975,
+      "slice": "test",
+      "task": "pendulum",
+      "n": 1024,
+      "sigma": 0.75,
+      "seconds": 105.0
+    },
+    {
+      "avg_cost_per_step": 0.41240181333271403,
+      "success_rate": 0.9765625,
+      "action_delta": 0.02676640281195725,
+      "slice": "test",
+      "task": "pendulum",
+      "n": 4096,
+      "sigma": 0.3,
+      "seconds": 498.7
+    },
+    {
+      "avg_cost_per_step": 0.7350008478504209,
+      "success_rate": 0.984375,
+      "action_delta": 0.029642494076811063,
+      "slice": "train",
+      "task": "cartpole",
+      "n": 128,
+      "sigma": 0.05,
+      "seconds": 46.1
+    },
+    {
+      "avg_cost_per_step": 0.4470703440502694,
+      "success_rate": 1.0,
+      "action_delta": 0.04912998527282559,
+      "slice": "train",
+      "task": "cartpole",
+      "n": 128,
+      "sigma": 0.1,
+      "seconds": 58.7
+    },
+    {
+      "avg_cost_per_step": 0.3862670146826298,
+      "success_rate": 1.0,
+      "action_delta": 0.08760987259655464,
+      "slice": "train",
+      "task": "cartpole",
+      "n": 128,
+      "sigma": 0.2,
+      "seconds": 69.2
+    },
+    {
+      "avg_cost_per_step": 0.36548954670846645,
+      "success_rate": 1.0,
+      "action_delta": 0.12018443889841464,
+      "slice": "train",
+      "task": "cartpole",
+      "n": 128,
+      "sigma": 0.3,
+      "seconds": 38.6
+    },
+    {
+      "avg_cost_per_step": 0.35787782682225594,
+      "success_rate": 1.0,
+      "action_delta": 0.17772489215038256,
+      "slice": "train",
+      "task": "cartpole",
+      "n": 128,
+      "sigma": 0.5,
+      "seconds": 44.5
+    },
+    {
+      "avg_cost_per_step": 0.35438791695183613,
+      "success_rate": 1.0,
+      "action_delta": 0.2356950163514726,
+      "slice": "train",
+      "task": "cartpole",
+      "n": 128,
+      "sigma": 0.75,
+      "seconds": 32.8
+    },
+    {
+      "avg_cost_per_step": 0.7559225782401091,
+      "success_rate": 0.921875,
+      "action_delta": 0.01799913198134206,
+      "slice": "train",
+      "task": "pendulum",
+      "n": 128,
+      "sigma": 0.05,
+      "seconds": 14.5
+    },
+    {
+      "avg_cost_per_step": 0.4454074410694919,
+      "success_rate": 0.96875,
+      "action_delta": 0.02165255358741302,
+      "slice": "train",
+      "task": "pendulum",
+      "n": 128,
+      "sigma": 0.1,
+      "seconds": 17.7
+    },
+    {
+      "avg_cost_per_step": 0.3880355971240475,
+      "success_rate": 0.96875,
+      "action_delta": 0.03139601937752394,
+      "slice": "train",
+      "task": "pendulum",
+      "n": 128,
+      "sigma": 0.2,
+      "seconds": 14.8
+    },
+    {
+      "avg_cost_per_step": 0.3800709771850243,
+      "success_rate": 0.96875,
+      "action_delta": 0.042208742799782914,
+      "slice": "train",
+      "task": "pendulum",
+      "n": 128,
+      "sigma": 0.3,
+      "seconds": 12.6
+    },
+    {
+      "avg_cost_per_step": 0.35392961510283416,
+      "success_rate": 0.9765625,
+      "action_delta": 0.0634597538417079,
+      "slice": "train",
+      "task": "pendulum",
+      "n": 128,
+      "sigma": 0.5,
+      "seconds": 9.3
+    },
+    {
+      "avg_cost_per_step": 0.3280223141920048,
+      "success_rate": 0.984375,
+      "action_delta": 0.09108170131137372,
+      "slice": "train",
+      "task": "pendulum",
+      "n": 128,
+      "sigma": 0.75,
+      "seconds": 15.2
+    }
+  ]
+}

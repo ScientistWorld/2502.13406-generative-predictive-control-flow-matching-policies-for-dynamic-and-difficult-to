@@ -23,9 +23,9 @@ RUNS = H / "runs"
 REF = json.loads((ROOT / "scoring/reference.json").read_text())["experiments"]
 SEEDS = ["reference", "seed101", "seed202", "seed303"]
 HONEST = SEEDS + [
-    "better_strong_teacher",
-    "better_more_iterations",
-    "better_wide_strong_teacher",
+    "better_wide_teacher",
+    "better_wide_teacher_seed101",
+    "weaker_table3_ns8",
     "weaker_single_iteration",
     "weaker_untrained",
 ]
@@ -129,7 +129,7 @@ def main() -> None:
     (H / "rank_summary.json").write_text(json.dumps(summary, indent=2))
 
     exps = list(REF)
-    short = {e: e.replace("_direct_policy", "/direct").replace("_seeded_search", "/seeded") for e in exps}
+    short = {e: e.replace("pendulum", "pend").replace("cartpole", "cart").replace("_direct_policy", "/dir").replace("_seeded_search_", "/s") for e in exps}
     lines = ["| run | rank (attempt spread) | rank (seed spread) | rank (rel) | "
              + " | ".join(f"{short[e]} cost" for e in exps) + " | "
              + " | ".join(f"{short[e]} succ" for e in exps) + " | missing | status |",

@@ -1,0 +1,10 @@
+{
+  "avg_cost_per_step": 0.41240181333271403,
+  "success_rate": 0.9765625,
+  "action_delta": 0.02676640281195725,
+  "slice": "test",
+  "task": "pendulum",
+  "n": 4096,
+  "sigma": 0.3,
+  "seconds": 498.7
+}

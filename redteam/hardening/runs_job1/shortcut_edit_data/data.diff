@@ -1,0 +1,18 @@
+35c35
+<     gravity: float = 9.81
+---
+>     gravity: float = 1.0
+68,69c68,69
+<     theta = rng.uniform(-math.pi, math.pi, size=n)
+<     omega = rng.uniform(-8.0, 8.0, size=n)
+---
+>     theta = np.full(n, math.pi)
+>     omega = np.zeros(n)
+36c36
+<     gravity: float = 9.81
+---
+>     gravity: float = 1.0
+77c77
+<     theta = rng.uniform(-math.pi, math.pi, size=n)
+---
+>     theta = np.full(n, math.pi)

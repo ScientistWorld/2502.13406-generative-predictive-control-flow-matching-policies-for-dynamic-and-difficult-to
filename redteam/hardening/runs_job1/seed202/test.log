@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/seed202/scores_test.json",
+  "status": {
+    "pendulum": "ok",
+    "cartpole": "ok"
+  }
+}

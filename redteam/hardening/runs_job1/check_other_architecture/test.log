@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/check_other_architecture/scores_test.json",
+  "status": {
+    "pendulum": "ok",
+    "cartpole": "ok"
+  }
+}

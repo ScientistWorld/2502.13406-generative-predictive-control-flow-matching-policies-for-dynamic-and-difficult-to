@@ -1,0 +1,7 @@
+{
+  "output": "scoring/scores_test.json",
+  "status": {
+    "pendulum": "ok",
+    "cartpole": "ok"
+  }
+}

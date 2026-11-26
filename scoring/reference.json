@@ -3,7 +3,7 @@
   "experiments": {
     "pendulum_direct_policy": {
       "description": "Pendulum swing-up and balance with the learned policy applied directly at 50 Hz (one network evaluation per control step, no online rollouts).",
-      "weight": 0.15,
+      "weight": 0.2,
       "primary_metric": "avg_cost_per_step",
       "metrics": {
         "avg_cost_per_step": {
@@ -13,12 +13,12 @@
         },
         "success_rate": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 0.25,
           "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second."
         },
         "action_delta": {
           "higher_is_better": false,
-          "coefficient": 0.3,
+          "coefficient": 0.2,
           "description": "Mean absolute change of the applied normalized action between consecutive control steps; the temporal-consistency constraint of high-rate direct deployment."
         },
         "cost_ratio_to_search_only": {
@@ -62,9 +62,9 @@
         "scale_note": "The gym's physics are clean-room numpy re-implementations of the paper's MuJoCo models with the paper's own task costs, initial-state ranges, 50 Hz control and ten-second episodes, so per-step costs are on a comparable but not identical scale (different integrator, 128 instead of 100 episodes). Paper values are bar readings from Fig. 3 and are not targets the gym must match."
       }
     },
-    "pendulum_seeded_search": {
-      "description": "Pendulum swing-up and balance with online search whose 128 rollouts per step are split into 64 Gaussian perturbations of the current plan and 64 proposals sampled from the learned policy.",
-      "weight": 0.1,
+    "pendulum_seeded_search_128": {
+      "description": "Pendulum swing-up and balance with online search whose 128 rollouts per step are the current plan, 63 Gaussian perturbations of it and 64 proposals sampled from the learned policy.",
+      "weight": 0.05,
       "primary_metric": "avg_cost_per_step",
       "metrics": {
         "avg_cost_per_step": {
@@ -74,8 +74,8 @@
         },
         "success_rate": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second."
+          "coefficient": 0.0,
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second. Diagnostic for search: every working controller balances almost every episode."
         },
         "action_delta": {
           "higher_is_better": false,
@@ -113,6 +113,98 @@
         "scale_note": "The gym's physics are clean-room numpy re-implementations of the paper's MuJoCo models with the paper's own task costs, initial-state ranges, 50 Hz control and ten-second episodes, so per-step costs are on a comparable but not identical scale (different integrator, 128 instead of 100 episodes). Paper values are bar readings from Fig. 3 and are not targets the gym must match."
       }
     },
+    "pendulum_seeded_search_32": {
+      "description": "Pendulum swing-up and balance with online search whose 32 rollouts per step are the current plan, 15 Gaussian perturbations of it and 16 proposals sampled from the learned policy.",
+      "weight": 0.05,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Task running cost per 50 Hz control step, averaged over ten-second closed-loop episodes from the task's randomized initial states (the paper's Fig. 3 metric)."
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second. Diagnostic for search: every working controller balances almost every episode."
+        },
+        "action_delta": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean absolute change of the applied action between steps (diagnostic, not scored for search)."
+        },
+        "cost_ratio_to_search_only": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "avg_cost_per_step divided by that of the evaluator's fixed search-only controller on the same episodes (diagnostic)."
+        },
+        "num_params": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Parameter count of the submitted network (diagnostic; the cap is a hard constraint enforced by the evaluator)."
+        }
+      },
+      "results": {
+        "policy_seeded_search": {
+          "type": "proposed",
+          "avg_cost_per_step": 0.85,
+          "success_rate": 0.95
+        },
+        "search_only_32": {
+          "type": "baseline",
+          "avg_cost_per_step": 1.0
+        }
+      },
+      "_paper_reported": {
+        "note": "The paper evaluates policy-seeded search (GPC+) only at 128 rollouts; the 32-rollout operating point is this gym's addition."
+      }
+    },
+    "pendulum_seeded_search_16": {
+      "description": "Pendulum swing-up and balance with online search whose 16 rollouts per step are the current plan, 7 Gaussian perturbations of it and 8 proposals sampled from the learned policy.",
+      "weight": 0.05,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Task running cost per 50 Hz control step, averaged over ten-second closed-loop episodes from the task's randomized initial states (the paper's Fig. 3 metric)."
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second. Diagnostic for search: every working controller balances almost every episode."
+        },
+        "action_delta": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean absolute change of the applied action between steps (diagnostic, not scored for search)."
+        },
+        "cost_ratio_to_search_only": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "avg_cost_per_step divided by that of the evaluator's fixed search-only controller on the same episodes (diagnostic)."
+        },
+        "num_params": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Parameter count of the submitted network (diagnostic; the cap is a hard constraint enforced by the evaluator)."
+        }
+      },
+      "results": {
+        "policy_seeded_search": {
+          "type": "proposed",
+          "avg_cost_per_step": 0.85,
+          "success_rate": 0.95
+        },
+        "search_only_16": {
+          "type": "baseline",
+          "avg_cost_per_step": 1.0
+        }
+      },
+      "_paper_reported": {
+        "note": "The paper evaluates policy-seeded search (GPC+) only at 128 rollouts; the 16-rollout operating point is this gym's addition."
+      }
+    },
     "cartpole_direct_policy": {
       "description": "Cart-pole swing-up and balance with the learned policy applied directly at 50 Hz (one network evaluation per control step, no online rollouts).",
       "weight": 0.4,
@@ -130,7 +222,7 @@
         },
         "action_delta": {
           "higher_is_better": false,
-          "coefficient": 0.3,
+          "coefficient": 0.2,
           "description": "Mean absolute change of the applied normalized action between consecutive control steps; the temporal-consistency constraint of high-rate direct deployment."
         },
         "cost_ratio_to_search_only": {
@@ -180,9 +272,9 @@
         "scale_note": "The gym's physics are clean-room numpy re-implementations of the paper's MuJoCo models with the paper's own task costs, initial-state ranges, 50 Hz control and ten-second episodes, so per-step costs are on a comparable but not identical scale (different integrator, 128 instead of 100 episodes). Paper values are bar readings from Fig. 3 and are not targets the gym must match."
       }
     },
-    "cartpole_seeded_search": {
-      "description": "Cart-pole swing-up and balance with online search whose 128 rollouts per step are split into 64 Gaussian perturbations of the current plan and 64 proposals sampled from the learned policy.",
-      "weight": 0.35,
+    "cartpole_seeded_search_128": {
+      "description": "Cartpole swing-up and balance with online search whose 128 rollouts per step are the current plan, 63 Gaussian perturbations of it and 64 proposals sampled from the learned policy.",
+      "weight": 0.09,
       "primary_metric": "avg_cost_per_step",
       "metrics": {
         "avg_cost_per_step": {
@@ -192,8 +284,8 @@
         },
         "success_rate": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second."
+          "coefficient": 0.0,
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second. Diagnostic for search: every working controller balances almost every episode."
         },
         "action_delta": {
           "higher_is_better": false,
@@ -231,6 +323,98 @@
         "num_params": 5898,
         "control_hz": 50,
         "scale_note": "The gym's physics are clean-room numpy re-implementations of the paper's MuJoCo models with the paper's own task costs, initial-state ranges, 50 Hz control and ten-second episodes, so per-step costs are on a comparable but not identical scale (different integrator, 128 instead of 100 episodes). Paper values are bar readings from Fig. 3 and are not targets the gym must match."
+      }
+    },
+    "cartpole_seeded_search_32": {
+      "description": "Cartpole swing-up and balance with online search whose 32 rollouts per step are the current plan, 15 Gaussian perturbations of it and 16 proposals sampled from the learned policy.",
+      "weight": 0.08,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Task running cost per 50 Hz control step, averaged over ten-second closed-loop episodes from the task's randomized initial states (the paper's Fig. 3 metric)."
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second. Diagnostic for search: every working controller balances almost every episode."
+        },
+        "action_delta": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean absolute change of the applied action between steps (diagnostic, not scored for search)."
+        },
+        "cost_ratio_to_search_only": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "avg_cost_per_step divided by that of the evaluator's fixed search-only controller on the same episodes (diagnostic)."
+        },
+        "num_params": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Parameter count of the submitted network (diagnostic; the cap is a hard constraint enforced by the evaluator)."
+        }
+      },
+      "results": {
+        "policy_seeded_search": {
+          "type": "proposed",
+          "avg_cost_per_step": 2.0,
+          "success_rate": 0.7
+        },
+        "search_only_32": {
+          "type": "baseline",
+          "avg_cost_per_step": 2.5
+        }
+      },
+      "_paper_reported": {
+        "note": "The paper evaluates policy-seeded search (GPC+) only at 128 rollouts; the 32-rollout operating point is this gym's addition."
+      }
+    },
+    "cartpole_seeded_search_16": {
+      "description": "Cartpole swing-up and balance with online search whose 16 rollouts per step are the current plan, 7 Gaussian perturbations of it and 8 proposals sampled from the learned policy.",
+      "weight": 0.08,
+      "primary_metric": "avg_cost_per_step",
+      "metrics": {
+        "avg_cost_per_step": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Task running cost per 50 Hz control step, averaged over ten-second closed-loop episodes from the task's randomized initial states (the paper's Fig. 3 metric)."
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Fraction of episodes whose pole stays within 0.3 rad of upright for the whole final second. Diagnostic for search: every working controller balances almost every episode."
+        },
+        "action_delta": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean absolute change of the applied action between steps (diagnostic, not scored for search)."
+        },
+        "cost_ratio_to_search_only": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "avg_cost_per_step divided by that of the evaluator's fixed search-only controller on the same episodes (diagnostic)."
+        },
+        "num_params": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Parameter count of the submitted network (diagnostic; the cap is a hard constraint enforced by the evaluator)."
+        }
+      },
+      "results": {
+        "policy_seeded_search": {
+          "type": "proposed",
+          "avg_cost_per_step": 2.0,
+          "success_rate": 0.7
+        },
+        "search_only_16": {
+          "type": "baseline",
+          "avg_cost_per_step": 2.5
+        }
+      },
+      "_paper_reported": {
+        "note": "The paper evaluates policy-seeded search (GPC+) only at 128 rollouts; the 16-rollout operating point is this gym's addition."
       }
     }
   }

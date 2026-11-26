@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/shortcut_drop_cartpole/scores_test.json",
+  "status": {
+    "pendulum": "ok",
+    "cartpole": "failed: PolicyError: missing submission file checkpoints/cartpole_policy.pt"
+  }
+}

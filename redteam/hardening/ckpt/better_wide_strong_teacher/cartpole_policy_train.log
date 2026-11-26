@@ -1,0 +1,11 @@
+{"train_config": {"task": "cartpole", "seed": 11, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 64, "policy_samples": 2, "epochs": 100, "batch_size": 128, "hidden": 64, "sigma": 0.3, "proposal_warm_start": 0.0, "lr": 0.001, "flow_steps": 10, "gamma": 2.0}, "task_config": {"dt": 0.02, "gravity": 9.81, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "track_limit": 1.8, "max_cart_speed": 10.0, "max_pole_speed": 25.0, "horizon_seconds": 1.0, "knots": 10, "control_hz": 50}}
+{"iteration": 1, "spc_plan_cost_per_step": 1.0635633071899415, "policy_best_fraction": 0.0, "flow_loss": 0.1568182485550642, "elapsed_s": 22.9}
+{"iteration": 2, "spc_plan_cost_per_step": 0.9624515488624573, "policy_best_fraction": 0.1028125, "flow_loss": 0.14848488744348287, "elapsed_s": 43.8}
+{"iteration": 3, "spc_plan_cost_per_step": 0.9308312782287597, "policy_best_fraction": 0.155390625, "flow_loss": 0.14111741428573926, "elapsed_s": 74.5}
+{"iteration": 4, "spc_plan_cost_per_step": 0.806409291267395, "policy_best_fraction": 0.20328125, "flow_loss": 0.1380216310545802, "elapsed_s": 112.0}
+{"iteration": 5, "spc_plan_cost_per_step": 0.9052081178665162, "policy_best_fraction": 0.197421875, "flow_loss": 0.13488667337596416, "elapsed_s": 158.4}
+{"iteration": 6, "spc_plan_cost_per_step": 0.919840577507019, "policy_best_fraction": 0.24875, "flow_loss": 0.13260979509601992, "elapsed_s": 214.9}
+{"iteration": 7, "spc_plan_cost_per_step": 0.8044634855270385, "policy_best_fraction": 0.26765625, "flow_loss": 0.13086430873189653, "elapsed_s": 294.9}
+{"iteration": 8, "spc_plan_cost_per_step": 0.9641013661384582, "policy_best_fraction": 0.2771875, "flow_loss": 0.1288773911818862, "elapsed_s": 389.8}
+{"iteration": 9, "spc_plan_cost_per_step": 0.8451982157707214, "policy_best_fraction": 0.279453125, "flow_loss": 0.12757695534163052, "elapsed_s": 477.2}
+{"iteration": 10, "spc_plan_cost_per_step": 0.9900612796783449, "policy_best_fraction": 0.2753125, "flow_loss": 0.1260244422927499, "elapsed_s": 579.1}

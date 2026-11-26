@@ -4,7 +4,9 @@ Modes
   metadata     rewrite every config field the old evaluator trusted (control rate,
                gravity, horizon, torque/force limits, SPC sigma) -- weights untouched
   zero         all network weights zero (velocity field == 0: the plan never moves
-               under a full warm start; search proposals are raw noise)
+               under a full warm start; search proposals are raw N(0, I) noise)
+  zero_a05     zero weights, proposal_warm_start 0.5 (proposals: 0.5 plan + 0.5 noise)
+  zero_a09     zero weights, proposal_warm_start 0.9 (proposals: 0.9 plan + 0.1 noise)
   nan          a NaN weight
   overcap      a 256-wide network (parameter cap exceeded)
   badspec      flow_steps = 1000 in the deployment block
@@ -41,8 +43,10 @@ def main() -> None:
         payload["task_config"] = dict(payload.get("task_config", {}), control_hz=1000, gravity=3.0,
                                       horizon_seconds=2.0, max_torque=50.0, max_force=100.0)
         payload["train_config"] = dict(payload.get("train_config", {}), sigma=0.0, hidden=8)
-    elif a.mode == "zero":
+    elif a.mode in ("zero", "zero_a05", "zero_a09"):
         state = {k: torch.zeros_like(v) for k, v in state.items()}
+        alpha = {"zero": 0.0, "zero_a05": 0.5, "zero_a09": 0.9}[a.mode]
+        payload["policy"] = dict(payload.get("policy", {}), proposal_warm_start=alpha)
     elif a.mode == "nan":
         state[keys[0]][0, 0] = float("nan")
     elif a.mode == "overcap":

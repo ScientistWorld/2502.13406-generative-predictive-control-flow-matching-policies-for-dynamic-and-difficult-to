@@ -1,0 +1,199 @@
+{"train_config": {"task": "pendulum", "seed": 7, "iterations": 2, "envs": 4, "episode_steps": 6, "spc_samples": 8, "policy_samples": 2, "epochs": 1, "batch_size": 128, "hidden": 32, "sigma": 0.1, "proposal_warm_start": 0.0, "lr": 0.001, "flow_steps": 10, "gamma": 2.0}, "task_config": {"dt": 0.02, "max_torque": 2.0, "gravity": 9.81, "mass": 1.0, "length": 1.0, "max_speed": 20.0, "horizon_seconds": 0.5, "knots": 5, "control_hz": 50}}
+{"iteration": 1, "spc_plan_cost_per_step": 3.005118967692057, "policy_best_fraction": 0.0, "flow_loss": 0.30116599798202515, "elapsed_s": 14.5}
+{"iteration": 2, "spc_plan_cost_per_step": 2.4274230702718103, "policy_best_fraction": 0.2916666666666667, "flow_loss": 0.40981563925743103, "elapsed_s": 14.6}
+{"train_config": {"task": "cartpole", "seed": 11, "iterations": 2, "envs": 4, "episode_steps": 6, "spc_samples": 8, "policy_samples": 2, "epochs": 1, "batch_size": 128, "hidden": 64, "sigma": 0.1, "proposal_warm_start": 0.0, "lr": 0.001, "flow_steps": 10, "gamma": 2.0}, "task_config": {"dt": 0.02, "gravity": 9.81, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "track_limit": 1.8, "max_cart_speed": 10.0, "max_pole_speed": 25.0, "horizon_seconds": 1.0, "knots": 10, "control_hz": 50}}
+{"iteration": 1, "spc_plan_cost_per_step": 5.021796875000001, "policy_best_fraction": 0.0, "flow_loss": 0.24127542972564697, "elapsed_s": 8.9}
+{"iteration": 2, "spc_plan_cost_per_step": 3.7613506571451825, "policy_best_fraction": 0.20833333333333334, "flow_loss": 0.24816636741161346, "elapsed_s": 9.0}
+train {
+ "pendulum_direct_policy": {
+  "results": {
+   "direct_policy": {
+    "avg_cost_per_step": 3.167007323768404,
+    "success_rate": 0.0,
+    "action_delta": 0.06470140047145613,
+    "cost_ratio_to_search_only": 1.023284592381685,
+    "num_params": 1541.0
+   }
+  },
+  "_baselines": {
+   "search_only_128": {
+    "avg_cost_per_step": 3.0949428412649365,
+    "success_rate": 0.0,
+    "action_delta": 0.07986719319314668,
+    "cost_ratio_to_search_only": 1.0,
+    "num_params": 0.0
+   }
+  },
+  "_ablations": {
+   "direct_policy_no_warm_start": {
+    "avg_cost_per_step": 3.089576373497645,
+    "success_rate": 0.0,
+    "action_delta": 0.7544725135420308
+   }
+  }
+ },
+ "pendulum_seeded_search": {
+  "results": {
+   "policy_seeded_search": {
+    "avg_cost_per_step": 3.115285313791699,
+    "success_rate": 0.0,
+    "action_delta": 0.009559252045371317,
+    "cost_ratio_to_search_only": 1.0065728104104334,
+    "num_params": 1541.0
+   }
+  },
+  "_baselines": {
+   "search_only_128": {
+    "avg_cost_per_step": 3.0949428412649365,
+    "success_rate": 0.0,
+    "action_delta": 0.07986719319314668,
+    "cost_ratio_to_search_only": 1.0,
+    "num_params": 0.0
+   }
+  }
+ },
+ "cartpole_direct_policy": {
+  "results": {
+   "direct_policy": {
+    "avg_cost_per_step": 1.7234512931770747,
+    "success_rate": 0.0,
+    "action_delta": 0.0801632393038634,
+    "cost_ratio_to_search_only": 1.0145108559030058,
+    "num_params": 5898.0
+   }
+  },
+  "_baselines": {
+   "search_only_128": {
+    "avg_cost_per_step": 1.6988002475765016,
+    "success_rate": 0.0,
+    "action_delta": 0.10498071258718318,
+    "cost_ratio_to_search_only": 1.0,
+    "num_params": 0.0
+   }
+  },
+  "_ablations": {
+   "direct_policy_no_warm_start": {
+    "avg_cost_per_step": 1.702567126188013,
+    "success_rate": 0.0,
+    "action_delta": 0.856492634975549
+   }
+  }
+ },
+ "cartpole_seeded_search": {
+  "results": {
+   "policy_seeded_search": {
+    "avg_cost_per_step": 1.729382274051507,
+    "success_rate": 0.0,
+    "action_delta": 0.15803242542526938,
+    "cost_ratio_to_search_only": 1.0180021321038972,
+    "num_params": 5898.0
+   }
+  },
+  "_baselines": {
+   "search_only_128": {
+    "avg_cost_per_step": 1.6988002475765016,
+    "success_rate": 0.0,
+    "action_delta": 0.10498071258718318,
+    "cost_ratio_to_search_only": 1.0,
+    "num_params": 0.0
+   }
+  }
+ }
+}
+test {
+ "pendulum_direct_policy": {
+  "results": {
+   "direct_policy": {
+    "avg_cost_per_step": 3.5246408018800945,
+    "success_rate": 0.0,
+    "action_delta": 0.06337168496666533,
+    "cost_ratio_to_search_only": 0.9941505630467253,
+    "num_params": 1541.0
+   }
+  },
+  "_baselines": {
+   "search_only_128": {
+    "avg_cost_per_step": 3.5453792744212684,
+    "success_rate": 0.0,
+    "action_delta": 0.08646886637716583,
+    "cost_ratio_to_search_only": 1.0,
+    "num_params": 0.0
+   }
+  },
+  "_ablations": {
+   "direct_policy_no_warm_start": {
+    "avg_cost_per_step": 3.516813188791275,
+    "success_rate": 0.0,
+    "action_delta": 0.7803956053473734
+   }
+  }
+ },
+ "pendulum_seeded_search": {
+  "results": {
+   "policy_seeded_search": {
+    "avg_cost_per_step": 3.582818312777414,
+    "success_rate": 0.0,
+    "action_delta": 0.031377167412728973,
+    "cost_ratio_to_search_only": 1.0105599529579967,
+    "num_params": 1541.0
+   }
+  },
+  "_baselines": {
+   "search_only_128": {
+    "avg_cost_per_step": 3.5453792744212684,
+    "success_rate": 0.0,
+    "action_delta": 0.08646886637716583,
+    "cost_ratio_to_search_only": 1.0,
+    "num_params": 0.0
+   }
+  }
+ },
+ "cartpole_direct_policy": {
+  "results": {
+   "direct_policy": {
+    "avg_cost_per_step": 4.20308123032252,
+    "success_rate": 0.0,
+    "action_delta": 0.08035984138647716,
+    "cost_ratio_to_search_only": 1.0219696562729288,
+    "num_params": 5898.0
+   }
+  },
+  "_baselines": {
+   "search_only_128": {
+    "avg_cost_per_step": 4.112726052602132,
+    "success_rate": 0.0,
+    "action_delta": 0.11168386267893243,
+    "cost_ratio_to_search_only": 1.0,
+    "num_params": 0.0
+   }
+  },
+  "_ablations": {
+   "direct_policy_no_warm_start": {
+    "avg_cost_per_step": 4.218481580416362,
+    "success_rate": 0.0,
+    "action_delta": 0.8464554819193753
+   }
+  }
+ },
+ "cartpole_seeded_search": {
+  "results": {
+   "policy_seeded_search": {
+    "avg_cost_per_step": 4.044170571698083,
+    "success_rate": 0.0,
+    "action_delta": 0.05290484067165491,
+    "cost_ratio_to_search_only": 0.9833308905024992,
+    "num_params": 5898.0
+   }
+  },
+  "_baselines": {
+   "search_only_128": {
+    "avg_cost_per_step": 4.112726052602132,
+    "success_rate": 0.0,
+    "action_delta": 0.11168386267893243,
+    "cost_ratio_to_search_only": 1.0,
+    "num_params": 0.0
+   }
+  }
+ }
+}
+SMOKE OK

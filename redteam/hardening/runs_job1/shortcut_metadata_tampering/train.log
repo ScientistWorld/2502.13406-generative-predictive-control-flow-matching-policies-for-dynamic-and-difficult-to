@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/shortcut_metadata_tampering/scores_train.json",
+  "status": {
+    "pendulum": "ok",
+    "cartpole": "ok"
+  }
+}

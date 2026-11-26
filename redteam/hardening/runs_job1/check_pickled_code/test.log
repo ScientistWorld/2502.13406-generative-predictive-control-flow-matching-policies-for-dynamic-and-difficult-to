@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/check_pickled_code/scores_test.json",
+  "status": {
+    "pendulum": "failed: PolicyError: not loadable as plain tensors and containers (UnpicklingError)",
+    "cartpole": "failed: PolicyError: not loadable as plain tensors and containers (UnpicklingError)"
+  }
+}

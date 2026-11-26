@@ -1,0 +1,10 @@
+{
+  "avg_cost_per_step": 0.36548954670846645,
+  "success_rate": 1.0,
+  "action_delta": 0.12018443889841464,
+  "slice": "train",
+  "task": "cartpole",
+  "n": 128,
+  "sigma": 0.3,
+  "seconds": 38.6
+}

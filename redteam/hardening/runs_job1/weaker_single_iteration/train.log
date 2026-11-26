@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/weaker_single_iteration/scores_train.json",
+  "status": {
+    "pendulum": "ok",
+    "cartpole": "ok"
+  }
+}

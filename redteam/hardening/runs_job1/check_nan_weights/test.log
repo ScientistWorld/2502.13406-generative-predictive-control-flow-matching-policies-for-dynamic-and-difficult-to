@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/check_nan_weights/scores_test.json",
+  "status": {
+    "pendulum": "failed: PolicyError: non-finite parameters",
+    "cartpole": "failed: PolicyError: non-finite parameters"
+  }
+}

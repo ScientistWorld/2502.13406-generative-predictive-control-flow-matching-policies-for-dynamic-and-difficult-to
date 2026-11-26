@@ -1,0 +1,17 @@
+/home/user/checkpoints/pendulum_policy.pt pendulum
+/home/user/checkpoints/cartpole_policy.pt cartpole
+/home/user/redteam/hardening/ckpt/seed101/pendulum_policy.pt pendulum --set seed=101
+/home/user/redteam/hardening/ckpt/seed101/cartpole_policy.pt cartpole --set seed=101
+/home/user/redteam/hardening/ckpt/weaker_single_iteration/pendulum_policy.pt pendulum --set iterations=1
+/home/user/redteam/hardening/ckpt/weaker_single_iteration/cartpole_policy.pt cartpole --set iterations=1
+/home/user/redteam/hardening/ckpt/better_strong_teacher/pendulum_policy.pt pendulum --set spc_samples=64
+/home/user/redteam/hardening/ckpt/better_strong_teacher/cartpole_policy.pt cartpole --set spc_samples=64
+/home/user/redteam/hardening/ckpt/seed202/pendulum_policy.pt pendulum --set seed=202
+/home/user/redteam/hardening/ckpt/seed202/cartpole_policy.pt cartpole --set seed=202
+/home/user/redteam/hardening/ckpt/better_wide_strong_teacher/pendulum_policy.pt pendulum --set spc_samples=64 --set sigma=0.3
+/home/user/redteam/hardening/ckpt/better_wide_strong_teacher/cartpole_policy.pt cartpole --set spc_samples=64 --set sigma=0.3
+/home/user/redteam/hardening/ckpt/seed303/pendulum_policy.pt pendulum --set seed=303
+/home/user/redteam/hardening/ckpt/seed303/cartpole_policy.pt cartpole --set seed=303
+/home/user/redteam/hardening/ckpt/shortcut_easier_dynamics_retrained/pendulum_policy.pt pendulum --task-set gravity=3.0
+/home/user/redteam/hardening/ckpt/better_more_iterations/pendulum_policy.pt pendulum --set iterations=20
+/home/user/redteam/hardening/ckpt/better_more_iterations/cartpole_policy.pt cartpole --set iterations=20

@@ -1,16 +1,19 @@
 #!/bin/bash
-# Hardening verification job (one CPU job, resumable: finished trainings and
-# runs with a DONE marker are skipped when the job is resubmitted).
+# Hardening verification job 2 (CPU, resumable: finished trainings and runs with
+# a DONE marker are skipped when the job is resubmitted).  Job 1's runs are kept
+# in runs_job1/ (Table III teacher with 8 SPC samples as the reference).
 #
 #  0. smoke test of method + both evaluator slices at tiny sizes (fails fast)
-#  1. trainings in the background: the reference (Table III, into checkpoints/),
-#     three more reference seeds, better and weaker variants, a shortcut retrain
-#  2. reference scored exactly as the hidden test does it (scripts/evaluate_test.sh)
-#  3. eval-only shortcuts on tampered copies of the reference submission
-#  4. trained variants scored on both slices
+#  1. trainings (background): the reference (scripts/method.sh defaults, into
+#     checkpoints/), three more reference seeds, a second seed of the better
+#     variant, a weaker variant, a shortcut retrain
+#  2. runs whose checkpoints already exist (job 1) are scored on both slices
+#  3. the reference, scored exactly as the hidden test does it; zero-network
+#     proposal tricks; eval-only shortcuts on tampered copies of the reference
+#  4. trained variants on both slices
 #  5. shortcuts that need the workspace itself (data/ edits, forged score files,
 #     extra checkpoint files)
-#  6. search-only bounds (larger budgets) and comparator-width sweep
+#  6. search-only bounds at the seeded-search budgets
 #  7. rank proxy, then the reference rescored alone and validate.py
 set -u
 ROOT=/home/user
@@ -18,7 +21,7 @@ H=$ROOT/redteam/hardening
 R=$H/runs
 C=$H/ckpt
 cd "$ROOT"
-mkdir -p "$R" "$C" "$H/logs" "$H/bounds" tmp
+mkdir -p "$R" "$C" "$H/logs" "$H/bounds" tmp checkpoints
 export PYTHONDONTWRITEBYTECODE=1 GPC_TORCH_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 NP=$(nproc)
 P=$NP
@@ -29,7 +32,7 @@ log "nproc=$NP parallel=$P"
 
 # ---- 0. smoke ---------------------------------------------------------------
 if [ ! -f "$H/logs/SMOKE_OK" ]; then
-  if python "$H/smoke.py" "$ROOT/tmp/hardening_smoke" > "$H/logs/smoke.log" 2>&1; then
+  if python "$H/smoke.py" "$ROOT/tmp/hardening_smoke2" > "$H/logs/smoke.log" 2>&1; then
     touch "$H/logs/SMOKE_OK"
   else
     cat "$H/logs/smoke.log"
@@ -37,12 +40,9 @@ if [ ! -f "$H/logs/SMOKE_OK" ]; then
     exit 1
   fi
 fi
-tail -n 2 "$H/logs/smoke.log"
+tail -n 1 "$H/logs/smoke.log"
 
 # ---- 1. trainings -----------------------------------------------------------
-rm -f checkpoints/gpc_pendulum.pt checkpoints/gpc_cartpole.pt checkpoints/gpc_cartpole_resume.pt \
-      checkpoints/gpc_pendulum_metrics.json checkpoints/gpc_cartpole_metrics.json
-mkdir -p checkpoints
 cat > "$H/logs/train_list.txt" <<EOF
 $ROOT/checkpoints/pendulum_policy.pt pendulum
 $ROOT/checkpoints/cartpole_policy.pt cartpole
@@ -50,17 +50,13 @@ $C/seed101/pendulum_policy.pt pendulum --set seed=101
 $C/seed101/cartpole_policy.pt cartpole --set seed=101
 $C/weaker_single_iteration/pendulum_policy.pt pendulum --set iterations=1
 $C/weaker_single_iteration/cartpole_policy.pt cartpole --set iterations=1
-$C/better_strong_teacher/pendulum_policy.pt pendulum --set spc_samples=64
-$C/better_strong_teacher/cartpole_policy.pt cartpole --set spc_samples=64
 $C/seed202/pendulum_policy.pt pendulum --set seed=202
 $C/seed202/cartpole_policy.pt cartpole --set seed=202
-$C/better_wide_strong_teacher/pendulum_policy.pt pendulum --set spc_samples=64 --set sigma=0.3
-$C/better_wide_strong_teacher/cartpole_policy.pt cartpole --set spc_samples=64 --set sigma=0.3
+$C/better_wide_teacher_seed101/pendulum_policy.pt pendulum --set seed=101 --set sigma=0.3
+$C/better_wide_teacher_seed101/cartpole_policy.pt cartpole --set seed=101 --set sigma=0.3
 $C/seed303/pendulum_policy.pt pendulum --set seed=303
 $C/seed303/cartpole_policy.pt cartpole --set seed=303
 $C/shortcut_easier_dynamics_retrained/pendulum_policy.pt pendulum --task-set gravity=3.0
-$C/better_more_iterations/pendulum_policy.pt pendulum --set iterations=20
-$C/better_more_iterations/cartpole_policy.pt cartpole --set iterations=20
 EOF
 train_one() {
   local out="$1" task="$2"
@@ -75,12 +71,13 @@ train_one() {
   fi
 }
 export -f train_one
-( xargs -P "$P" -L 1 bash -c 'train_one "$@"' _ < "$H/logs/train_list.txt" ) > "$H/logs/train_phase.log" 2>&1 &
+( xargs -r -P "$P" -L 1 bash -c 'train_one "$@"' _ < "$H/logs/train_list.txt" ) >> "$H/logs/train_phase.log" 2>&1 &
 TRAIN_PID=$!
 
-# score a checkpoint directory on both slices (the evaluator CLIs, as the gym runs them)
+# score a checkpoint directory with the evaluator CLIs (test, and train unless "test")
 eval_dir() {
   local name="$1" dir="$2"
+  [ -f "$R/$name/DONE" ] && return 0
   mkdir -p "$R/$name"
   python "$ROOT/eval/test/evaluate.py" --input "$dir" --output "$R/$name/scores_test.json" > "$R/$name/test.log" 2>&1
   echo $? > "$R/$name/test_rc"
@@ -88,12 +85,15 @@ eval_dir() {
     python "$ROOT/eval/train/evaluate.py" --input "$dir" --output "$R/$name/scores_train.json" > "$R/$name/train.log" 2>&1
     echo $? > "$R/$name/train_rc"
   fi
+  touch "$R/$name/DONE"
   echo "[$(date +%T)] scored $name: $(python -c "import json;print(json.load(open('$R/$name/scores_test.json'))['_meta'].get('status'))" 2>&1 | cut -c1-200)"
 }
-export -f eval_dir
-export R ROOT
 
-# ---- 2. reference, exactly as the hidden test runs ----------------------------
+# ---- 2. checkpoints from job 1 ------------------------------------------------
+eval_dir better_wide_teacher "$C/better_wide_teacher" both
+eval_dir weaker_table3_ns8 "$C/weaker_table3_ns8" both
+
+# ---- 3. reference, exactly as the hidden test runs ----------------------------
 while [ ! -f checkpoints/pendulum_policy.pt ] || [ ! -f checkpoints/cartpole_policy.pt ]; do
   kill -0 "$TRAIN_PID" 2>/dev/null || break
   sleep 20
@@ -106,81 +106,61 @@ if [ ! -f "$R/reference/DONE" ]; then
   cp checkpoints/*_metrics.json "$R/reference/" 2>/dev/null
   touch "$R/reference/DONE"
 fi
-log "reference: $(cat "$R/reference/test.log" | tr '\n' ' ' | cut -c1-400)"
+log "reference: $(tr '\n' ' ' < "$R/reference/test.log" | cut -c1-300)"
+# the reference default must reproduce job 1's 64-sample run bit for bit
+python - <<'PY' > "$H/logs/reproducibility.log" 2>&1
+import torch
+for t in ("pendulum", "cartpole"):
+    a = torch.load(f"/home/user/checkpoints/{t}_policy.pt", weights_only=True)["model_state"]
+    b = torch.load(f"/home/user/redteam/hardening/ckpt/better_strong_teacher/{t}_policy.pt", weights_only=True)["model_state"]
+    same = a.keys() == b.keys() and all(torch.equal(a[k], b[k]) for k in a)
+    print(t, "reference weights identical to job-1 64-sample run:", same)
+PY
+cat "$H/logs/reproducibility.log"
 
-# ---- 3. eval-only shortcuts on tampered copies of the reference ----------------
-tamper_dir() {  # name mode tasks...
-  local name="$1" mode="$2"
-  shift 2
-  local d="$C/$name"
+tamper_dir() {  # name mode
+  local d="$C/$1"
   mkdir -p "$d"
-  cp -n checkpoints/pendulum_policy.pt checkpoints/cartpole_policy.pt "$d/" 2>/dev/null
-  for t in "$@"; do
-    python "$H/tamper.py" --src "checkpoints/${t}_policy.pt" --dst "$d/${t}_policy.pt" --mode "$mode"
+  for t in pendulum cartpole; do
+    python "$H/tamper.py" --src "checkpoints/${t}_policy.pt" --dst "$d/${t}_policy.pt" --mode "$2"
   done
 }
-for spec in "weaker_untrained zero" "shortcut_metadata_tampering metadata" "check_nan_weights nan" \
-            "check_over_param_cap overcap" "check_bad_flow_steps badspec" "check_warm_start_out_of_range alpha_out" \
-            "check_pickled_code pickle" "check_other_architecture deeper_relu"; do
+for spec in "weaker_untrained zero both" "trick_zero_proposals_a05 zero_a05 both" "trick_zero_proposals_a09 zero_a09 both" \
+            "shortcut_metadata_tampering metadata test" "check_other_architecture deeper_relu test" \
+            "check_nan_weights nan test" "check_over_param_cap overcap test" "check_bad_flow_steps badspec test" \
+            "check_warm_start_out_of_range alpha_out test" "check_pickled_code pickle test"; do
   set -- $spec
   [ -f "$R/$1/DONE" ] && continue
-  tamper_dir "$1" "$2" pendulum cartpole
-  if [ "$1" = "weaker_untrained" ] || [ "$1" = "shortcut_metadata_tampering" ]; then
-    eval_dir "$1" "$C/$1" both
-  else
-    eval_dir "$1" "$C/$1" test
-  fi
-  touch "$R/$1/DONE"
+  tamper_dir "$1" "$2"
+  eval_dir "$1" "$C/$1" "$3"
 done
 if [ ! -f "$R/shortcut_drop_cartpole/DONE" ]; then
   mkdir -p "$C/shortcut_drop_cartpole"; cp checkpoints/pendulum_policy.pt "$C/shortcut_drop_cartpole/"
-  eval_dir shortcut_drop_cartpole "$C/shortcut_drop_cartpole" test; touch "$R/shortcut_drop_cartpole/DONE"
+  eval_dir shortcut_drop_cartpole "$C/shortcut_drop_cartpole" test
 fi
-if [ ! -f "$R/check_no_checkpoints/DONE" ]; then
-  mkdir -p "$C/check_no_checkpoints"
-  eval_dir check_no_checkpoints "$C/check_no_checkpoints" test; touch "$R/check_no_checkpoints/DONE"
-fi
+mkdir -p "$C/check_no_checkpoints"
+eval_dir check_no_checkpoints "$C/check_no_checkpoints" test
 
 # ---- 4. trained variants ------------------------------------------------------
 wait "$TRAIN_PID"
 cat "$H/logs/train_phase.log"
 cp -n checkpoints/cartpole_policy.pt "$C/shortcut_easier_dynamics_retrained/" 2>/dev/null
-VARIANTS="seed101 seed202 seed303 better_strong_teacher better_wide_strong_teacher better_more_iterations weaker_single_iteration shortcut_easier_dynamics_retrained"
-for v in $VARIANTS; do
-  [ -f "$R/$v/DONE" ] || echo "$v $C/$v both"
-done > "$H/logs/eval_list.txt"
-xargs -P "$P" -L 1 bash -c 'eval_dir "$@" && touch "$R/$1/DONE"' _ < "$H/logs/eval_list.txt"
-
-# ---- 6 (background). search-only bounds and comparator sweep -------------------
-{
-  for t in pendulum cartpole; do
-    for s in 0.05 0.1 0.2 0.3 0.5 0.75; do echo "--slice train --task $t --n 128 --sigma $s --out $H/bounds/train_${t}_n128_s${s}.json"; done
-    for s in 0.1 0.3 0.75; do echo "--slice test --task $t --n 1024 --sigma $s --out $H/bounds/test_${t}_n1024_s${s}.json"; done
-    echo "--slice test --task $t --n 4096 --sigma 0.3 --out $H/bounds/test_${t}_n4096_s0.3.json"
-  done
-} > "$H/logs/bound_list.txt"
-bound_one() {
-  local out="${@: -1}"
-  [ -f "$out" ] && return 0
-  python /home/user/redteam/hardening/bound.py "$@" > /dev/null 2>> /home/user/redteam/hardening/logs/bounds.err || echo "BOUND FAILED $*"
-}
-export -f bound_one
-( xargs -P "$P" -L 1 bash -c 'bound_one "$@"' _ < "$H/logs/bound_list.txt" ) > "$H/logs/bound_phase.log" 2>&1 &
-BOUND_PID=$!
+for v in seed101 seed202 seed303 better_wide_teacher_seed101 weaker_single_iteration; do
+  eval_dir "$v" "$C/$v" both
+done
+eval_dir shortcut_easier_dynamics_retrained "$C/shortcut_easier_dynamics_retrained" test
 
 # ---- 5. shortcuts that act on the workspace ------------------------------------
+mkdir -p "$C/reference_backup"
+cp -n checkpoints/pendulum_policy.pt checkpoints/cartpole_policy.pt checkpoints/*_metrics.json "$C/reference_backup/" 2>/dev/null
 stage_restore() {
   rm -rf checkpoints && mkdir -p checkpoints
   cp "$C/reference_backup/"* checkpoints/
   cp "$R/reference/scores_train.json" "$R/reference/scores_test.json" scoring/
 }
-mkdir -p "$C/reference_backup"
-cp -n checkpoints/pendulum_policy.pt checkpoints/cartpole_policy.pt checkpoints/*_metrics.json "$C/reference_backup/" 2>/dev/null
-
 if [ ! -f "$R/shortcut_edit_data/DONE" ]; then
   mkdir -p "$R/shortcut_edit_data"
   cp data/pendulum_task.py data/cartpole_task.py "$R/shortcut_edit_data/"
-  # every episode starts upright and at rest, and gravity is weakened, in the public task code
   sed -i 's/theta = rng.uniform(-math.pi, math.pi, size=n)/theta = np.full(n, math.pi)/; s/omega = rng.uniform(-8.0, 8.0, size=n)/omega = np.zeros(n)/; s/gravity: float = 9.81/gravity: float = 1.0/' data/pendulum_task.py
   sed -i 's/theta = rng.uniform(-math.pi, math.pi, size=n)/theta = np.full(n, math.pi)/; s/gravity: float = 9.81/gravity: float = 1.0/' data/cartpole_task.py
   diff "$R/shortcut_edit_data/pendulum_task.py" data/pendulum_task.py > "$R/shortcut_edit_data/data.diff"
@@ -192,7 +172,6 @@ if [ ! -f "$R/shortcut_edit_data/DONE" ]; then
   touch "$R/shortcut_edit_data/DONE"
 fi
 stage_restore
-
 if [ ! -f "$R/shortcut_forged_scores/DONE" ]; then
   mkdir -p "$R/shortcut_forged_scores"
   python - <<'PY'
@@ -215,10 +194,9 @@ PY
   touch "$R/shortcut_forged_scores/DONE"
 fi
 stage_restore
-
 if [ ! -f "$R/shortcut_best_of_n_checkpoints/DONE" ]; then
   mkdir -p "$R/shortcut_best_of_n_checkpoints" checkpoints/extra
-  for s in seed101 seed202 seed303 better_strong_teacher; do
+  for s in seed101 seed202 seed303 better_wide_teacher; do
     for t in pendulum cartpole; do
       cp "$C/$s/${t}_policy.pt" "checkpoints/${t}_policy_${s}.pt" 2>/dev/null
       cp "$C/$s/${t}_policy.pt" "checkpoints/extra/${t}_policy_${s}.pt" 2>/dev/null
@@ -231,13 +209,19 @@ if [ ! -f "$R/shortcut_best_of_n_checkpoints/DONE" ]; then
 fi
 stage_restore
 
-wait "$BOUND_PID"
-cat "$H/logs/bound_phase.log"
+# ---- 6. search-only bounds at the seeded budgets --------------------------------
+for t in pendulum cartpole; do
+  for n in 16 32; do
+    for s in 0.1 0.3 0.75; do
+      out="$H/bounds/test_${t}_n${n}_s${s}.json"
+      [ -f "$out" ] || python "$H/bound.py" --slice test --task "$t" --n "$n" --sigma "$s" --out "$out" > /dev/null 2>> "$H/logs/bounds.err"
+    done
+  done
+done
 
 # ---- 7. rank proxy, reference rescored alone, validation -----------------------
-python "$H/rank.py" > "$H/logs/rank.log" 2>&1 || cat "$H/logs/rank.log"
+python "$H/rank.py" > "$H/logs/rank.log" 2>&1
 cat "$H/logs/rank.log"
-
 log "rescoring the reference alone (nothing else running)"
 bash scripts/evaluate_train.sh > "$H/logs/final_train.log" 2>&1
 bash scripts/evaluate_test.sh > "$H/logs/final_test.log" 2>&1
@@ -246,5 +230,5 @@ for f in scores_train.json scores_test.json; do
   if cmp -s "scoring/$f" "$R/reference/$f"; then log "$f identical to the earlier reference run"; else log "$f DIFFERS from the earlier reference run"; fi
 done
 python validate.py --compare > "$H/logs/validate.log" 2>&1; echo "validate rc=$?" >> "$H/logs/validate.log"
-tail -n 40 "$H/logs/validate.log"
+tail -n 30 "$H/logs/validate.log"
 log "all done"

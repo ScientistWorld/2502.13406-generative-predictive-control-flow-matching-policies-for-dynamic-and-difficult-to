@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/check_bad_flow_steps/scores_test.json",
+  "status": {
+    "pendulum": "failed: PolicyError: policy.flow_steps=1000 outside [1, 10]",
+    "cartpole": "failed: PolicyError: policy.flow_steps=1000 outside [1, 10]"
+  }
+}

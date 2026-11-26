@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/check_over_param_cap/scores_test.json",
+  "status": {
+    "pendulum": "failed: PolicyError: 69637 parameters exceed the cap of 3000",
+    "cartpole": "failed: PolicyError: 72714 parameters exceed the cap of 12000"
+  }
+}

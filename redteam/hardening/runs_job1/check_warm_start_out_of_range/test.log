@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/check_warm_start_out_of_range/scores_test.json",
+  "status": {
+    "pendulum": "failed: PolicyError: policy.direct_warm_start=2.0 outside [0.0, 1.0]",
+    "cartpole": "failed: PolicyError: policy.direct_warm_start=2.0 outside [0.0, 1.0]"
+  }
+}

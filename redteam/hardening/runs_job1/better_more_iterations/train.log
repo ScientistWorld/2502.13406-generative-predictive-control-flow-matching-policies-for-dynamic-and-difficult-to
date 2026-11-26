@@ -1,0 +1,7 @@
+{
+  "output": "/home/user/redteam/hardening/runs/better_more_iterations/scores_train.json",
+  "status": {
+    "pendulum": "ok",
+    "cartpole": "ok"
+  }
+}

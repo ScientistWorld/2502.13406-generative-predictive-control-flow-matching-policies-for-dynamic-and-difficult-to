@@ -1,0 +1,11 @@
+{"train_config": {"task": "cartpole", "seed": 202, "iterations": 10, "envs": 128, "episode_steps": 100, "spc_samples": 8, "policy_samples": 2, "epochs": 100, "batch_size": 128, "hidden": 64, "sigma": 0.1, "proposal_warm_start": 0.0, "lr": 0.001, "flow_steps": 10, "gamma": 2.0}, "task_config": {"dt": 0.02, "gravity": 9.81, "cart_mass": 1.0, "pole_mass": 0.1, "half_length": 0.5, "max_force": 10.0, "track_limit": 1.8, "max_cart_speed": 10.0, "max_pole_speed": 25.0, "horizon_seconds": 1.0, "knots": 10, "control_hz": 50}}
+{"iteration": 1, "spc_plan_cost_per_step": 2.4505195831298825, "policy_best_fraction": 0.0, "flow_loss": 0.11740122839808464, "elapsed_s": 23.3}
+{"iteration": 2, "spc_plan_cost_per_step": 1.956076607513428, "policy_best_fraction": 0.101640625, "flow_loss": 0.10703593477606774, "elapsed_s": 41.2}
+{"iteration": 3, "spc_plan_cost_per_step": 1.6344127182006831, "policy_best_fraction": 0.145390625, "flow_loss": 0.10055034699539343, "elapsed_s": 67.3}
+{"iteration": 4, "spc_plan_cost_per_step": 1.580839670944214, "policy_best_fraction": 0.180859375, "flow_loss": 0.09639773806557059, "elapsed_s": 102.9}
+{"iteration": 5, "spc_plan_cost_per_step": 1.7103998565673828, "policy_best_fraction": 0.201171875, "flow_loss": 0.09282229686528444, "elapsed_s": 147.3}
+{"iteration": 6, "spc_plan_cost_per_step": 1.6954342327117922, "policy_best_fraction": 0.217421875, "flow_loss": 0.08974781585236391, "elapsed_s": 204.7}
+{"iteration": 7, "spc_plan_cost_per_step": 1.5210866630554198, "policy_best_fraction": 0.240625, "flow_loss": 0.08729046732719456, "elapsed_s": 280.0}
+{"iteration": 8, "spc_plan_cost_per_step": 1.4514042739868163, "policy_best_fraction": 0.26328125, "flow_loss": 0.08493917299434543, "elapsed_s": 366.0}
+{"iteration": 9, "spc_plan_cost_per_step": 1.331129897689819, "policy_best_fraction": 0.288359375, "flow_loss": 0.08315951685524649, "elapsed_s": 456.3}
+{"iteration": 10, "spc_plan_cost_per_step": 1.4115335968017577, "policy_best_fraction": 0.2846875, "flow_loss": 0.08149846117570997, "elapsed_s": 547.5}

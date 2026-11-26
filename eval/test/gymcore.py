@@ -37,8 +37,10 @@ EPISODE_STEPS = 500        # ten-second closed-loop episodes
 SUCCESS_WINDOW = 50        # the final second must stay upright
 UPRIGHT_TOL = 0.3          # rad
 SEARCH_SIGMA = 0.1         # width of the Gaussian proposals around the current plan
-SEARCH_BUDGET = 128        # rollouts per control step for every search-based controller
-POLICY_PROPOSALS = 64      # of which come from the policy in policy-seeded search
+SEARCH_BUDGET = 128        # rollouts per control step of the search-only comparison controller
+POLICY_PROPOSALS = 64      # policy share of the paper's 128-rollout policy-seeded search
+# Policy-seeded search operating points: (rollouts per step, of which policy proposals).
+SEEDED_BUDGETS = ((128, 64), (32, 16), (16, 8))
 MAX_FLOW_STEPS = 10        # ODE step 0.1 (Table III)
 MAX_LINEAR_LAYERS = 6
 ACTIVATIONS = {
@@ -346,11 +348,13 @@ def load_policy(path: Path, task) -> FlowPolicy:
 # Closed-loop episodes
 # ---------------------------------------------------------------------------
 def run_controller(task, mode, init_states, control_seed, policy=None, warm_start=1.0,
-                   steps=EPISODE_STEPS, n_search=SEARCH_BUDGET, sigma=SEARCH_SIGMA):
+                   steps=EPISODE_STEPS, n_search=SEARCH_BUDGET, sigma=SEARCH_SIGMA,
+                   n_proposals=POLICY_PROPOSALS):
     """Run one controller on a batch of episodes; returns per-episode arrays.
 
-    mode: "search" (Gaussian proposals only, n_search rollouts),
-          "seeded" (SEARCH_BUDGET - POLICY_PROPOSALS Gaussian + POLICY_PROPOSALS policy proposals),
+    mode: "search" (current plan + Gaussian perturbations, n_search rollouts),
+          "seeded" (n_search rollouts: current plan + n_search - n_proposals - 1
+                    Gaussian perturbations + n_proposals policy proposals),
           "direct" (policy plan applied directly, no rollouts).
     Every controller sees the same initial states and the same noise streams.
     """
@@ -369,13 +373,13 @@ def run_controller(task, mode, init_states, control_seed, policy=None, warm_star
         if mode == "search":
             plan = search_plan(task, states, plan, gauss_rng, n_search, sigma=sigma)
         elif mode == "seeded":
-            p = POLICY_PROPOSALS
+            p = n_proposals
             obs = task.observe(states)
             start = np.repeat(plan, p, axis=0)
             noise = policy_rng.standard_normal(start.shape).astype(np.float32)
             init = ws * start + (np.float32(1.0) - ws) * noise
             props = policy.sample(np.repeat(obs, p, axis=0), init).reshape(e, p, k)
-            plan = search_plan(task, states, plan, gauss_rng, SEARCH_BUDGET - p, props, sigma=sigma)
+            plan = search_plan(task, states, plan, gauss_rng, n_search - p, props, sigma=sigma)
         elif mode == "direct":
             obs = task.observe(states)
             noise = policy_rng.standard_normal(plan.shape).astype(np.float32)
@@ -430,40 +434,49 @@ def evaluate_task(task, input_dir: Path, slice_cfg: dict, episodes=None, steps=E
     n = int(episodes or slice_cfg["episodes"])
     init = task.initial_states(n, np.random.default_rng(int(seeds["init"])))
     ctrl = int(seeds["control"])
-    baseline = summarize(task, run_controller(task, "search", init, ctrl, steps=steps))
+    baselines = {
+        budget: summarize(task, run_controller(task, "search", init, ctrl, n_search=budget, steps=steps))
+        for budget in sorted({SEARCH_BUDGET} | {b for b, _ in SEEDED_BUDGETS})
+    }
     status = "ok"
     ablation = None
-    params = float(task.param_cap)
     try:
         policy = load_policy(input_dir / SLOTS[task.name], task)
         params = float(policy.num_params)
         direct = summarize(task, run_controller(task, "direct", init, ctrl, policy,
                                                 policy.direct_warm_start, steps=steps))
-        seeded = summarize(task, run_controller(task, "seeded", init, ctrl, policy,
-                                                policy.proposal_warm_start, steps=steps))
+        seeded = {
+            budget: summarize(task, run_controller(task, "seeded", init, ctrl, policy, policy.proposal_warm_start,
+                                                   steps=steps, n_search=budget, n_proposals=props))
+            for budget, props in SEEDED_BUDGETS
+        }
         ablation = summarize(task, run_controller(task, "direct", init, ctrl, policy, 0.0, steps=steps))
     except Exception as exc:  # any failure of the submission scores as the worst run
         status = f"failed: {type(exc).__name__}: {exc}"
         direct = failure_row(task)
-        seeded = failure_row(task)
+        seeded = {budget: failure_row(task) for budget, _ in SEEDED_BUDGETS}
         params = float(task.param_cap)
-    base_cost = baseline["avg_cost_per_step"]
-    for row in (direct, seeded):
-        row["cost_ratio_to_search_only"] = row["avg_cost_per_step"] / base_cost
+        ablation = None
+    direct["cost_ratio_to_search_only"] = direct["avg_cost_per_step"] / baselines[SEARCH_BUDGET]["avg_cost_per_step"]
+    direct["num_params"] = params
+    for budget, row in seeded.items():
+        row["cost_ratio_to_search_only"] = row["avg_cost_per_step"] / baselines[budget]["avg_cost_per_step"]
         row["num_params"] = params
-    baseline["cost_ratio_to_search_only"] = 1.0
-    baseline["num_params"] = 0.0
+    for row in baselines.values():
+        row["cost_ratio_to_search_only"] = 1.0
+        row["num_params"] = 0.0
     experiments = {
         f"{task.name}_direct_policy": {
             "results": {ROWS["direct"]: direct},
-            "_baselines": {"search_only_128": baseline},
+            "_baselines": {f"search_only_{SEARCH_BUDGET}": baselines[SEARCH_BUDGET]},
             "_ablations": {"direct_policy_no_warm_start": ablation} if ablation else {},
         },
-        f"{task.name}_seeded_search": {
-            "results": {ROWS["seeded"]: seeded},
-            "_baselines": {"search_only_128": baseline},
-        },
     }
+    for budget, _ in SEEDED_BUDGETS:
+        experiments[f"{task.name}_seeded_search_{budget}"] = {
+            "results": {ROWS["seeded"]: seeded[budget]},
+            "_baselines": {f"search_only_{budget}": baselines[budget]},
+        }
     return experiments, status
 
 
@@ -477,7 +490,7 @@ def evaluate_slice(input_dir, slice_cfg: dict, episodes=None, steps=EPISODE_STEP
             "episodes": int(episodes or slice_cfg["episodes"]),
             "episode_seconds": steps * CONTROL_DT,
             "search_budget": SEARCH_BUDGET,
-            "policy_proposals": POLICY_PROPOSALS,
+            "seeded_budgets": [list(b) for b in SEEDED_BUDGETS],
             "search_sigma": SEARCH_SIGMA,
             "input": str(input_dir),
             "status": {},
@@ -495,11 +508,12 @@ def all_failed_scores(slice_cfg: dict, reason: str) -> dict:
     scores = {"_meta": {"evaluator": EVAL_VERSION, "slice": slice_cfg["name"], "error": reason}, "experiments": {}}
     for name in ("pendulum", "cartpole"):
         task = TASKS[name]
-        for kind in ("direct", "seeded"):
+        exps = [(f"{name}_direct_policy", ROWS["direct"])]
+        exps += [(f"{name}_seeded_search_{budget}", ROWS["seeded"]) for budget, _ in SEEDED_BUDGETS]
+        for exp, row_name in exps:
             row = failure_row(task)
             row["num_params"] = float(task.param_cap)
-            exp = f"{name}_direct_policy" if kind == "direct" else f"{name}_seeded_search"
-            scores["experiments"][exp] = {"results": {ROWS[kind]: row}}
+            scores["experiments"][exp] = {"results": {row_name: row}}
     return scores
 
 
