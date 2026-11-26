@@ -1,0 +1,91 @@
+{
+  "train_config": {
+    "task": "cartpole",
+    "seed": 101,
+    "iterations": 10,
+    "envs": 128,
+    "episode_steps": 100,
+    "spc_samples": 64,
+    "policy_samples": 2,
+    "epochs": 100,
+    "batch_size": 128,
+    "hidden": 64,
+    "sigma": 0.3,
+    "proposal_warm_start": 0.0,
+    "lr": 0.001,
+    "flow_steps": 10,
+    "gamma": 2.0
+  },
+  "history": [
+    {
+      "iteration": 1,
+      "spc_plan_cost_per_step": 1.0593860403060913,
+      "policy_best_fraction": 0.0,
+      "flow_loss": 0.15737384542822838,
+      "elapsed_s": 15.1
+    },
+    {
+      "iteration": 2,
+      "spc_plan_cost_per_step": 0.8298016815662383,
+      "policy_best_fraction": 0.114765625,
+      "flow_loss": 0.14822774808853864,
+      "elapsed_s": 32.3
+    },
+    {
+      "iteration": 3,
+      "spc_plan_cost_per_step": 0.876752244234085,
+      "policy_best_fraction": 0.186875,
+      "flow_loss": 0.14056502853830655,
+      "elapsed_s": 57.3
+    },
+    {
+      "iteration": 4,
+      "spc_plan_cost_per_step": 0.9786835891723632,
+      "policy_best_fraction": 0.212109375,
+      "flow_loss": 0.13871062953025104,
+      "elapsed_s": 89.2
+    },
+    {
+      "iteration": 5,
+      "spc_plan_cost_per_step": 0.982185068321228,
+      "policy_best_fraction": 0.2275,
+      "flow_loss": 0.13447831696271897,
+      "elapsed_s": 128.2
+    },
+    {
+      "iteration": 6,
+      "spc_plan_cost_per_step": 0.8579591518402099,
+      "policy_best_fraction": 0.261015625,
+      "flow_loss": 0.13318290601174038,
+      "elapsed_s": 176.0
+    },
+    {
+      "iteration": 7,
+      "spc_plan_cost_per_step": 0.9308602663040162,
+      "policy_best_fraction": 0.27375,
+      "flow_loss": 0.13225801500890935,
+      "elapsed_s": 231.2
+    },
+    {
+      "iteration": 8,
+      "spc_plan_cost_per_step": 0.8764651910781862,
+      "policy_best_fraction": 0.275859375,
+      "flow_loss": 0.1293373218551278,
+      "elapsed_s": 292.8
+    },
+    {
+      "iteration": 9,
+      "spc_plan_cost_per_step": 0.912544610309601,
+      "policy_best_fraction": 0.301953125,
+      "flow_loss": 0.1284089566767216,
+      "elapsed_s": 361.5
+    },
+    {
+      "iteration": 10,
+      "spc_plan_cost_per_step": 0.9289942255973815,
+      "policy_best_fraction": 0.303046875,
+      "flow_loss": 0.12736016677320003,
+      "elapsed_s": 436.8
+    }
+  ]
+}

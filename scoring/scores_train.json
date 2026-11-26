@@ -5,7 +5,20 @@
     "episodes": 128,
     "episode_seconds": 10.0,
     "search_budget": 128,
-    "policy_proposals": 64,
+    "seeded_budgets": [
+      [
+        128,
+        64
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        16,
+        8
+      ]
+    ],
     "search_sigma": 0.1,
     "input": "checkpoints",
     "status": {
@@ -17,10 +30,10 @@
     "pendulum_direct_policy": {
       "results": {
         "direct_policy": {
-          "avg_cost_per_step": 0.4045666893273009,
+          "avg_cost_per_step": 0.3874076449127343,
           "success_rate": 0.9609375,
-          "action_delta": 0.007818040195374552,
-          "cost_ratio_to_search_only": 0.9083069837267961,
+          "action_delta": 0.0084982957896418,
+          "cost_ratio_to_search_only": 0.8697826061964946,
           "num_params": 1541.0
         }
       },
@@ -35,19 +48,19 @@
       },
       "_ablations": {
         "direct_policy_no_warm_start": {
-          "avg_cost_per_step": 0.36204991475973824,
-          "success_rate": 0.9921875,
-          "action_delta": 0.06116435527882183
+          "avg_cost_per_step": 0.32503323072827295,
+          "success_rate": 1.0,
+          "action_delta": 0.04240529186329501
         }
       }
     },
-    "pendulum_seeded_search": {
+    "pendulum_seeded_search_128": {
       "results": {
         "policy_seeded_search": {
-          "avg_cost_per_step": 0.3634884622089343,
-          "success_rate": 0.96875,
-          "action_delta": 0.017348693524256567,
-          "cost_ratio_to_search_only": 0.8160808030870398,
+          "avg_cost_per_step": 0.31565073544512623,
+          "success_rate": 0.984375,
+          "action_delta": 0.013658313354225866,
+          "cost_ratio_to_search_only": 0.708678630709896,
           "num_params": 1541.0
         }
       },
@@ -56,6 +69,46 @@
           "avg_cost_per_step": 0.4454074410694919,
           "success_rate": 0.96875,
           "action_delta": 0.02165255358741302,
+          "cost_ratio_to_search_only": 1.0,
+          "num_params": 0.0
+        }
+      }
+    },
+    "pendulum_seeded_search_32": {
+      "results": {
+        "policy_seeded_search": {
+          "avg_cost_per_step": 0.31866452203858175,
+          "success_rate": 0.984375,
+          "action_delta": 0.01517160195658836,
+          "cost_ratio_to_search_only": 0.6209829971755055,
+          "num_params": 1541.0
+        }
+      },
+      "_baselines": {
+        "search_only_32": {
+          "avg_cost_per_step": 0.5131614287154453,
+          "success_rate": 0.9609375,
+          "action_delta": 0.02546911627585629,
+          "cost_ratio_to_search_only": 1.0,
+          "num_params": 0.0
+        }
+      }
+    },
+    "pendulum_seeded_search_16": {
+      "results": {
+        "policy_seeded_search": {
+          "avg_cost_per_step": 0.34244542302584163,
+          "success_rate": 0.9765625,
+          "action_delta": 0.01584743718632091,
+          "cost_ratio_to_search_only": 0.5747720839112638,
+          "num_params": 1541.0
+        }
+      },
+      "_baselines": {
+        "search_only_16": {
+          "avg_cost_per_step": 0.5957934155318338,
+          "success_rate": 0.9453125,
+          "action_delta": 0.02709491074556864,
           "cost_ratio_to_search_only": 1.0,
           "num_params": 0.0
         }
@@ -64,10 +117,10 @@
     "cartpole_direct_policy": {
       "results": {
         "direct_policy": {
-          "avg_cost_per_step": 0.8120643610499483,
-          "success_rate": 0.3203125,
-          "action_delta": 0.02308612242672907,
-          "cost_ratio_to_search_only": 1.8164129467702699,
+          "avg_cost_per_step": 0.3734876899009715,
+          "success_rate": 1.0,
+          "action_delta": 0.011498270192281276,
+          "cost_ratio_to_search_only": 0.8354114623603301,
           "num_params": 5898.0
         }
       },
@@ -82,19 +135,19 @@
       },
       "_ablations": {
         "direct_policy_no_warm_start": {
-          "avg_cost_per_step": 0.7853060447460818,
-          "success_rate": 0.609375,
-          "action_delta": 0.09848206504959567
+          "avg_cost_per_step": 0.41450805874501595,
+          "success_rate": 1.0,
+          "action_delta": 0.08985009787488571
         }
       }
     },
-    "cartpole_seeded_search": {
+    "cartpole_seeded_search_128": {
       "results": {
         "policy_seeded_search": {
-          "avg_cost_per_step": 0.40802667381570284,
+          "avg_cost_per_step": 0.40556865726958513,
           "success_rate": 1.0,
-          "action_delta": 0.05402348247659159,
-          "cost_ratio_to_search_only": 0.9126677249918943,
+          "action_delta": 0.05835072085944343,
+          "cost_ratio_to_search_only": 0.9071696717686607,
           "num_params": 5898.0
         }
       },
@@ -103,6 +156,46 @@
           "avg_cost_per_step": 0.4470703440502694,
           "success_rate": 1.0,
           "action_delta": 0.04912998527282559,
+          "cost_ratio_to_search_only": 1.0,
+          "num_params": 0.0
+        }
+      }
+    },
+    "cartpole_seeded_search_32": {
+      "results": {
+        "policy_seeded_search": {
+          "avg_cost_per_step": 0.3867160974230355,
+          "success_rate": 1.0,
+          "action_delta": 0.06472850446927081,
+          "cost_ratio_to_search_only": 0.7390331165462332,
+          "num_params": 5898.0
+        }
+      },
+      "_baselines": {
+        "search_only_32": {
+          "avg_cost_per_step": 0.5232730289953696,
+          "success_rate": 0.984375,
+          "action_delta": 0.05308494969737475,
+          "cost_ratio_to_search_only": 1.0,
+          "num_params": 0.0
+        }
+      }
+    },
+    "cartpole_seeded_search_16": {
+      "results": {
+        "policy_seeded_search": {
+          "avg_cost_per_step": 0.3797367739041839,
+          "success_rate": 1.0,
+          "action_delta": 0.0653946547991018,
+          "cost_ratio_to_search_only": 0.5203334209328349,
+          "num_params": 5898.0
+        }
+      },
+      "_baselines": {
+        "search_only_16": {
+          "avg_cost_per_step": 0.7297950864340131,
+          "success_rate": 0.765625,
+          "action_delta": 0.05534454536415409,
           "cost_ratio_to_search_only": 1.0,
           "num_params": 0.0
         }
